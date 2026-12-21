@@ -1,0 +1,52 @@
+/* Huebula components — 依 tokens.css 的變數；括號內是同值的備援 */
+.tt{font-family: var(--font-sans, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif); color: var(--text, #EDEDED)}
+/* 混色背景 */
+.tt-mesh{position: relative; overflow: hidden; background: var(--canvas, #1E2328)}
+.tt-mesh__blobs{position: absolute; inset: 0; overflow: hidden; pointer-events: none}
+.tt-blob{position: absolute; border-radius: 50%; filter: blur(var(--blur-mesh, 90px)); opacity: .95; transform: translate(-50%, -50%); animation: tt-drift var(--dur, 12s) ease-in-out infinite; transition: background var(--dur-color, 1.4s) ease, left var(--dur-color, 1.4s) ease, top var(--dur-color, 1.4s) ease}
+.tt-mesh--settle .tt-blob{animation-iteration-count: 1}
+@keyframes tt-drift{0%{transform: translate(-50%,-50%) translate(0,0) scale(1)}33%{transform: translate(-50%,-50%) translate(var(--dx),var(--dy)) scale(1.18)}66%{transform: translate(-50%,-50%) translate(calc(var(--dy) * -1),var(--dx)) scale(.88)}100%{transform: translate(-50%,-50%) translate(0,0) scale(1)}}
+/* 玻璃 */
+.tt-glass{position: relative; box-sizing: border-box; padding: var(--space-9, 36px) var(--space-13, 52px); border-radius: var(--radius-shell, 28px) var(--radius-shell-curve, 120px) var(--radius-shell, 28px) var(--radius-shell-curve, 120px); background: linear-gradient(135deg, rgba(255,255,255,.16) 0%, rgba(255,255,255,.04) 28%, rgba(255,255,255,0) 55%, rgba(255,255,255,.06) 100%), var(--glass, rgba(18,18,24,.78)); backdrop-filter: blur(var(--blur-glass, 28px)) saturate(1.9) brightness(1.05); -webkit-backdrop-filter: blur(var(--blur-glass, 28px)) saturate(1.9) brightness(1.05); border: 1px solid var(--glass-edge, rgba(255,255,255,.22)); box-shadow: var(--shadow-glass, inset 0 1.5px 0 rgba(255,255,255,.45), inset 0 -1px 0 rgba(0,0,0,.35), 0 30px 80px rgba(0,0,0,.45), 0 8px 24px rgba(0,0,0,.3))}
+.tt-glass-sub{box-sizing: border-box; border: 1px solid var(--glass-sub-edge, rgba(255,255,255,.18)); border-radius: var(--radius-panel, 20px); background: linear-gradient(135deg, rgba(255,255,255,.12) 0%, rgba(255,255,255,.02) 45%, rgba(255,255,255,.05) 100%), var(--glass-sub, rgba(24,22,34,.55)); backdrop-filter: blur(var(--blur-sub, 16px)) saturate(1.6); -webkit-backdrop-filter: blur(var(--blur-sub, 16px)) saturate(1.6); box-shadow: var(--shadow-sub, inset 0 1px 0 rgba(255,255,255,.3), 0 12px 32px rgba(0,0,0,.25))}
+/* 按鈕 */
+.tt-btn{height: 40px; padding: 0 16px; border: 1px solid var(--outline, rgba(255,255,255,.55)); border-radius: var(--radius-pill, 999px); background: transparent; color: var(--text, #EDEDED); font: 600 14px/1 var(--font-sans, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif); display: inline-flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer; transition: background var(--dur-ui, 160ms) ease-out}
+.tt-btn:hover{background: rgba(255,255,255,.08)}
+.tt-btn--sm{height: 32px; padding: 0 14px 0 10px; font-size: 13px}
+.tt-btn--icon{width: 40px; padding: 0}
+.tt-btn:focus-visible,.tt-cta:focus-visible,.tt-tab:focus-visible,.tt-preset:focus-visible,.tt-drop:focus-visible{outline: 2px solid var(--text, #EDEDED); outline-offset: 3px}
+.tt-cta{height: 52px; padding: 0 28px 0 18px; border: 1px solid rgba(255,255,255,.45); border-radius: var(--radius-pill, 999px); background: linear-gradient(110deg, var(--cta-1, #88A5DF) 0%, var(--cta-2, #A193DC) 30%, var(--cta-3, #6FB6CB) 60%, var(--cta-1, #88A5DF) 80%, var(--cta-2, #A193DC) 100%); background-size: 250% 100%; box-shadow: var(--shadow-cta, inset 0 1.5px 0 rgba(255,255,255,.55), 0 8px 22px rgba(0,0,0,.28)); color: var(--ink, #111111); font: 600 16px/1 var(--font-sans, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif); display: inline-flex; align-items: center; gap: 10px; cursor: pointer; animation: tt-flow var(--dur-flow, 6s) ease-in-out infinite}
+.tt-cta[aria-disabled="true"]:not([aria-busy="true"]){border-color: var(--outline-off, rgba(255,255,255,.28)); background: var(--fill-off, rgba(255,255,255,.04)); box-shadow: none; color: var(--text-off, #8E8E8E); animation: none; cursor: not-allowed}
+@keyframes tt-flow{0%{background-position: 0% 50%}50%{background-position: 100% 50%}100%{background-position: 0% 50%}}
+/* 分段按鈕 */
+.tt-tabs{display: inline-flex; gap: 2px; padding: 4px; border: 1px solid var(--glass-sub-edge, rgba(255,255,255,.18)); border-radius: var(--radius-pill, 999px); background: var(--fill-off, rgba(255,255,255,.04))}
+.tt-tab{height: 34px; padding: 0 16px; border: 0; border-radius: var(--radius-pill, 999px); background: transparent; color: var(--text, #EDEDED); font: 400 14px/1 var(--font-sans, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif); cursor: pointer; transition: background var(--dur-ui, 160ms) ease-out, color var(--dur-ui, 160ms) ease-out}
+.tt-tab[aria-pressed="true"],.tt-tab[aria-selected="true"]{background: var(--tab-on, rgba(255,255,255,.9)); color: var(--ink, #111111); font-weight: 600}
+/* 色票卡 */
+.tt-swatch{height: 46px; box-sizing: border-box; padding: 0 14px; border-radius: var(--radius-swatch, 12px); background: var(--sw); color: var(--sw-ink, #141414); box-shadow: var(--shadow-swatch, inset 0 1px 0 rgba(255,255,255,.35), 0 6px 18px rgba(0,0,0,.18)); display: flex; align-items: center; justify-content: space-between; gap: 8px}
+.tt-swatch__role{font: 900 14px/1.2 var(--font-sans, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif)}
+.tt-swatch__hex{font: 400 12px/1 var(--font-mono, "JetBrains Mono", ui-monospace, monospace); margin-left: 10px}
+.tt-swatch__pct{font: 700 18px/1 var(--font-display, "Space Grotesk", "Noto Sans TC", sans-serif); letter-spacing: -.02em}
+/* 內建色票卡 */
+.tt-preset{height: 96px; padding: 12px 14px; box-sizing: border-box; border: 1px solid #2E2E34; border-radius: var(--radius-card, 18px); background: rgba(28,28,32,.55); color: var(--text, #EDEDED); font: 600 14px/1.2 var(--font-sans, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif); display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; cursor: pointer; text-align: left}
+.tt-preset[aria-pressed="true"]{border-color: var(--select-edge, rgba(255,255,255,.85)); background: linear-gradient(135deg, rgba(255,255,255,.2) 0%, rgba(255,255,255,.06) 60%), rgba(28,28,32,.6); box-shadow: var(--shadow-select, inset 0 1px 0 rgba(255,255,255,.5), 0 0 0 2px rgba(255,255,255,.18), 0 8px 24px rgba(233,146,197,.3))}
+.tt-dots{display: flex}
+.tt-dot{width: 26px; height: 26px; margin-right: -8px; border-radius: 50%; background: var(--c); opacity: .92}
+.tt-check{width: 22px; height: 22px; border-radius: 50%; background: var(--text, #EDEDED); color: var(--ink, #111111); display: flex; align-items: center; justify-content: center; opacity: 0}
+.tt-preset[aria-pressed="true"] .tt-check{opacity: 1}
+/* 放入區 */
+.tt-drop{min-height: 168px; box-sizing: border-box; padding: 24px 28px; border-radius: var(--radius-zone, 24px); display: flex; align-items: center; gap: 24px; text-align: left; color: var(--text, #EDEDED); font-family: var(--font-sans, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif); cursor: pointer}
+.tt-drop[data-filled="true"]{border-color: rgba(255,255,255,.5)}
+.tt-drop__halo{flex: 0 0 auto; width: 104px; height: 104px; border-radius: 50%; display: flex; align-items: center; justify-content: center}
+/* 照片底 */
+.tt-well{box-sizing: border-box; padding: 14px 16px; border-radius: var(--radius-panel, 20px); background: var(--well, #1C1C1F); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px}
+.tt-photo-tag{position: absolute; top: 12px; padding: 6px 8px; border-radius: var(--radius-xs, 4px); background: var(--ink, #111111); color: var(--text, #EDEDED); font: 500 12px/1 var(--font-mono, "JetBrains Mono", ui-monospace, monospace); letter-spacing: .06em}
+/* 星體 */
+.tt-glow{filter: drop-shadow(0 0 4px rgba(255,255,255,.55)) drop-shadow(0 0 14px rgba(233,146,197,.5)) drop-shadow(0 0 28px rgba(136,165,223,.35))}
+.tt-glow-soft{filter: drop-shadow(0 0 3px rgba(255,255,255,.8)) drop-shadow(0 0 8px rgba(255,255,255,.45))}
+.tt-twinkle{animation: tt-twinkle var(--dur-twinkle, 3.2s) ease-in-out infinite; transform-origin: center; transform-box: fill-box}
+@keyframes tt-twinkle{0%,100%{transform: scale(1); opacity: 1}50%{transform: scale(.7); opacity: .6}}
+.tt-spin{animation: tt-spin var(--dur-spin, 1.6s) linear infinite; transform-origin: 50% 50%}
+@keyframes tt-spin{to{transform: rotate(360deg)}}
+.tt-micro{font: 500 12px/1.3 var(--font-mono, "JetBrains Mono", ui-monospace, monospace); letter-spacing: .08em; color: var(--text-muted, #ADADAD)}
+@media (prefers-reduced-motion: reduce){.tt-blob,.tt-cta,.tt-twinkle,.tt-spin{animation: none}.tt-blob,.tt-tab,.tt-btn{transition: none}}

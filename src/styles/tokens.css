@@ -1,0 +1,89 @@
+/* Huebula design tokens — 由設計系統 tokens.json 產生（2026-12-21）。數值改這裡，components.css 會跟著變。 */
+:root {
+  --canvas: #1E2328;  /* 畫面最底層的底色，混色背景還沒畫出來前看到的顏色。 */
+  --mesh-1: #2B5284;  /* 預設混色：深藍。沒選色票時，S1 背景用 mesh-1～mesh-6。 */
+  --mesh-2: #6755A0;  /* 預設混色：紫，也是插圖行星的球體色。 */
+  --mesh-3: #E992C5;  /* 預設混色：粉，小叉星與星點。 */
+  --mesh-4: #51AAC1;  /* 預設混色：青，小星芒。 */
+  --mesh-5: #FFC200;  /* 預設混色：金，小星芒與彎月。 */
+  --mesh-6: #1C1DAB;  /* 預設混色：靛，加深背景。 */
+  --glass: rgba(18, 18, 24, 0.78);  /* 玻璃大卡片的底。78% 是最低值：混色再亮，卡片上的次要文字仍有 4.5:1。 */
+  --glass-sub: rgba(24, 22, 34, 0.55);  /* 玻璃子卡片的底：放入區、濃度卡、面板。只放在玻璃大卡片上。 */
+  --glass-edge: rgba(255, 255, 255, 0.22);  /* 玻璃大卡片的 1px 外框。 */
+  --glass-sub-edge: rgba(255, 255, 255, 0.18);  /* 玻璃子卡片、分段按鈕外框、未選的放入區外框。 */
+  --glass-shine: rgba(255, 255, 255, 0.45);  /* 玻璃上緣的亮邊（inset 陰影用）。 */
+  --well: #1C1C1F;  /* 照片底。不透明中性灰，照片四周只能是它。 */
+  --line: rgba(255, 255, 255, 0.12);  /* 面板裡的分隔線。 */
+  --outline: rgba(255, 255, 255, 0.55);  /* 次要按鈕與膠囊按鈕的外框；已放照片的放入區外框用 0.5。 */
+  --outline-off: rgba(255, 255, 255, 0.28);  /* 停用按鈕的外框。 */
+  --fill-off: rgba(255, 255, 255, 0.04);  /* 停用按鈕、分段按鈕容器的底。 */
+  --tab-on: rgba(255, 255, 255, 0.9);  /* 分段按鈕選中的底，上面放 ink。 */
+  --select-edge: rgba(255, 255, 255, 0.85);  /* 內建色票卡選中時的外框。 */
+  --text: #EDEDED;  /* 主要文字、外框按鈕文字、Logo。 */
+  --text-soft: #D0D0D0;  /* 玻璃上的說明段落、狀態提示（未就緒）。 */
+  --text-muted: #ADADAD;  /* 次要文字：標籤、編號、檔名。玻璃大卡片上約 7:1。 */
+  --text-off: #8E8E8E;  /* 停用按鈕的文字。 */
+  --ink: #111111;  /* 亮底上的字：選中的分頁、主按鈕、照片上的標籤底。 */
+  --ink-soft: #141414;  /* 色票卡亮色上的字（色票依亮度自動切換 ink-soft／#FFFFFF）。 */
+  --cta-1: #88A5DF;  /* 主按鈕「套用色調」的流動漸層第 1 色。 */
+  --cta-2: #A193DC;  /* 主按鈕流動漸層第 2 色。只用藍、紫、青這幾個相近的顏色。 */
+  --cta-3: #6FB6CB;  /* 主按鈕流動漸層第 3 色。 */
+  --planet: {mesh-2};  /* 插圖：帶環行星的球體。 */
+  --orbit: #88A5DF;  /* 插圖：行星的環。 */
+  --spark-pink: {mesh-3};  /* 插圖：小叉星、星點。 */
+  --spark-gold: {mesh-5};  /* 插圖：星芒、彎月。 */
+  --spark-teal: {mesh-4};  /* 插圖：小星芒。 */
+  --font-sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --font-display: "Space Grotesk", "Noto Sans TC", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --space-1: 4px;  /* 分段按鈕內距、色點間距。 */
+  --space-2: 8px;  /* 按鈕之間、色票卡之間。 */
+  --space-3: 12px;  /* 卡片內小間距。 */
+  --space-4: 16px;  /* 照片底內距、面板列間距。 */
+  --space-5: 20px;  /* 大卡片內區塊間距、放入區之間。 */
+  --space-6: 24px;  /* 放入區內距。 */
+  --space-9: 36px;  /* 玻璃大卡片上下內距。 */
+  --space-13: 52px;  /* 玻璃大卡片左右內距。 */
+  --space-14: 56px;  /* 畫面外框（混色露出的寬度），左右 64px。 */
+  --radius-xs: 4px;  /* 照片上的 AFTER／BEFORE 標籤。 */
+  --radius-swatch: 12px;  /* 色票卡。 */
+  --radius-card: 18px;  /* 內建色票卡、玻璃子卡片的小卡。 */
+  --radius-panel: 20px;  /* 照片底、濃度卡、面板。 */
+  --radius-zone: 24px;  /* 放入區。 */
+  --radius-shell: 28px;  /* 玻璃大卡片的左上與右下角。 */
+  --radius-shell-curve: 120px;  /* 玻璃大卡片的右上與左下大圓角（招牌輪廓）。 */
+  --radius-pill: 999px;  /* 所有按鈕、分段按鈕。 */
+  --shadow-glass: inset 0 1.5px 0 rgba(255, 255, 255, 0.45), inset 0 -1px 0 rgba(0, 0, 0, 0.35), 0 30px 80px rgba(0, 0, 0, 0.45), 0 8px 24px rgba(0, 0, 0, 0.3);  /* 玻璃大卡片：上緣亮邊＋落地陰影。 */
+  --shadow-sub: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 12px 32px rgba(0, 0, 0, 0.25);  /* 玻璃子卡片。 */
+  --shadow-cta: inset 0 1.5px 0 rgba(255, 255, 255, 0.55), 0 8px 22px rgba(0, 0, 0, 0.28);  /* 主按鈕。陰影保持中性灰，不帶彩色光暈。 */
+  --shadow-select: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 0 0 2px rgba(255, 255, 255, 0.18), 0 8px 24px rgba(233, 146, 197, 0.3);  /* 內建色票卡選中。 */
+  --shadow-swatch: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 6px 18px rgba(0, 0, 0, 0.18);  /* 色票卡。 */
+  --blur-glass: 28px;  /* 玻璃大卡片 backdrop-filter: blur(28px) saturate(1.9)。 */
+  --blur-sub: 16px;  /* 玻璃子卡片 backdrop-filter: blur(16px) saturate(1.6)。 */
+  --blur-mesh: 90px;  /* 混色色塊的 filter: blur；窄欄用 60px。 */
+  --dur-ui: 160ms;  /* 滑過、按下、分頁切換。 */
+  --dur-color: 1.4s;  /* 背景換成所選色票的顏色。 */
+  --dur-twinkle: 3.2s;  /* 星芒閃爍一輪。 */
+  --dur-spin: 1.6s;  /* 套用中星芒轉一圈。 */
+  --dur-flow: 6s;  /* 主按鈕漸層流動一輪。 */
+  --dur-apply: 5.7s;  /* 套用動畫整段（摘星→收集→墜落→染開）。 */
+}
+
+/* 字級（class 版）*/
+.type-hero{font-family: var(--font-sans); font-size: 52px; line-height: 62px; font-weight: 900; letter-spacing: -0.01em;}  /* S1 主標題，兩行。 */
+.type-title{font-family: var(--font-sans); font-size: 34px; line-height: 41px; font-weight: 900;}  /* 色調名稱、分鏡標題。 */
+.type-heading{font-family: var(--font-sans); font-size: 26px; line-height: 32px; font-weight: 900;}  /* 對話框、面板標題（面板用 20px）。 */
+.type-card-title{font-family: var(--font-sans); font-size: 22px; line-height: 30px; font-weight: 600;}  /* 放入區、卡片標題。 */
+.type-body{font-family: var(--font-sans); font-size: 16px; line-height: 27px; font-weight: 400;}  /* 主說明段落。 */
+.type-label{font-family: var(--font-sans); font-size: 15px; line-height: 22px; font-weight: 600;}  /* 狀態提示、區段標題、按鈕（14px）。 */
+.type-small{font-family: var(--font-sans); font-size: 14px; line-height: 22px; font-weight: 400;}  /* 放入區說明、內建色票名稱（600）。 */
+.type-caption{font-family: var(--font-sans); font-size: 13px; line-height: 20px; font-weight: 400;}  /* 面板註解、分鏡說明。 */
+.type-wordmark{font-family: var(--font-display); font-size: 22px; line-height: 26px; font-weight: 700; letter-spacing: -0.04em;}  /* Logo 字樣，前面固定一顆四角星。 */
+.type-number-lg{font-family: var(--font-display); font-size: 26px; line-height: 30px; font-weight: 500; letter-spacing: -0.02em;}  /* 濃度大數字。 */
+.type-number{font-family: var(--font-display); font-size: 18px; line-height: 22px; font-weight: 700; letter-spacing: -0.02em;}  /* 色票占比。 */
+.type-code{font-family: var(--font-mono); font-size: 13px; line-height: 18px; font-weight: 400;}  /* 色碼、步驟編號、狀態列。 */
+.type-micro{font-family: var(--font-mono); font-size: 12px; line-height: 16px; font-weight: 500; letter-spacing: 0.08em;}  /* 品牌旁標籤、編號、照片標籤 AFTER／BEFORE。 */
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition-duration: 0s !important; }
+}
