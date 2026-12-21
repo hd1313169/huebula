@@ -280,7 +280,7 @@ body{background:var(--canvas);color:var(--text);font-family:var(--font-sans)}
 .viewseg{padding:4px;border:1px solid var(--glass-sub-edge);border-radius:var(--radius-pill);background:var(--fill-off);gap:2px}
 .viewseg .btn{border-radius:var(--radius-pill);border:0;padding:0 16px;height:34px;font-weight:400}
 .viewseg .btn.on{background:var(--tab-on);color:var(--ink);font-weight:600}
-#shell .viewer{top:76px;bottom:112px;left:40px;right:40px}
+#shell .viewer{top:76px;bottom:40px;left:40px;right:40px}
 body.drawer-open #shell .viewer{right:420px}
 .frame{border-radius:2px;box-shadow:0 0 0 14px var(--well),0 0 0 15px rgba(255,255,255,.04)}
 .frame,#gl{border-radius:0}
@@ -338,12 +338,112 @@ select{border:1px solid var(--outline);border-radius:var(--radius-pill);backgrou
   #shell .drawer{left:12px;right:12px;width:auto;top:auto;height:55vh}
 }
 @media (prefers-reduced-motion: reduce){.go{animation:none}#intro{display:none}}
+/* ===== S1 空白狀態 ===== */
+.hb-s1{position:absolute;inset:0;box-sizing:border-box;padding:var(--space-9) var(--space-13);display:flex;flex-direction:column;justify-content:space-between;gap:20px;overflow-y:auto}
+body:not(.at-s1) .hb-s1{display:none}
+body.at-s1 #work{display:none}
+.hb-head{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.hb-head__acts{display:flex;gap:8px;padding-right:40px}
+.hb-head .tt-btn{height:40px}
+.hb-hero{display:flex;align-items:center;justify-content:space-between;gap:32px}
+.hb-hero__txt{flex:1 1 560px;display:flex;flex-direction:column;gap:14px}
+.hb-hero h1{margin:0;font:900 52px/1.2 var(--font-sans);letter-spacing:-.01em}
+.hb-hero p{margin:0;font-size:16px;line-height:1.7;color:var(--text-muted)}
+.hb-hero__art{flex:none;overflow:visible}
+.hb-drops{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.hb-drop{width:100%;border:1px solid var(--glass-sub-edge);border-radius:var(--radius-zone);transition:border-color var(--dur-ui,160ms) ease-out,background var(--dur-ui,160ms) ease-out}
+.hb-drop[data-filled="true"]{border-color:rgba(255,255,255,.5)}
+.hb-drop.hover{border-color:rgba(255,255,255,.85)}
+.hb-drop.hover .tt-drop__halo{transform:scale(1.08)}
+.tt-drop__halo{transition:transform var(--dur-ui,160ms) ease-out}
+.hb-drop__body{display:flex;flex-direction:column;gap:6px;min-width:0}
+.hb-drop__no{font:400 13px/1.3 var(--font-mono);color:var(--text-muted)}
+.hb-drop__title{font-size:22px;font-weight:600;line-height:1.3}
+.hb-drop__file{font-size:20px;font-weight:600;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hb-drop__note{font-size:14px;color:var(--text-muted);line-height:1.5}
+.hb-drop__btn{align-self:flex-start;margin-top:6px;pointer-events:none}
+.hb-thumb{flex:none;width:120px;height:90px;border-radius:14px;overflow:hidden;background:var(--well);box-shadow:0 0 0 1px rgba(255,255,255,.25),0 10px 26px rgba(0,0,0,.35)}
+.hb-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.hb-pickdots{display:flex;gap:4px}
+.hb-pickdots i{width:18px;height:18px;border-radius:50%;box-shadow:0 0 0 1px rgba(255,255,255,.2)}
+.hb-bigdots{flex:none;width:120px;height:90px;display:flex;align-items:center;justify-content:center}
+.hb-bigdots i{width:40px;height:40px;margin-right:-12px;border-radius:50%;opacity:.94;box-shadow:0 6px 16px rgba(0,0,0,.3)}
+.hb-presets{display:flex;flex-direction:column;gap:12px}
+.hb-presets__hd{display:flex;align-items:baseline;gap:12px;font-size:15px;font-weight:600}
+.hb-presets__grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}
+.tt-preset{width:100%}
+.tt-preset__top{width:100%;display:flex;align-items:center;justify-content:space-between}
+.hb-foot{padding-left:40px;display:flex;align-items:center;justify-content:flex-end;gap:20px;flex-wrap:wrap}
+.hb-status{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:600;color:var(--text-soft)}
+.hb-status.ready{color:#fff}
+.hb-cta svg{flex:none}
+.hb-cta .hb-cta__off,.hb-cta .hb-cta__busy{display:none}
+.hb-cta[aria-disabled="true"]:not([aria-busy="true"]) .hb-cta__on{display:none}
+.hb-cta[aria-disabled="true"]:not([aria-busy="true"]) .hb-cta__off{display:block}
+.hb-cta[aria-busy="true"] .hb-cta__on{display:none}
+.hb-cta[aria-busy="true"] .hb-cta__busy{display:block;margin:0 4px}
+@media (max-width:1200px){.hb-presets__grid{grid-template-columns:repeat(4,minmax(0,1fr))}.hb-hero__art{display:none}}
+@media (max-width:900px){
+  .hb-s1{padding:24px 20px;justify-content:flex-start}
+  .hb-head__acts{padding-right:0}
+  .hb-hero h1{font-size:32px}
+  .hb-drops{grid-template-columns:1fr;gap:12px}
+  .hb-drop{min-height:0;padding:16px 18px;gap:16px}
+  .hb-drop .tt-drop__halo{width:64px;height:64px}.hb-drop .tt-drop__halo svg{width:56px;height:56px}
+  .hb-thumb,.hb-bigdots{width:80px;height:60px}
+  .hb-presets__grid{display:flex;overflow-x:auto;scrollbar-width:none}
+  .hb-presets__grid .tt-preset{flex:0 0 132px}
+  .hb-foot{padding-left:0;flex-direction:column;align-items:stretch;gap:12px}
+  .hb-status{justify-content:center}
+  .hb-cta{justify-content:center;min-height:52px}
+}
 </style>
 </head>
-<body>
+<body class="at-s1">
 <div id="intro"><span id="introLogo"></span><div class="word">huebula</div></div>
 <div class="tt tt-mesh" id="bg"><div class="tt-mesh__blobs" id="blobs"></div></div>
 <div class="tt tt-glass" id="shell">
+<section class="hb-s1" id="s1" aria-label="選擇照片">
+  <header class="hb-head">
+    <div class="brand"><span id="s1Logo"></span>huebula<small>COLOR PICKUP</small></div>
+    <div class="hb-head__acts">
+      <button class="tt-btn" type="button" id="reshuffle">重新混色</button>
+      <button class="tt-btn" type="button" id="openCard">開啟風格卡</button>
+    </div>
+  </header>
+  <div class="hb-hero">
+    <div class="hb-hero__txt">
+      <h1>喜歡哪張照片的顏色，<br>就把它摘下來。</h1>
+      <p>把喜歡照片的色調，套到你的照片上。</p>
+    </div>
+    <svg class="tt-glow hb-hero__art" width="260" height="170" viewBox="0 0 260 170" aria-hidden="true">
+      <ellipse cx="88" cy="96" rx="62" ry="20" fill="none" stroke="#88A5DF" stroke-width="3" transform="rotate(-24 88 96)"/>
+      <circle cx="88" cy="96" r="26" fill="#6755A0"/><circle cx="140" cy="62" r="5" fill="#E992C5"/><circle cx="40" cy="130" r="4" fill="#88A5DF"/>
+      <path class="tt-twinkle" d="M190 10C192 40 205 53 235 55C205 57 192 70 190 100C188 70 175 57 145 55C175 53 188 40 190 10Z" fill="#EDEDED"/>
+      <path class="tt-twinkle" style="animation-delay:-1.1s" d="M238 112C239 124 244 129 256 130C244 131 239 136 238 148C237 136 232 131 220 130C232 129 237 124 238 112Z" fill="#FFC200"/>
+      <path class="tt-twinkle" style="animation-delay:-2s" d="M30 20C31 30 35 34 45 35C35 36 31 40 30 50C29 40 25 36 15 35C25 34 29 30 30 20Z" fill="#51AAC1"/>
+      <g stroke="#E992C5" stroke-width="3" stroke-linecap="round"><path d="M160 130l14 14M174 130l-14 14"/></g>
+    </svg>
+  </div>
+  <div class="hb-drops">
+    <button class="tt-glass-sub tt-drop hb-drop" type="button" id="dropRef" data-filled="false" aria-label="01 喜歡的照片：選擇照片"></button>
+    <button class="tt-glass-sub tt-drop hb-drop" type="button" id="dropMine" data-filled="false" aria-label="02 你的照片：選擇照片"></button>
+  </div>
+  <div class="hb-presets">
+    <div class="hb-presets__hd"><span>或直接拿一份現成的</span><span class="tt-micro" id="presetCount"></span></div>
+    <div class="hb-presets__grid" id="presetGrid"></div>
+  </div>
+  <footer class="hb-foot">
+    <span class="hb-status" id="s1Status" aria-live="polite"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C12.8 7 17 11.2 24 12C17 12.8 12.8 17 12 24C11.2 17 7 12.8 0 12C7 11.2 11.2 7 12 0Z" fill="currentColor"/></svg><span></span></span>
+    <button class="tt-cta hb-cta" type="button" id="applyBtn" aria-disabled="true">
+      <svg class="hb-cta__off" width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><ellipse cx="14" cy="19" rx="13" ry="4.2" fill="none" stroke="#6A6A6A" stroke-width="1.4" transform="rotate(-20 14 19)"/><circle cx="14" cy="19" r="7" fill="none" stroke="#6A6A6A" stroke-width="1.6"/><path d="M27 1.5C27.4 5.6 28.9 7.1 33 7.5C28.9 7.9 27.4 9.4 27 13.5C26.6 9.4 25.1 7.9 21 7.5C25.1 7.1 26.6 5.6 27 1.5Z" fill="#6A6A6A"/></svg>
+      <svg class="hb-cta__on tt-glow-soft" width="34" height="34" viewBox="0 0 34 34" aria-hidden="true" style="overflow:visible"><defs><radialGradient id="applyPlanet" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#6755A0"/><stop offset="0.55" stop-color="#2B2450"/><stop offset="1" stop-color="#111111"/></radialGradient><linearGradient id="applyRing" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#111111" stop-opacity="0.35"/><stop offset="0.5" stop-color="#111111"/><stop offset="1" stop-color="#111111" stop-opacity="0.35"/></linearGradient></defs><g transform="rotate(-20 14 19)"><path d="M1 19A13 4.2 0 0 1 27 19" fill="none" stroke="url(#applyRing)" stroke-width="1.4"/></g><circle cx="14" cy="19" r="7" fill="url(#applyPlanet)"/><path d="M8.4 16.2C9.6 13.6 12 12.2 14.6 12.1" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="1.2" stroke-linecap="round"/><path d="M8.6 21.2C11.4 22.4 16.4 22 19.6 20.2" fill="none" stroke="#E992C5" stroke-opacity="0.5" stroke-width="1" stroke-linecap="round"/><g transform="rotate(-20 14 19)"><path d="M27 19A13 4.2 0 0 1 1 19" fill="none" stroke="#111111" stroke-width="1.8" stroke-linecap="round"/></g><path class="tt-twinkle" d="M27 1.5C27.4 5.6 28.9 7.1 33 7.5C28.9 7.9 27.4 9.4 27 13.5C26.6 9.4 25.1 7.9 21 7.5C25.1 7.1 26.6 5.6 27 1.5Z" fill="#FFFFFF"/><path class="tt-twinkle" style="animation-delay:-1.4s" d="M4.5 3.5C4.7 5.4 5.4 6.1 7.3 6.3C5.4 6.5 4.7 7.2 4.5 9.1C4.3 7.2 3.6 6.5 1.7 6.3C3.6 6.1 4.3 5.4 4.5 3.5Z" fill="#111111"/><circle cx="30.5" cy="26" r="1.2" fill="#FFFFFF"/><circle cx="24" cy="31" r="0.8" fill="#111111"/></svg>
+      <svg class="hb-cta__busy tt-spin tt-glow-soft" width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C12.8 7 17 11.2 24 12C17 12.8 12.8 17 12 24C11.2 17 7 12.8 0 12C7 11.2 11.2 7 12 0Z" fill="#111111"/></svg>
+      <span class="hb-cta__txt">套用色調</span>
+    </button>
+  </footer>
+</section>
+<div id="work">
 <header class="topbar">
   <div class="brand"><span id="brandLogo"></span>huebula<small>COLOR PICKUP</small></div>
   <div class="viewseg">
@@ -351,10 +451,10 @@ select{border:1px solid var(--outline);border-radius:var(--radius-pill);backgrou
     <button class="btn" data-mode="2">前後比較</button>
     <button class="btn" data-mode="3">參考照片</button>
   </div>
+  <button class="btn" id="backBtn">換照片</button>
   <button class="btn ic" id="undo" title="復原（Ctrl+Z）" aria-label="復原">↶</button>
   <button class="btn ic" id="redo" title="重做（Ctrl+Shift+Z）" aria-label="重做">↷</button>
   <button class="btn" id="drawerBtn">調整</button>
-  <button class="btn" id="exportAll" style="display:none">下載全部</button>
   <button class="btn acc" id="exportOne">下載</button>
 </header>
 
@@ -369,18 +469,6 @@ select{border:1px solid var(--outline);border-radius:var(--radius-pill);backgrou
   </div>
 </main>
 
-<div class="dock">
-  <div class="dk">
-    <div class="dk-row"><div class="drop" id="refDrop" title="放入喜歡的照片">+</div><div class="mini-pal" id="refMini"></div></div>
-    <div class="dk-lab">喜歡的色調</div>
-  </div>
-  <div class="dk-arrow">→</div>
-  <div class="dk">
-    <div class="film" id="film"></div>
-    <div class="dk-lab">你的照片</div>
-  </div>
-  <button class="go" id="matchBtn">套用色調</button>
-</div>
 
 <aside class="drawer" id="drawer">
   <div class="sec">
@@ -434,7 +522,6 @@ select{border:1px solid var(--outline);border-radius:var(--radius-pill);backgrou
       </div>
       <div class="sl"><label>色彩轉移</label><input type="range" id="xfer" min="0" max="100" step="1"><output id="xferO"></output></div>
       <div class="sl"><label>取色方式</label><select id="palMode"><option value="designer">挑代表色</option><option value="area">依面積</option></select><span></span></div>
-      <label class="optline"><input type="checkbox" id="oAnim" checked>套用時播放取色動畫</label>
     </details>
     <details class="grp">
       <summary>匯出與分享</summary>
@@ -453,8 +540,10 @@ select{border:1px solid var(--outline);border-radius:var(--radius-pill);backgrou
   </div>
 </aside>
 </div>
+</div>
 <input type="file" id="fileRef" accept="image/*" hidden>
-<input type="file" id="fileTgt" accept="image/*" multiple hidden>
+<input type="file" id="fileTgt" accept="image/*" hidden>
+<input type="file" id="fileCard" accept="image/png" hidden>
 <input type="file" id="fileJson" accept=".json,application/json,image/png" hidden>
 <div class="toast" id="toast"></div>
 <script>
@@ -499,7 +588,6 @@ function mergeState(p){ // 允許預設只寫部分欄位
 // 內建預設（原創主題）
 const H = (h,s,l)=>({h,s,l});
 const BUILTIN = [
-  {name:'原始', colors:['#ddd','#aaa','#777'], state:{}},
   {name:'苔原薄荷', colors:['#8fceb3','#5d9576','#4a6e5f','#b07655'], state:{
     basic:{contrast:-10,highlights:-25,shadows:20,blacks:10,temp:-5,vibrance:5},
     hsl:{yellow:H(25,-25,0),green:H(40,-5,10),aqua:H(-15,15,0),blue:H(-25,-15,0),purple:H(0,-30,0),red:H(-5,5,0)},
@@ -956,7 +1044,7 @@ function autoMatch(){
    狀態、圖片
    ==================================================================== */
 const $=id=>document.getElementById(id);
-let state=defaultState(), presetName='原始';
+let state=defaultState(), presetName='';
 let ref=null;              // {name, w, h, tex, thumb}
 const targets=[];          // 同上
 let ci=0;                  // 目前照片
@@ -968,49 +1056,33 @@ async function fileToImg(file){
   let bmp;
   try{bmp=await createImageBitmap(file,{imageOrientation:'from-image'});}
   catch(e){bmp=await new Promise((res,rej)=>{const im=new Image();im.onload=()=>res(im);im.onerror=()=>rej(new Error('無法讀取 '+file.name+'（瀏覽器不支援此格式，HEIC 請先轉成 JPG）'));im.src=URL.createObjectURL(file);});}
-  return canvasToImg(bmp, file.name.replace(/\.[^.]+$/,''));
+  const o=canvasToImg(bmp, file.name.replace(/\.[^.]+$/,''));o.file=file.name;return o;
 }
 function canvasToImg(src,name){
   const W=src.width,Hh=src.height,sc=Math.min(1,MAXTEX/Math.max(W,Hh));
   const c=document.createElement('canvas');c.width=Math.round(W*sc);c.height=Math.round(Hh*sc);
   c.getContext('2d').drawImage(src,0,0,c.width,c.height);
   const t=document.createElement('canvas');const ts=Math.min(1,240/Math.max(c.width,c.height));t.width=c.width*ts;t.height=c.height*ts;t.getContext('2d').drawImage(c,0,0,t.width,t.height);
-  const o={name,w:c.width,h:c.height,tex:makeTex(c),thumb:t.toDataURL('image/jpeg',.8),scaled:sc<1};o.tex._img=o;return o;
+  const o={name,ow:W,oh:Hh,w:c.width,h:c.height,tex:makeTex(c),thumb:t.toDataURL('image/jpeg',.8),scaled:sc<1};o.tex._img=o;return o;
 }
 function setRef(img){
   if(ref)gl.deleteTexture(ref.tex);
   ref=img;
-  $('refDrop').innerHTML=`<img src="${img.thumb}" alt="">`;
-  updateCTA();
   refPal=palette(readSmall(ref,ref.tex,1,state));
   renderSw($('refSw'),refPal);
-  ($('refMini')||{}).innerHTML=refPal.map(p=>`<i style="background:${p.hex}"></i>`).join('');
-  applyTheme(refPal);
   updatePins();
+  setPick({kind:'photo'});
 }
-function addTargets(imgs){
-  imgs.forEach(i=>targets.push(i));
-  ci=targets.length-imgs.length;
-  renderFilm();fit();request();scheduleStats();
+function addTargets(imgs){ // 一次只處理一張照片
+  targets.forEach(t=>gl.deleteTexture(t.tex));targets.length=0;
+  targets.push(imgs[0]);ci=0;
+  renderS1();fit();request();scheduleStats();
 }
-function updateCTA(){$('matchBtn').disabled=!ref||!targets.length||showing;$('exportAll').style.display=targets.length>1?'':'none';$('exportAll').textContent=`下載全部（${targets.length}）`;}
-function renderFilm(){updateCTA();
-  const f=$('film');
-  f.innerHTML=targets.map((t,i)=>`<div class="th ${i===ci?'cur':''}" data-i="${i}" title="${t.name}"><img src="${t.thumb}" alt=""><div class="x" data-x="${i}">×</div></div>`).join('')+
-    `<div class="add" id="addTgt" title="可一次選多張">＋ 加入</div>`;
-}
-$('film').addEventListener('click',e=>{
-  const x=e.target.closest('[data-x]');
-  if(x){const i=+x.dataset.x;gl.deleteTexture(targets[i].tex);targets.splice(i,1);if(ci>=targets.length)ci=Math.max(0,targets.length-1);renderFilm();fit();request();scheduleStats();return;}
-  const th=e.target.closest('.th');if(th){ci=+th.dataset.i;renderFilm();fit();request();scheduleStats();return;}
-  if(e.target.closest('#addTgt'))$('fileTgt').click();
-});
-$('palMode').onchange=e=>{palMode=e.target.value;if(ref){refPal=palette(readSmall(ref,ref.tex,1,state));renderSw($('refSw'),refPal);($('refMini')||{}).innerHTML=refPal.map(p=>`<i style="background:${p.hex}"></i>`).join('');}updateStats();updatePins();};
-$('refDrop').onclick=()=>$('fileRef').click();
-$('fileRef').onchange=async e=>{const f=e.target.files[0];if(f){const sd=await readStyleFromPng(f);if(sd){applyStyleData(sd);e.target.value='';return;}try{setRef(await fileToImg(f));toast('已取色');}catch(err){toast(err.message);}}e.target.value='';};
-$('fileTgt').onchange=async e=>{await loadTargets([...e.target.files]);e.target.value='';};
+$('palMode').onchange=e=>{palMode=e.target.value;if(ref){refPal=palette(readSmall(ref,ref.tex,1,state));renderSw($('refSw'),refPal);if(pick&&pick.kind==='photo')setPick(pick);}updateStats();updatePins();};
+$('fileRef').onchange=async e=>{const fs=[...e.target.files];e.target.value='';await refFromFiles(fs);};
+$('fileTgt').onchange=async e=>{const fs=[...e.target.files];e.target.value='';await loadTargets(fs);};
 async function loadTargets(files){
-  const imgs=[];for(const f of files){if(!f.type.startsWith('image/'))continue;
+  const imgs=[];for(const f of files.slice(0,1)){if(!f.type.startsWith('image/'))continue;
     const sd=await readStyleFromPng(f);if(sd){applyStyleData(sd);continue;}
     try{imgs.push(await fileToImg(f));}catch(err){toast(err.message);}}
   if(imgs.length){addTargets(imgs);if(imgs.some(i=>i.scaled))toast('照片超過 GPU 上限，已縮到 '+MAXTEX+'px');}
@@ -1021,8 +1093,8 @@ function dropZone(el,fn){
   el.addEventListener('dragleave',()=>el.classList.remove('hover'));
   el.addEventListener('drop',e=>{e.preventDefault();e.stopPropagation();el.classList.remove('hover');fn([...e.dataTransfer.files].filter(f=>f.type.startsWith('image/')));});
 }
-dropZone($('refDrop'),async fs=>{if(fs[0]){const sd=await readStyleFromPng(fs[0]);if(sd)return applyStyleData(sd);}if(fs[0])try{setRef(await fileToImg(fs[0]));toast('已取色');}catch(e){toast(e.message);}});
-dropZone($('film'),fs=>loadTargets(fs));
+dropZone($('dropRef'),fs=>refFromFiles(fs));
+dropZone($('dropMine'),fs=>loadTargets(fs));
 dropZone($('viewer'),fs=>loadTargets(fs));
 document.addEventListener('dragover',e=>e.preventDefault());
 document.addEventListener('drop',e=>{e.preventDefault();loadTargets([...e.dataTransfer.files]);});
@@ -1209,7 +1281,7 @@ const RESET_KEYS={light:['exposure','contrast','highlights','shadows','whites','
 document.querySelectorAll('[data-reset]').forEach(b=>b.onclick=e=>{e.preventDefault();e.stopPropagation();const g=b.dataset.reset,d=defaultState();
   if(RESET_KEYS[g])RESET_KEYS[g].forEach(k=>state.basic[k]=d.basic[k]);else state[g]=d[g];syncUI();changed();commit();});
 
-function changed(blendOnly){request();scheduleStats();if(!blendOnly)setName('自訂');}
+function changed(){request();scheduleStats();}
 function setName(n){const ch=n!==presetName;presetName=n;$('curName').value=n;renderChips();
   if(ch&&!matchMedia('(prefers-reduced-motion: reduce)').matches)$('curName').animate([{filter:'blur(10px)',transform:'translateX(24px)',opacity:0},{filter:'blur(0)',transform:'none',opacity:1}],{duration:420,easing:'cubic-bezier(.2,.8,.2,1)'});}
 $('curName').addEventListener('change',()=>{presetName=$('curName').value.trim()||presetName;$('curName').value=presetName;renderChips();commit();});
@@ -1238,8 +1310,7 @@ $('chips').onclick=e=>{
   const c=e.target.closest('.chip');if(!c)return;const p=all[+c.dataset.i];
   const next=mergeState(p.state);next.blend=state.blend;
   tweenTo(next,p.name);
-  const cols=p.name==='原始'?null:chipCols(p);
-  applyTheme(cols?cols.map(h=>({hex:h})):(refPal.length?refPal:null));
+  applyTheme(chipCols(p).map(h=>({hex:h})));
 };
 function tweenTo(next,name){
   const from=clone(state),t0=performance.now(),D=480;
@@ -1285,13 +1356,12 @@ function runMatch(){
   $('busy').classList.add('show');
   setTimeout(()=>{
     const st=autoMatch();$('busy').classList.remove('show');
-    const name=ref.name+' 色調';
-    const anim=$('oAnim').checked&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&refPal.length;
+    const name=nextToneName();
+    const anim=!matchMedia('(prefers-reduced-motion: reduce)').matches&&refPal.length;
     if(anim) playShow(st,name);
     else{tweenTo(st,name);if(mode!==0)setMode(0);}
   },30);
 }
-$('matchBtn').onclick=runMatch;
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const STAR_SVG=c=>`<svg viewBox="0 0 24 24"><path d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z" fill="${c}" stroke="#111" stroke-width="2"/></svg>`;
 function burst(F){
@@ -1301,7 +1371,7 @@ function burst(F){
     d.animate([{transform:`translate(${x0}px,${y0}px) scale(0) rotate(0deg)`,opacity:1},{transform:`translate(${x0+Math.cos(a)*r}px,${y0+Math.sin(a)*r}px) scale(${s}) rotate(90deg)`,opacity:1,offset:.6},{transform:`translate(${x0+Math.cos(a)*r*1.1}px,${y0+Math.sin(a)*r*1.1}px) scale(0) rotate(160deg)`,opacity:0}],{duration:900+Math.random()*300,easing:'cubic-bezier(.2,.8,.3,1)',fill:'forwards'}).finished.then(()=>d.remove());}
 }
 async function playShow(st,name){
-  showing=true;removeLoupe();$('matchBtn').disabled=true;
+  showing=true;removeLoupe();
   const F=$('frame');
   const rel=el=>{const a=el.getBoundingClientRect(),b=F.getBoundingClientRect();return [a.left-b.left-F.clientLeft+a.width/2,a.top-b.top-F.clientTop+a.height/2];};
   const cap=document.createElement('div');cap.className='stagecap';F.appendChild(cap);
@@ -1420,6 +1490,7 @@ function applyStyleData(d){
   const name=d.n||'分享的風格';const st=mergeState(d.s);
   userPresets=userPresets.filter(x=>x.name!==name);userPresets.push({name,colors:d.c||[],state:st});
   localStorage.setItem(LS,JSON.stringify(userPresets));renderChips();
+  if(atS1()){setPick({kind:'card',name,state:st,colors:d.c||[]});return;}
   tweenTo(clone(st),name);toast('已套用風格「'+name+'」');
 }
 $('linkBtn').onclick=()=>{
@@ -1525,7 +1596,6 @@ async function exportImg(img){
   download(blob,`${safe(img.name)}_${safe(presetName)}.${fmt==='jpeg'?'jpg':'png'}`);request();
 }
 $('exportOne').onclick=async()=>{if(!cur())return toast('沒有照片');await exportImg(cur());toast(`已匯出 ${cur().w}×${cur().h}`);};
-$('exportAll').onclick=async()=>{if(!targets.length)return toast('沒有照片');for(const t of targets){await exportImg(t);await new Promise(r=>setTimeout(r,350));}toast(`已匯出 ${targets.length} 張`);};
 function download(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);}
 function copy(t){navigator.clipboard?.writeText(t.toUpperCase()).then(()=>toast('已複製 '+t.toUpperCase()),()=>toast(t.toUpperCase()));}
 let tt=0;function toast(m){const e=$('toast');e.textContent=m;e.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('show'),2000);}
@@ -1599,15 +1669,105 @@ function applyTheme(pal){
   setMeshColors(pal.map(p=>p.hex));
   const c=pal.map(p=>p.hex);setBrandLogo([0,1,2,3].map(i=>c[i]||LOGO_DEFAULT[i]));
 }
+/* ---- S1 空白狀態 ---- */
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ICON_PLUS='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
+const ICON_SWAP='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg>';
+const ICON_CHECK='<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+const ART_PLANET='<span class="tt-drop__halo" aria-hidden="true" style="background:radial-gradient(circle,rgba(103,85,160,.6) 0%,rgba(233,146,197,.18) 45%,rgba(233,146,197,0) 70%)"><svg class="tt-glow" width="84" height="84" viewBox="0 0 84 84" style="overflow:visible"><defs><linearGradient id="dzPlanet" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E992C5"/><stop offset="1" stop-color="#6755A0"/></linearGradient></defs><ellipse cx="42" cy="42" rx="38" ry="12" fill="none" stroke="#88A5DF" stroke-width="2.5" transform="rotate(-22 42 42)"/><circle cx="42" cy="42" r="17" fill="url(#dzPlanet)"/><path d="M70 6C70.6 12 73 14.4 79 15C73 15.6 70.6 18 70 24C69.4 18 67 15.6 61 15C67 14.4 69.4 12 70 6Z" fill="#FFC200"/><circle cx="14" cy="68" r="2.5" fill="#51AAC1"/></svg></span>';
+const ART_MOON='<span class="tt-drop__halo" aria-hidden="true" style="background:radial-gradient(circle,rgba(81,170,193,.55) 0%,rgba(255,194,0,.14) 45%,rgba(255,194,0,0) 70%)"><svg class="tt-glow" width="84" height="84" viewBox="0 0 84 84" style="overflow:visible"><defs><linearGradient id="dzMoon" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFC200"/><stop offset="1" stop-color="#E992C5"/></linearGradient></defs><path d="M50 10a32 32 0 1 0 24 48A26 26 0 0 1 50 10Z" fill="url(#dzMoon)"/><path d="M22 14C22.5 19 24.5 21 29.5 21.5C24.5 22 22.5 24 22 29C21.5 24 19.5 22 14.5 21.5C19.5 21 21.5 19 22 14Z" fill="#51AAC1"/><circle cx="70" cy="20" r="2.5" fill="#88A5DF"/></svg></span>';
+let pick=null;      // 喜歡的色調：{kind:'photo'}｜{kind:'preset',i}｜{kind:'card',name,state,colors}
+let applying=false;
+const atS1=()=>document.body.classList.contains('at-s1');
+const presetCols=p=>chipCols(p).slice(0,4);
+function pickColors(){
+  if(!pick)return null;
+  if(pick.kind==='photo')return refPal.map(p=>p.hex);
+  if(pick.kind==='preset')return presetCols(BUILTIN[pick.i]);
+  return (pick.colors||[]).map(fullHex);
+}
+function s1StatusText(){
+  if(applying)return '正在摘下 5 個代表色…';
+  if(pick&&cur())return '準備好了';
+  if(pick)return '還差你的照片';
+  if(cur())return '還差喜歡的色調';
+  return '先放入喜歡的照片，或選一份內建色票';
+}
+function renderS1(){
+  const R=$('dropRef'),M=$('dropMine');
+  const btn=(icon,t)=>`<span class="tt-btn tt-btn--sm hb-drop__btn">${icon}${t}</span>`;
+  if(!pick){
+    R.innerHTML=ART_PLANET+`<span class="hb-drop__body"><span class="hb-drop__no">01</span><span class="hb-drop__title">喜歡的照片</span><span class="hb-drop__note">拖進來，或點擊選擇。顏色會從這張摘下來。</span>${btn(ICON_PLUS,'選擇照片')}</span>`;
+    R.setAttribute('aria-label','01 喜歡的照片：選擇照片');
+  }else if(pick.kind==='photo'){
+    R.innerHTML=`<span class="hb-thumb"><img src="${ref.thumb}" alt=""></span><span class="hb-drop__body"><span class="hb-drop__no">01 · 喜歡的照片</span><span class="hb-drop__file">${esc(ref.file||ref.name)}</span><span class="hb-pickdots">${refPal.map(p=>`<i style="background:${p.hex}"></i>`).join('')}</span>${btn(ICON_SWAP,'更換')}</span>`;
+    R.setAttribute('aria-label','01 喜歡的照片：'+(ref.file||ref.name)+'，更換');
+  }else if(pick.kind==='preset'){
+    const p=BUILTIN[pick.i];
+    R.innerHTML=`<span class="hb-bigdots" aria-hidden="true">${presetCols(p).map(c=>`<i style="background:${c}"></i>`).join('')}</span><span class="hb-drop__body"><span class="hb-drop__title">${esc(p.name)}</span>${btn(ICON_PLUS,'改用照片')}</span>`;
+    R.setAttribute('aria-label','已選內建色票 '+p.name+'，改用照片');
+  }else{
+    R.innerHTML=`<span class="hb-bigdots" aria-hidden="true">${pickColors().slice(0,4).map(c=>`<i style="background:${c}"></i>`).join('')}</span><span class="hb-drop__body"><span class="hb-drop__no">01 · 已載入風格卡</span><span class="hb-drop__file">${esc(pick.name)}</span><span class="hb-drop__note">朋友分享的風格，已經準備好了。</span>${btn(ICON_PLUS,'改用照片')}</span>`;
+    R.setAttribute('aria-label','已載入風格卡 '+pick.name+'，改用照片');
+  }
+  R.dataset.filled=pick?'true':'false';
+  const t=cur();
+  if(!t){
+    M.innerHTML=ART_MOON+`<span class="hb-drop__body"><span class="hb-drop__title">你的照片</span>${btn(ICON_PLUS,'選擇照片')}</span>`;
+    M.setAttribute('aria-label','02 你的照片：選擇照片');
+  }else{
+    M.innerHTML=`<span class="hb-thumb"><img src="${t.thumb}" alt=""></span><span class="hb-drop__body"><span class="hb-drop__no">02 · 你的照片</span><span class="hb-drop__file">${esc(t.file||t.name)}</span><span class="hb-drop__note">${t.ow} × ${t.oh}</span>${btn(ICON_SWAP,'更換')}</span>`;
+    M.setAttribute('aria-label','02 你的照片：'+(t.file||t.name)+'，更換');
+  }
+  M.dataset.filled=t?'true':'false';
+  $('presetGrid').querySelectorAll('.tt-preset').forEach((b,i)=>b.setAttribute('aria-pressed',pick&&pick.kind==='preset'&&pick.i===i?'true':'false'));
+  const st=$('s1Status');st.lastElementChild.textContent=s1StatusText();st.classList.toggle('ready',!!(pick&&cur())||applying);
+  const cta=$('applyBtn');
+  cta.setAttribute('aria-disabled',(applying||!(pick&&cur()))?'true':'false');
+  if(applying)cta.setAttribute('aria-busy','true');else cta.removeAttribute('aria-busy');
+  cta.querySelector('.hb-cta__txt').textContent=applying?'套用中…':'套用色調';
+}
+function updateCTA(){renderS1();}
+function setPick(p){pick=p;const c=pickColors();applyTheme(c?c.map(h=>({hex:h})):null);renderS1();}
+$('presetGrid').innerHTML=BUILTIN.map((p,i)=>`<button type="button" class="tt-preset" aria-pressed="false" data-i="${i}"><span class="tt-preset__top"><span class="tt-dots">${presetCols(p).map(c=>`<span class="tt-dot" style="--c:${c}"></span>`).join('')}</span><span class="tt-check" aria-hidden="true">${ICON_CHECK}</span></span><span>${esc(p.name)}</span></button>`).join('');
+$('presetCount').textContent=BUILTIN.length+' 份內建色票';
+$('presetGrid').onclick=e=>{const b=e.target.closest('.tt-preset');if(!b)return;const i=+b.dataset.i;
+  if(pick&&pick.kind==='preset'&&pick.i===i)setPick(ref?{kind:'photo'}:null);else setPick({kind:'preset',i});};
+$('dropRef').onclick=()=>$('fileRef').click();
+$('dropMine').onclick=()=>$('fileTgt').click();
+$('openCard').onclick=()=>$('fileCard').click();
+$('fileCard').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const sd=await readStyleFromPng(f);if(sd)applyStyleData(sd);else toast('這張圖不是風格卡');};
+$('reshuffle').onclick=()=>{meshSeed++;ttMesh($('blobs'),meshColors,meshSeed);};
+async function refFromFiles(fs){
+  const f=fs[0];if(!f)return;
+  const sd=await readStyleFromPng(f);if(sd)return applyStyleData(sd);
+  try{setRef(await fileToImg(f));}catch(err){toast(err.message);}
+}
+let toneSeq=0;try{toneSeq=+localStorage.getItem('huebula-tone-seq')||0;}catch(e){}
+function nextToneName(){toneSeq++;try{localStorage.setItem('huebula-tone-seq',toneSeq);}catch(e){}return '新色票'+String(toneSeq).padStart(2,'0');}
+function goWork(){document.body.classList.remove('at-s1');fit();request();}
+function goS1(){document.body.classList.add('at-s1');renderS1();}
+$('backBtn').onclick=goS1;
+$('applyBtn').onclick=()=>{
+  if($('applyBtn').getAttribute('aria-disabled')==='true')return;
+  applying=true;renderS1();
+  setTimeout(()=>{
+    applying=false;goWork();
+    if(pick.kind==='photo')runMatch();
+    else{const p=pick.kind==='preset'?BUILTIN[pick.i]:pick;const next=mergeState(p.state);next.blend=100;tweenTo(next,p.name);if(mode!==0)setMode(0);}
+    renderS1();
+  },60);
+};
 /* ---- 右側調整抽屜 ---- */
 function setDrawer(open){document.body.classList.toggle('drawer-open',open);$('drawerBtn').classList.toggle('on',open);setTimeout(()=>{fit();request();},420);}
 $('drawerBtn').onclick=()=>setDrawer(!document.body.classList.contains('drawer-open'));
 addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('drawer-open')&&!e.target.matches('input'))setDrawer(false);});
 if(innerWidth>1100){document.body.classList.add('drawer-open');$('drawerBtn').classList.add('on');}
-ttMesh($('blobs'),meshColors,meshSeed);setBrandLogo();
+ttMesh($('blobs'),meshColors,meshSeed);setBrandLogo();$('s1Logo').innerHTML=logoSVG(LOGO_DEFAULT);
 buildHsl();renderChips();syncUI();$('curName').value=presetName;
 $('blendO').textContent='100%';
-loadSamples();
+if(location.hash.includes('match'))loadSamples();
+renderS1();
 commit();
 fit();request();
 (function intro(){
@@ -1618,7 +1778,7 @@ fit();request();
 })();
 // 網址 #match 會自動配對（測試用）
 if(location.hash.startsWith('#style=')){try{applyStyleData(JSON.parse(unb64(location.hash.slice(7))));}catch(e){toast('分享連結無法讀取');}}
-else if(location.hash.includes('match'))setTimeout(runMatch,300);
+else if(location.hash.includes('match'))setTimeout(()=>$('applyBtn').click(),300);
 </script>
 </body>
 </html>
