@@ -4,12 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>huebula</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32' aria-hidden='true'%3E%3Cdefs%3E%3CradialGradient id='hbf1' cx='0.25' cy='0.3' r='0.6'%3E%3Cstop offset='0' stop-color='%23E992C5'/%3E%3Cstop offset='1' stop-color='%23E992C5' stop-opacity='0'/%3E%3C/radialGradient%3E%3CradialGradient id='hbf2' cx='0.8' cy='0.35' r='0.6'%3E%3Cstop offset='0' stop-color='%2351AAC1'/%3E%3Cstop offset='1' stop-color='%2351AAC1' stop-opacity='0'/%3E%3C/radialGradient%3E%3CradialGradient id='hbf3' cx='0.5' cy='0.9' r='0.55'%3E%3Cstop offset='0' stop-color='%23FFC200'/%3E%3Cstop offset='1' stop-color='%23FFC200' stop-opacity='0'/%3E%3C/radialGradient%3E%3CclipPath id='hbfc'%3E%3Ccircle cx='16' cy='16' r='10'/%3E%3C/clipPath%3E%3C/defs%3E%3Cg clip-path='url%28%23hbfc%29'%3E%3Crect x='6' y='6' width='20' height='20' fill='%236755A0'/%3E%3Crect x='6' y='6' width='20' height='20' fill='url%28%23hbf1%29'/%3E%3Crect x='6' y='6' width='20' height='20' fill='url%28%23hbf2%29'/%3E%3Crect x='6' y='6' width='20' height='20' fill='url%28%23hbf3%29'/%3E%3C/g%3E%3Cpath d='M1 16A15 4.6 0 0 0 31 16' transform='rotate%28-22 16 16%29' fill='none' stroke='%23FFFFFF' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E%0A">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;600;900&family=Space+Grotesk:wght@500;700&display=swap">
+<link rel="stylesheet" href="styles/tokens.css">
+<link rel="stylesheet" href="styles/components.css">
 <style>
 :root{
-  --acc:#c8f031; --accInk:#111;
+  --acc:#EDEDED; --accInk:#111;
   --glass:rgba(26,26,30,.52); --glass2:rgba(255,255,255,.07); --line:rgba(255,255,255,.12);
   --txt:#f4f4f2; --mut:rgba(244,244,242,.58);
-  --ink:#f4f4f2; --paper:#1c1c20; --muted:rgba(244,244,242,.58);
   --sans:"Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;
   --mono:ui-monospace,"Cascadia Mono",Consolas,monospace;
   --round:"SF Pro Rounded","Nunito","Arial Rounded MT Bold",system-ui,sans-serif;
@@ -18,7 +22,6 @@
 html,body{margin:0;height:100%}
 body{background:#111113;color:var(--txt);font:13px/1.45 var(--sans);overflow:hidden;-webkit-font-smoothing:antialiased}
 button,select,input{font:inherit;color:inherit}
-#ambient{position:fixed;inset:-15%;z-index:0;filter:blur(80px) saturate(1.25);opacity:.8;transition:background 1.2s ease}
 #grain{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E")}
 .glass{background:var(--glass);-webkit-backdrop-filter:blur(26px) saturate(1.5);backdrop-filter:blur(26px) saturate(1.5);border:1px solid var(--line)}
 
@@ -190,7 +193,6 @@ select option{background:#222;color:#fff}
 /* ===== v3.1：中性背景、放寬間距、收斂圓角 ===== */
 :root{--bg:#1c1c1e;--panel:#141416;--panel2:#202023;--line:rgba(255,255,255,.09);--r:6px}
 body{background:var(--bg)}
-#ambient,#grain{display:none}
 .glass{background:var(--panel);-webkit-backdrop-filter:none;backdrop-filter:none;border:0}
 .btn{border-radius:var(--r);padding:8px 14px;background:var(--panel2);border-color:transparent}
 .btn:hover{background:#2c2c30}
@@ -264,22 +266,95 @@ details.grp[open]>summary{margin-bottom:4px}
 .btngrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .btngrid .btn:first-child{grid-column:1/-1}
 .sec>h3{margin-bottom:6px}
+
+/* ===== Huebula 基礎：混色背景＋玻璃大卡片（tokens.css／components.css） ===== */
+:root{--acc:#EDEDED;--accInk:#111;--sans:var(--font-sans);--mono:var(--font-mono);--round:var(--font-display);--txt:var(--text);--mut:var(--text-muted)}
+body{background:var(--canvas);color:var(--text);font-family:var(--font-sans)}
+#bg{position:fixed;inset:0;z-index:0}
+#shell{position:fixed;inset:var(--space-14) 64px;z-index:1;padding:0;overflow:hidden}
+#shell .topbar,#shell .viewer,#shell .dock,#shell .drawer{position:absolute}
+#shell .topbar{top:0;left:0;right:0;height:76px;padding:0 112px 0 40px;background:transparent;border:0}
+.brand{gap:10px;font:700 22px/1 var(--font-display);letter-spacing:-.04em;color:var(--text)}
+.brand .tt-logo{width:36px;height:28px;flex:none}
+.brand small{font:500 11px/1 var(--font-mono);letter-spacing:.14em;color:var(--text-muted);margin-left:6px}
+.viewseg{padding:4px;border:1px solid var(--glass-sub-edge);border-radius:var(--radius-pill);background:var(--fill-off);gap:2px}
+.viewseg .btn{border-radius:var(--radius-pill);border:0;padding:0 16px;height:34px;font-weight:400}
+.viewseg .btn.on{background:var(--tab-on);color:var(--ink);font-weight:600}
+#shell .viewer{top:76px;bottom:112px;left:40px;right:40px}
+body.drawer-open #shell .viewer{right:420px}
+.frame{border-radius:2px;box-shadow:0 0 0 14px var(--well),0 0 0 15px rgba(255,255,255,.04)}
+.frame,#gl{border-radius:0}
+.tag,.tag.after,.tag.before{background:var(--ink);color:var(--text);border-radius:var(--radius-xs);font:500 12px/1 var(--font-mono);letter-spacing:.06em;padding:6px 8px;-webkit-backdrop-filter:none;backdrop-filter:none}
+#shell .dock{left:0;right:0;bottom:0;height:104px;padding:0 48px 0 128px;background:transparent;border-top:1px solid var(--line)}
+body.drawer-open #shell .dock{right:392px}
+#shell .drawer{top:76px;right:16px;bottom:16px;width:360px;border-radius:var(--radius-panel);padding:24px 22px 32px;border:1px solid var(--glass-sub-edge);
+  background:linear-gradient(135deg,rgba(255,255,255,.12) 0%,rgba(255,255,255,.02) 45%,rgba(255,255,255,.05) 100%),var(--glass-sub);box-shadow:var(--shadow-sub);transform:translateX(calc(100% + 40px))}
+body.drawer-open #shell .drawer{transform:none}
+/* 按鈕：次要一律外框膠囊，不用白色實心底 */
+.btn,.btn.primary,.btn.acc{height:36px;padding:0 16px;border:1px solid var(--outline);border-radius:var(--radius-pill);background:transparent;color:var(--text);font:600 13.5px/1 var(--font-sans);display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn:hover,.btn.primary:hover,.btn.acc:hover{background:rgba(255,255,255,.08);filter:none}
+.btn.on{background:var(--tab-on);color:var(--ink);border-color:transparent}
+.btn.mini{height:24px;padding:0 10px;font-size:11.5px;border-radius:var(--radius-pill)}
+.ic{width:40px;height:40px;padding:0;border-radius:50%}
+.saverow .btn{height:40px;padding:0 12px}
+:focus-visible{outline:2px solid var(--text);outline-offset:3px}
+.go{white-space:nowrap;height:52px;padding:0 28px;border:1px solid rgba(255,255,255,.45);border-radius:var(--radius-pill);color:var(--ink);font:600 16px/1 var(--font-sans);
+  background:linear-gradient(110deg,var(--cta-1) 0%,var(--cta-2) 30%,var(--cta-3) 60%,var(--cta-1) 80%,var(--cta-2) 100%);background-size:250% 100%;box-shadow:var(--shadow-cta);animation:tt-flow var(--dur-flow,6s) ease-in-out infinite}
+.go:disabled{opacity:1;border-color:var(--outline-off);background:var(--fill-off);box-shadow:none;color:var(--text-off);animation:none}
+.drop,.film .add{border:1px solid var(--outline);border-radius:var(--radius-card);color:var(--text-muted)}
+.drop,.film .th,.film .add{border-radius:14px}
+.drop.hover,.film .add.hover{border-color:var(--text);background:rgba(255,255,255,.08)}
+.film .th.cur{box-shadow:0 0 0 2px var(--text)}
+.mini-pal i{border-radius:50%}
+.namefield{font:900 24px/1.25 var(--font-sans)}
+.namefield:focus{border-bottom-color:var(--text)}
+#blend{--track:linear-gradient(90deg,rgba(255,255,255,.18),rgba(255,255,255,.85))}
+input[type=checkbox]:checked{background:var(--text);border-color:var(--text)}
+input[type=checkbox]:checked::after{border-color:var(--ink)}
+.tabs{border-radius:var(--radius-pill);background:var(--fill-off);border:1px solid var(--glass-sub-edge)}
+.tabs button{border-radius:var(--radius-pill)}
+.tabs button.on{background:var(--tab-on);color:var(--ink)}
+select{border:1px solid var(--outline);border-radius:var(--radius-pill);background:transparent}
+.chip.cur .dots{box-shadow:0 0 0 2px var(--glass),0 0 0 4px var(--text)}
+.toast{border-radius:var(--radius-pill);background:var(--glass);border:1px solid var(--glass-edge)}
+.inkcover{z-index:5}
+/* 開場：標誌星球淡入、光環劃過、小星閃一下，再展開字樣（1.2s） */
+#intro{background:var(--canvas);gap:18px}
+#intro .tt-logo{width:104px;height:80px;animation:hb-in .5s ease-out both}
+#intro .tt-logo .hb-ring{stroke-dasharray:40;stroke-dashoffset:40;animation:hb-ring .45s .3s ease-out forwards}
+#intro .tt-logo .hb-star{transform-box:fill-box;transform-origin:center;animation:hb-star .4s .7s ease-out both}
+#intro .word{font:700 clamp(40px,7vw,80px)/1 var(--font-display);letter-spacing:-.04em;padding:0;color:var(--text);clip-path:inset(0 100% 0 0);animation:hb-word .5s .7s ease-out forwards}
+@keyframes hb-in{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}
+@keyframes hb-ring{to{stroke-dashoffset:0}}
+@keyframes hb-star{0%{transform:scale(0);opacity:0}60%{transform:scale(1.3);opacity:1}100%{transform:scale(1)}}
+@keyframes hb-word{to{clip-path:inset(0 0 0 0)}}
+@media (max-width:900px){
+  #shell{inset:var(--space-14) 0 0 0;border-radius:var(--radius-shell) var(--radius-shell) 0 0}
+  #shell .topbar{padding:0 20px}
+  .brand{font-size:20px}.brand .tt-logo{width:34px;height:26px}.brand small{display:none}
+  #shell .viewer,body.drawer-open #shell .viewer{left:16px;right:16px}
+  #shell .dock,body.drawer-open #shell .dock{right:0;padding:0 16px;gap:12px}
+  .go{padding:0 18px;font-size:15px}
+  #shell .drawer{left:12px;right:12px;width:auto;top:auto;height:55vh}
+}
+@media (prefers-reduced-motion: reduce){.go{animation:none}#intro{display:none}}
 </style>
 </head>
 <body>
-<div id="intro"><div class="word">huebula</div></div>
-<div id="ambient"></div><div id="grain"></div>
+<div id="intro"><span id="introLogo"></span><div class="word">huebula</div></div>
+<div class="tt tt-mesh" id="bg"><div class="tt-mesh__blobs" id="blobs"></div></div>
+<div class="tt tt-glass" id="shell">
 <header class="topbar">
-  <div class="brand"><i></i>huebula</div>
-  <div class="viewseg glass">
+  <div class="brand"><span id="brandLogo"></span>huebula<small>COLOR PICKUP</small></div>
+  <div class="viewseg">
     <button class="btn on" data-mode="0">套用後</button>
     <button class="btn" data-mode="2">前後比較</button>
     <button class="btn" data-mode="3">參考照片</button>
   </div>
-  <button class="btn ic glass" id="undo" title="復原（Ctrl+Z）" aria-label="復原">↶</button>
-  <button class="btn ic glass" id="redo" title="重做（Ctrl+Shift+Z）" aria-label="重做">↷</button>
-  <button class="btn glass" id="drawerBtn">調整</button>
-  <button class="btn glass" id="exportAll" style="display:none">下載全部</button>
+  <button class="btn ic" id="undo" title="復原（Ctrl+Z）" aria-label="復原">↶</button>
+  <button class="btn ic" id="redo" title="重做（Ctrl+Shift+Z）" aria-label="重做">↷</button>
+  <button class="btn" id="drawerBtn">調整</button>
+  <button class="btn" id="exportAll" style="display:none">下載全部</button>
   <button class="btn acc" id="exportOne">下載</button>
 </header>
 
@@ -294,7 +369,7 @@ details.grp[open]>summary{margin-bottom:4px}
   </div>
 </main>
 
-<div class="dock glass">
+<div class="dock">
   <div class="dk">
     <div class="dk-row"><div class="drop" id="refDrop" title="放入喜歡的照片">+</div><div class="mini-pal" id="refMini"></div></div>
     <div class="dk-lab">喜歡的色調</div>
@@ -307,7 +382,7 @@ details.grp[open]>summary{margin-bottom:4px}
   <button class="go" id="matchBtn">套用色調</button>
 </div>
 
-<aside class="drawer glass" id="drawer">
+<aside class="drawer" id="drawer">
   <div class="sec">
     <input id="curName" class="namefield" aria-label="色調名稱" maxlength="24">
     <div class="swatches" id="refSw"></div>
@@ -377,6 +452,7 @@ details.grp[open]>summary{margin-bottom:4px}
     <button id="pickBtn"></button><button id="pinBtn"></button><button id="wipeBtn"></button>
   </div>
 </aside>
+</div>
 <input type="file" id="fileRef" accept="image/*" hidden>
 <input type="file" id="fileTgt" accept="image/*" multiple hidden>
 <input type="file" id="fileJson" accept=".json,application/json,image/png" hidden>
@@ -1037,7 +1113,7 @@ function updatePins(){
   pal.forEach((p,i)=>{const d=document.createElement('div');d.className='pin';d.dataset.i=i;d.style.background=p.hex;d.style.left=p.u*W+'px';d.style.top=(1-p.v)*Hh+'px';d.innerHTML=`<b>${i+1}</b>`;box.appendChild(d);});
 }
 function renderSw(el,pal){
-  el.innerHTML=pal.map((p,i)=>`<div class="sw" data-hex="${p.hex}" data-i="${i}"><span class="no">${i+1}</span><i style="background:${p.hex}"></i>${p.hex.toUpperCase()}<br><span style="color:var(--muted)">${p.role?p.role+' ':''}${Math.round(p.pct*100)}%</span></div>`).join('')||'<div class="note" style="grid-column:1/-1">尚無照片</div>';
+  el.innerHTML=pal.map((p,i)=>`<div class="sw" data-hex="${p.hex}" data-i="${i}"><span class="no">${i+1}</span><i style="background:${p.hex}"></i>${p.hex.toUpperCase()}<br><span style="color:var(--text-muted)">${p.role?p.role+' ':''}${Math.round(p.pct*100)}%</span></div>`).join('')||'<div class="note" style="grid-column:1/-1">尚無照片</div>';
 }
 ['refSw','outSw'].forEach(id=>{
   $(id).addEventListener('click',e=>{const s=e.target.closest('.sw');if(s)copy(s.dataset.hex);});
@@ -1163,7 +1239,7 @@ $('chips').onclick=e=>{
   const next=mergeState(p.state);next.blend=state.blend;
   tweenTo(next,p.name);
   const cols=p.name==='原始'?null:chipCols(p);
-  applyTheme(cols?cols.map(h=>({hex:h})):(refPal.length?refPal:[{hex:'#c8f031'}]));
+  applyTheme(cols?cols.map(h=>({hex:h})):(refPal.length?refPal:null));
 };
 function tweenTo(next,name){
   const from=clone(state),t0=performance.now(),D=480;
@@ -1219,7 +1295,7 @@ $('matchBtn').onclick=runMatch;
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const STAR_SVG=c=>`<svg viewBox="0 0 24 24"><path d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z" fill="${c}" stroke="#111" stroke-width="2"/></svg>`;
 function burst(F){
-  const W=parseFloat(cv.style.width),Hh=parseFloat(cv.style.height);const cols=[getComputedStyle(document.documentElement).getPropertyValue('--acc').trim()||'#c8f031','#fff'];
+  const W=parseFloat(cv.style.width),Hh=parseFloat(cv.style.height);const cols=['#FFC200','#fff'];
   for(let i=0;i<6;i++){const d=document.createElement('div');d.className='burst';d.innerHTML=STAR_SVG(cols[i%2]);F.appendChild(d);
     const x0=W/2,y0=Hh/2,a=i/6*Math.PI*2+Math.random()*.4,r=Math.min(W,Hh)*(.25+Math.random()*.25),s=.6+Math.random()*.9;
     d.animate([{transform:`translate(${x0}px,${y0}px) scale(0) rotate(0deg)`,opacity:1},{transform:`translate(${x0+Math.cos(a)*r}px,${y0+Math.sin(a)*r}px) scale(${s}) rotate(90deg)`,opacity:1,offset:.6},{transform:`translate(${x0+Math.cos(a)*r*1.1}px,${y0+Math.sin(a)*r*1.1}px) scale(0) rotate(160deg)`,opacity:0}],{duration:900+Math.random()*300,easing:'cubic-bezier(.2,.8,.3,1)',fill:'forwards'}).finished.then(()=>d.remove());}
@@ -1385,7 +1461,7 @@ function drawCover(x,src,bx,by,bw,bh){const s=Math.max(bw/src.width,bh/src.heigh
 async function makeCard(){
   const img=cur();if(!img)return toast('請先加入照片');
   const W=1080,Hh=1350,c=document.createElement('canvas');c.width=W;c.height=Hh;const x=c.getContext('2d');
-  const INK='#111',LIME=getComputedStyle(document.documentElement).getPropertyValue('--acc').trim()||'#c8f031',PINK='#ff4fa3',YEL='#ffd60a',PAPER='#fffdf7';
+  const INK='#111',LIME=(refPal[0]&&refPal[0].hex)||'#A193DC',PINK='#ff4fa3',YEL='#ffd60a',PAPER='#fffdf7';
   const SANS='"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif',DISP='"Arial Black","Noto Sans TC","Microsoft JhengHei",sans-serif',MONO='ui-monospace,Consolas,"Courier New",monospace';
   const rr=(X,Y,w,h,r)=>{x.beginPath();x.roundRect?x.roundRect(X,Y,w,h,r):x.rect(X,Y,w,h);};
   const box=(X,Y,w,h,r,fill,sh=8,lw=5)=>{x.fillStyle=INK;rr(X+sh,Y+sh,w,h,r);x.fill();x.fillStyle=fill;rr(X,Y,w,h,r);x.fill();x.lineWidth=lw;x.strokeStyle=INK;x.stroke();};
@@ -1494,23 +1570,41 @@ function loadSamples(){
 /* ====================================================================
    啟動
    ==================================================================== */
+/* ---- 標誌與混色背景 ---- */
+const MESH_DEFAULT=['#2B5284','#6755A0','#E992C5','#51AAC1','#FFC200','#1C1DAB'];
+const LOGO_DEFAULT=['#6755A0','#E992C5','#51AAC1','#FFC200'];
+let logoSeq=0;
+function logoSVG(c){ // c：[底色, 光點1, 光點2, 光點3]；同頁多個標誌時 id 各自不同
+  const k='hb'+(++logoSeq),g=(i,cx,cy,r)=>`<radialGradient id="${k}g${i}" cx="${cx}" cy="${cy}" r="${r}"><stop offset="0" stop-color="${c[i]}"/><stop offset="1" stop-color="${c[i]}" stop-opacity="0"/></radialGradient>`;
+  return `<svg class="tt-logo" viewBox="-3 0 38 32" aria-hidden="true"><defs>${g(1,.25,.3,.6)}${g(2,.8,.35,.6)}${g(3,.5,.9,.55)}<clipPath id="${k}c"><circle cx="16" cy="16" r="10"/></clipPath></defs>`+
+    `<g clip-path="url(#${k}c)"><rect class="hb-base" x="6" y="6" width="20" height="20" fill="${c[0]}"/>${[1,2,3].map(i=>`<rect x="6" y="6" width="20" height="20" fill="url(#${k}g${i})"/>`).join('')}</g>`+
+    `<path class="hb-ring" d="M1 16A15 4.6 0 0 0 31 16" transform="rotate(-22 16 16)" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round"/>`+
+    `<path class="hb-star" d="M12 0C12.8 7 17 11.2 24 12C17 12.8 12.8 17 12 24C11.2 17 7 12.8 0 12C7 11.2 11.2 7 12 0Z" transform="translate(23.5 -0.5) scale(0.36)" fill="#FFFFFF"/></svg>`;
+}
+function setBrandLogo(c){$('brandLogo').innerHTML=logoSVG(c||LOGO_DEFAULT);}
+(function(){function rnd(seed){let a=(seed*2654435761)>>>0;return function(){a=(a+0x6D2B79F5)>>>0;let t=a;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296;};}
+  window.ttMesh=function(el,colors,seed,opt){opt=opt||{};const r=rnd(seed),n=opt.count||8,min=opt.min||420,span=opt.span||420;el.innerHTML='';
+    for(let i=0;i<n;i++){const b=document.createElement('div');b.className='tt-blob';const s=Math.round(min+r()*span);
+      b.style.cssText='left:'+Math.round(r()*100)+'%;top:'+Math.round(r()*100)+'%;width:'+s+'px;height:'+s+'px;background:'+colors[i%colors.length]+';--dx:'+Math.round(r()*520-260)+'px;--dy:'+Math.round(r()*400-200)+'px;--dur:'+Math.round(9+r()*6)+'s';
+      el.appendChild(b);}};})();
+let meshSeed=1,meshColors=MESH_DEFAULT;
+function setMeshColors(cols){ // 換色：色塊位置不變，顏色以 dur-color 平滑過渡
+  meshColors=cols&&cols.length?cols:MESH_DEFAULT;
+  const bl=$('blobs').children;if(!bl.length){ttMesh($('blobs'),meshColors,meshSeed);return;}
+  for(let i=0;i<bl.length;i++)bl[i].style.background=meshColors[i%meshColors.length];
+}
 /* ---- 介面配色取自參考照片 ---- */
 function applyTheme(pal){
-  if(!pal||!pal.length)return;
-  const toRgb=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16)/255);
-  let best=pal[0],bs=-1;
-  pal.forEach(p=>{const [h,s,l]=rgb2hsl(...toRgb(p.hex));const sc=s*(1-Math.abs(l-.55));if(sc>bs){bs=sc;best=p;}});
-  let [h,s,l]=rgb2hsl(...toRgb(best.hex));s=Math.max(s,.62);l=Math.min(.72,Math.max(.6,l));
-  const rgb=hsl2rgb(h,s,l);const root=document.documentElement.style;
-  root.setProperty('--acc',hex(...rgb.map(v=>v*255)));root.setProperty('--accInk',luma(...rgb)>.48?'#111':'#fff');
-  const pos=['16% 20%','84% 16%','74% 86%','18% 84%','50% 48%'];
-  $('ambient').style.background=pal.map((p,i)=>`radial-gradient(circle at ${pos[i%5]},${p.hex} 0,transparent ${i===4?30:46}%)`).join(',')+',#111113';
+  if(!pal||!pal.length){setMeshColors(MESH_DEFAULT);setBrandLogo();return;}
+  setMeshColors(pal.map(p=>p.hex));
+  const c=pal.map(p=>p.hex);setBrandLogo([0,1,2,3].map(i=>c[i]||LOGO_DEFAULT[i]));
 }
 /* ---- 右側調整抽屜 ---- */
 function setDrawer(open){document.body.classList.toggle('drawer-open',open);$('drawerBtn').classList.toggle('on',open);setTimeout(()=>{fit();request();},420);}
 $('drawerBtn').onclick=()=>setDrawer(!document.body.classList.contains('drawer-open'));
 addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('drawer-open')&&!e.target.matches('input'))setDrawer(false);});
 if(innerWidth>1100){document.body.classList.add('drawer-open');$('drawerBtn').classList.add('on');}
+ttMesh($('blobs'),meshColors,meshSeed);setBrandLogo();
 buildHsl();renderChips();syncUI();$('curName').value=presetName;
 $('blendO').textContent='100%';
 loadSamples();
@@ -1519,15 +1613,8 @@ fit();request();
 (function intro(){
   const el=$('intro');
   if(matchMedia('(prefers-reduced-motion: reduce)').matches||location.hash.includes('nointro')){el.remove();return;}
-  const w=el.querySelector('.word');
-  const cols=['#c8f031','#f07a3a','#5aa6ba','#f2d36b','#8fceb3','#e9a77a','#d9564a','#c8f031'];
-  let i=0;
-  const tick=()=>{const c=cols[i%cols.length],b=cols[(i+3)%cols.length];
-    w.style.background=c;w.style.color=luma(...[1,3,5].map(k=>parseInt(c.substr(k,2),16)/255))>.5?'#111':'#fff';
-    el.style.background=i%2?'#0d0d0f':b;
-    if(++i<cols.length)setTimeout(tick,i<3?130:95);
-    else{el.style.background='#0d0d0f';w.style.background='transparent';w.style.color='#fff';setTimeout(()=>{el.classList.add('out');setTimeout(()=>el.remove(),380);},320);}
-  };tick();
+  $('introLogo').innerHTML=logoSVG(LOGO_DEFAULT);
+  setTimeout(()=>{el.classList.add('out');setTimeout(()=>el.remove(),380);},1500);
 })();
 // 網址 #match 會自動配對（測試用）
 if(location.hash.startsWith('#style=')){try{applyStyleData(JSON.parse(unb64(location.hash.slice(7))));}catch(e){toast('分享連結無法讀取');}}

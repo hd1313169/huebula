@@ -28,11 +28,11 @@
   --cta-1: #88A5DF;  /* 主按鈕「套用色調」的流動漸層第 1 色。 */
   --cta-2: #A193DC;  /* 主按鈕流動漸層第 2 色。只用藍、紫、青這幾個相近的顏色。 */
   --cta-3: #6FB6CB;  /* 主按鈕流動漸層第 3 色。 */
-  --planet: {mesh-2};  /* 插圖：帶環行星的球體。 */
+  --planet: var(--mesh-2);  /* 插圖：帶環行星的球體。 */
   --orbit: #88A5DF;  /* 插圖：行星的環。 */
-  --spark-pink: {mesh-3};  /* 插圖：小叉星、星點。 */
-  --spark-gold: {mesh-5};  /* 插圖：星芒、彎月。 */
-  --spark-teal: {mesh-4};  /* 插圖：小星芒。 */
+  --spark-pink: var(--mesh-3);  /* 插圖：小叉星、星點。 */
+  --spark-gold: var(--mesh-5);  /* 插圖：星芒、彎月。 */
+  --spark-teal: var(--mesh-4);  /* 插圖：小星芒。 */
   --font-sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
   --font-display: "Space Grotesk", "Noto Sans TC", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
