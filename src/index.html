@@ -339,6 +339,30 @@ select{border:1px solid var(--outline);border-radius:var(--radius-pill);backgrou
   #shell .drawer{left:12px;right:12px;width:auto;top:auto;height:55vh}
 }
 @media (prefers-reduced-motion: reduce){.go{animation:none}#intro{display:none}}
+/* ===== 例外狀態 ===== */
+body.dragging .hb-drop{border-color:rgba(255,255,255,.5)}
+.hb-drop.hover{border-color:#fff;background:linear-gradient(135deg,rgba(255,255,255,.18) 0%,rgba(255,255,255,.04) 45%,rgba(255,255,255,.08) 100%),var(--glass-sub)}
+.hb-drop.hover .tt-drop__halo,.hb-drop.hover .hb-thumb,.hb-drop.hover .hb-bigdots{transform:scale(1.12)}
+.hb-thumb,.hb-bigdots{transition:transform var(--dur-ui,160ms) ease-out}
+.hb-drop__release{display:none;font-size:22px;font-weight:600}
+.hb-drop.hover .hb-drop__body{display:none}.hb-drop.hover .hb-drop__release{display:block}
+.hb-drop[data-state="error"]{border-color:rgba(242,140,140,.55)}
+.hb-halo--err{background:radial-gradient(circle,rgba(242,140,140,.22) 0%,rgba(242,140,140,0) 70%)}
+.hb-thumb--busy{display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.04)}
+.hb-pickdots--wait i{background:rgba(255,255,255,.12);box-shadow:none;animation:hb-dotwait 1.2s ease-in-out infinite}
+.hb-pickdots--wait i:nth-child(2){animation-delay:.15s}.hb-pickdots--wait i:nth-child(3){animation-delay:.3s}.hb-pickdots--wait i:nth-child(4){animation-delay:.45s}.hb-pickdots--wait i:nth-child(5){animation-delay:.6s}
+@keyframes hb-dotwait{0%,100%{opacity:.35}50%{opacity:1}}
+.hb-drop.fresh .hb-pickdots i{animation:hb-dotin .3s ease-out both}
+.hb-drop.fresh .hb-pickdots i:nth-child(2){animation-delay:.08s}.hb-drop.fresh .hb-pickdots i:nth-child(3){animation-delay:.16s}.hb-drop.fresh .hb-pickdots i:nth-child(4){animation-delay:.24s}.hb-drop.fresh .hb-pickdots i:nth-child(5){animation-delay:.32s}
+@keyframes hb-dotin{from{transform:scale(0);opacity:0}to{transform:none;opacity:1}}
+.hb-hints{display:flex;flex-direction:column;gap:8px}
+.hb-hints:empty{display:none}
+.hb-hint{display:flex;align-items:center;gap:12px;padding:10px 12px 10px 16px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);font-size:13.5px;color:var(--text-soft)}
+.hb-hint>span{flex:1;min-width:0;line-height:1.5}
+.hb-hint__x{border:0;background:none;color:var(--text-muted);width:28px;height:28px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.hb-hint__x:hover{background:rgba(255,255,255,.08);color:var(--text)}
+body.showing .hb-hints{visibility:hidden}
+@media (prefers-reduced-motion: reduce){.hb-pickdots--wait i,.hb-drop.fresh .hb-pickdots i{animation:none}.hb-thumb,.hb-bigdots,.tt-drop__halo{transition:none}}
 /* ===== S6 細部調整 ===== */
 #shell #work .drawer{position:relative;inset:auto;top:auto;right:auto;bottom:auto;transform:none;width:auto;flex:0 0 340px;display:none;flex-direction:column;padding:0;overflow:hidden;border-radius:var(--radius-panel)}
 body.adj #shell #work .drawer{display:flex}
@@ -603,6 +627,7 @@ body.at-s1 #work{display:none}
         <div class="busy" id="busy">計算中…</div>
       </div>
     </main>
+    <div class="hb-hints" id="hints"></div>
     <div class="hb-cap"><span class="tt-micro" id="caption"></span>
       <button class="tt-cta hb-dl" type="button" id="exportOne"><svg class="tt-glow-soft" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" style="overflow:visible"><path d="M12 3v12M7 10l5 5 5-5" fill="none" stroke="#111111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 19h16" stroke="#111111" stroke-width="2" stroke-linecap="round"/><path class="tt-twinkle" d="M21 0.5C21.3 3 22.3 4 24.5 4.2C22.3 4.4 21.3 5.4 21 7.9C20.7 5.4 19.7 4.4 17.5 4.2C19.7 4 20.7 3 21 0.5Z" fill="#FFFFFF"/></svg>下載照片</button>
     </div>
@@ -1239,17 +1264,11 @@ function addTargets(imgs){ // 一次只處理一張照片
 $('palMode').onchange=e=>{palMode=e.target.value;if(ref){refPal=palette(readSmall(ref,ref.tex,1,state));if(pick&&pick.kind==='photo'){setPick(pick);renderTone();}}updateStats();updatePins();};
 $('fileRef').onchange=async e=>{const fs=[...e.target.files];e.target.value='';await refFromFiles(fs);};
 $('fileTgt').onchange=async e=>{const fs=[...e.target.files];e.target.value='';await loadTargets(fs);};
-async function loadTargets(files){
-  const imgs=[];for(const f of files.slice(0,1)){if(!f.type.startsWith('image/'))continue;
-    const sd=await readStyleFromPng(f);if(sd){applyStyleData(sd);continue;}
-    try{imgs.push(await fileToImg(f));}catch(err){toast(err.message);}}
-  if(imgs.length){addTargets(imgs);if(imgs.some(i=>i.scaled))toast('照片超過 GPU 上限，已縮到 '+MAXTEX+'px');}
-}
 // 拖放
 function dropZone(el,fn){
   el.addEventListener('dragover',e=>{e.preventDefault();e.stopPropagation();el.classList.add('hover');});
   el.addEventListener('dragleave',()=>el.classList.remove('hover'));
-  el.addEventListener('drop',e=>{e.preventDefault();e.stopPropagation();el.classList.remove('hover');fn([...e.dataTransfer.files].filter(f=>f.type.startsWith('image/')));});
+  el.addEventListener('drop',e=>{e.preventDefault();e.stopPropagation();el.classList.remove('hover');fn([...e.dataTransfer.files]);});
 }
 dropZone($('dropRef'),fs=>refFromFiles(fs));
 dropZone($('dropMine'),fs=>loadTargets(fs));
@@ -1514,7 +1533,7 @@ function runMatch(){
   if(!cur()){toast('先加入要調色的照片');$('fileTgt').click();return;}
   $('busy').classList.add('show');
   setTimeout(()=>{
-    const st=autoMatch();$('busy').classList.remove('show');
+    const st=autoMatch();$('busy').classList.remove('show');checkHeavy(st);
     const name=nextToneName();
     const anim=!matchMedia('(prefers-reduced-motion: reduce)').matches&&refPal.length;
     if(anim) playShow(st,name);
@@ -1802,6 +1821,7 @@ function renderS1(){
     R.innerHTML=`<span class="hb-bigdots" aria-hidden="true">${pickColors().slice(0,4).map(c=>`<i style="background:${c}"></i>`).join('')}</span><span class="hb-drop__body"><span class="hb-drop__no">01 · 已載入風格卡</span><span class="hb-drop__file">${esc(pick.name)}</span><span class="hb-drop__note">朋友分享的風格，已經準備好了。</span>${btn(ICON_PLUS,'改用照片')}</span>`;
     R.setAttribute('aria-label','已載入風格卡 '+pick.name+'，改用照片');
   }
+  zoneSpecial('ref',R);R.classList.toggle('fresh',freshRef&&!!pick);freshRef=false;
   R.dataset.filled=pick?'true':'false';
   const t=cur();
   if(!t){
@@ -1811,7 +1831,9 @@ function renderS1(){
     M.innerHTML=`<span class="hb-thumb"><img src="${t.thumb}" alt=""></span><span class="hb-drop__body"><span class="hb-drop__no">02 · 你的照片</span><span class="hb-drop__file">${esc(t.file||t.name)}</span><span class="hb-drop__note">${t.ow} × ${t.oh}</span>${btn(ICON_SWAP,'更換')}</span>`;
     M.setAttribute('aria-label','02 你的照片：'+(t.file||t.name)+'，更換');
   }
+  zoneSpecial('mine',M);
   M.dataset.filled=t?'true':'false';
+  [R,M].forEach(z=>z.insertAdjacentHTML('beforeend','<span class="hb-drop__release" aria-hidden="true">放開就好</span>'));
   $('presetGrid').querySelectorAll('.tt-preset').forEach((b,i)=>b.setAttribute('aria-pressed',pick&&pick.kind==='preset'&&pick.i===i?'true':'false'));
   const st=$('s1Status');st.lastElementChild.textContent=s1StatusText();st.classList.toggle('ready',!!(pick&&cur())||applying);
   const cta=$('applyBtn');
@@ -1820,7 +1842,7 @@ function renderS1(){
   cta.querySelector('.hb-cta__txt').textContent=applying?'套用中…':'套用色調';
 }
 function updateCTA(){renderS1();}
-function setPick(p){pick=p;const c=pickColors();applyTheme(c?c.map(h=>({hex:h})):null);renderS1();}
+function setPick(p){pick=p;if(p&&p.kind!=='photo')zoneErr.ref=false;const c=pickColors();applyTheme(c?c.map(h=>({hex:h})):null);renderS1();}
 $('presetGrid').innerHTML=BUILTIN.map((p,i)=>`<button type="button" class="tt-preset" aria-pressed="false" data-i="${i}"><span class="tt-preset__top"><span class="tt-dots">${presetCols(p).map(c=>`<span class="tt-dot" style="--c:${c}"></span>`).join('')}</span><span class="tt-check" aria-hidden="true">${ICON_CHECK}</span></span><span>${esc(p.name)}</span></button>`).join('');
 $('presetCount').textContent=BUILTIN.length+' 份內建色票';
 $('presetGrid').onclick=e=>{const b=e.target.closest('.tt-preset');if(!b)return;const i=+b.dataset.i;
@@ -1830,11 +1852,6 @@ $('dropMine').onclick=()=>$('fileTgt').click();
 $('openCard').onclick=()=>$('fileCard').click();
 $('fileCard').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const sd=await readStyleFromPng(f);if(sd)applyStyleData(sd);else toast('這張圖不是風格卡');};
 $('reshuffle').onclick=()=>{meshSeed++;ttMesh($('blobs'),meshColors,meshSeed);};
-async function refFromFiles(fs){
-  const f=fs[0];if(!f)return;
-  const sd=await readStyleFromPng(f);if(sd)return applyStyleData(sd);
-  try{setRef(await fileToImg(f));}catch(err){toast(err.message);}
-}
 let toneSeq=0;try{toneSeq=+localStorage.getItem('huebula-tone-seq')||0;}catch(e){}
 function nextToneName(){toneSeq++;try{localStorage.setItem('huebula-tone-seq',toneSeq);}catch(e){}return '新色票'+String(toneSeq).padStart(2,'0');}
 function goWork(){document.body.classList.remove('at-s1');renderTone();fit();request();}
@@ -1842,7 +1859,7 @@ function goS1(){if(showing)return;closeShare();setDrawer(false);$('bg').classLis
 $('backBtn').onclick=goS1;
 $('applyBtn').onclick=()=>{
   if($('applyBtn').getAttribute('aria-disabled')==='true')return;
-  applying=true;renderS1();
+  applying=true;heavyHint=false;renderS1();
   setTimeout(()=>{
     applying=false;goWork();
     if(pick.kind==='photo')runMatch();
@@ -1852,6 +1869,62 @@ $('applyBtn').onclick=()=>{
     renderS1();
   },60);
 };
+/* ---- 例外狀態 ---- */
+const zoneErr={ref:false,mine:false},zoneBusy={ref:false,mine:false};let freshRef=false;
+const okFile=f=>!!f&&(/^image\/(jpeg|png|webp)$/i.test(f.type)||/\.(jpe?g|png|webp)$/i.test(f.name));
+const nextPaint=()=>new Promise(r=>requestAnimationFrame(()=>setTimeout(r,30)));
+const ICON_X='<svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#F2A7A7" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg>';
+const SPIN_STAR='<svg class="tt-spin" width="40" height="40" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C12.8 7 17 11.2 24 12C17 12.8 12.8 17 12 24C11.2 17 7 12.8 0 12C7 11.2 11.2 7 12 0Z" fill="#EDEDED"/></svg>';
+function zoneSpecial(which,el){
+  const btn=(icon,t)=>`<span class="tt-btn tt-btn--sm hb-drop__btn">${icon}${t}</span>`;
+  const no=which==='ref'?'01 · 喜歡的照片':'02 · 你的照片';
+  if(zoneBusy[which]){
+    el.innerHTML=`<span class="hb-thumb hb-thumb--busy">${SPIN_STAR}</span><span class="hb-drop__body"><span class="hb-drop__no">${no}</span><span class="hb-drop__title">${which==='ref'?'正在摘下 5 個代表色…':'正在讀取照片…'}</span>${which==='ref'?'<span class="hb-pickdots hb-pickdots--wait"><i></i><i></i><i></i><i></i><i></i></span>':''}</span>`;
+    el.dataset.state='busy';return true;
+  }
+  if(zoneErr[which]){
+    el.innerHTML=`<span class="tt-drop__halo hb-halo--err" aria-hidden="true">${ICON_X}</span><span class="hb-drop__body"><span class="hb-drop__title">這個檔案打不開</span><span class="hb-drop__note">只支援 JPG、PNG 和 WebP 照片。</span>${btn(ICON_SWAP,'換一個檔案')}</span>`;
+    el.dataset.state='error';el.setAttribute('aria-label','這個檔案打不開，只支援 JPG、PNG 和 WebP 照片。換一個檔案');return true;
+  }
+  el.dataset.state='';return false;
+}
+async function refFromFiles(fs){
+  const f=fs[0];if(!f)return;
+  zoneErr.ref=false;
+  if(/png$/i.test(f.type)||/\.png$/i.test(f.name)){const sd=await readStyleFromPng(f);if(sd)return applyStyleData(sd);}
+  if(!okFile(f)){zoneErr.ref=true;renderS1();if(!atS1())toast('這個檔案打不開');return;}
+  zoneBusy.ref=true;renderS1();await nextPaint();
+  try{const img=await fileToImg(f);freshRef=true;zoneBusy.ref=false;setRef(img);}
+  catch(err){zoneBusy.ref=false;zoneErr.ref=true;}
+  renderS1();
+}
+async function loadTargets(files){
+  const f=files[0];if(!f)return;
+  zoneErr.mine=false;
+  if(/png$/i.test(f.type)||/\.png$/i.test(f.name)){const sd=await readStyleFromPng(f);if(sd)return applyStyleData(sd);}
+  if(!okFile(f)){zoneErr.mine=true;renderS1();if(!atS1())toast('這個檔案打不開，只支援 JPG、PNG 和 WebP 照片。');return;}
+  zoneBusy.mine=true;renderS1();await nextPaint();
+  try{const img=await fileToImg(f);zoneBusy.mine=false;addTargets([img]);heavyHint=false;if(!atS1()){renderHints();renderMeta();}}
+  catch(err){zoneBusy.mine=false;zoneErr.mine=true;if(!atS1())toast('這個檔案打不開，只支援 JPG、PNG 和 WebP 照片。');}
+  renderS1();
+}
+// 拖曳中：檔案拖到畫面上方時，放入區外框變亮
+let dragDepth=0;
+addEventListener('dragenter',e=>{if(!atS1()||!e.dataTransfer||![...e.dataTransfer.types].includes('Files'))return;dragDepth++;document.body.classList.add('dragging');});
+addEventListener('dragleave',()=>{if(dragDepth>0&&--dragDepth===0)document.body.classList.remove('dragging');});
+addEventListener('drop',()=>{dragDepth=0;document.body.classList.remove('dragging');},true);
+// 套用後的提示：色調過頭、大圖會縮小
+let heavyHint=false,heavyOff=false;
+function meanLuma(img){const S=readSmall(img,img.tex,1,defaultState());let s=0,c=0;for(let i=0;i<S.px.length;i+=16){s+=.2126*S.px[i]+.7152*S.px[i+1]+.0722*S.px[i+2];c++;}return s/c/255;}
+function checkHeavy(st){heavyOff=false;heavyHint=!!(ref&&cur()&&st.xfer&&st.xfer.amt>0&&Math.abs(meanLuma(ref)-meanLuma(cur()))>.28);}
+function renderHints(){
+  const t=cur(),out=[];
+  if(heavyHint&&!heavyOff&&state.xfer.amt>0)out.push(`<div class="hb-hint" role="status"><span>色調好像太重了？兩張照片的光線差很多時常會這樣。</span><button type="button" class="tt-btn tt-btn--sm" id="hintXfer">調低色彩轉移</button><button type="button" class="hb-hint__x" id="hintClose" aria-label="關閉提示"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>`);
+  if(t&&t.w<t.ow)out.push(`<div class="hb-hint" role="status"><span>照片很大（${t.ow} × ${t.oh}）。${matchMedia('(pointer: coarse)').matches?'這支手機':'這台裝置'}最多輸出 ${MAXTEX} px 寬，下載時會等比縮小。</span></div>`);
+  $('hints').innerHTML=out.join('');
+  const hx=$('hintXfer');if(hx)hx.onclick=()=>{state.xfer.amt=Math.round(state.xfer.amt/2);syncUI();changed();commit();heavyOff=true;renderHints();toast(`色彩轉移已調低到 ${state.xfer.amt}%`);};
+  const hc=$('hintClose');if(hc)hc.onclick=()=>{heavyOff=true;renderHints();};
+}
 /* ---- S5 套用後 ---- */
 const ROLE_ORDER=['主色','輔色','亮部','暗部','點綴'];
 function srgbLin(c){c/=255;return c<=.03928?c/12.92:Math.pow((c+.055)/1.055,2.4);}
@@ -1884,7 +1957,7 @@ function renderTone(){
   const warm=pal.map(p=>p.hex);
   $('railArt').innerHTML=railArt(warm);
   $('tabRef').disabled=!(pick&&pick.kind==='photo');
-  renderMeta();
+  renderMeta();renderHints();
 }
 $('refSw').onclick=e=>{const b=e.target.closest('[data-hex]');if(b)copy(b.dataset.hex);};
 function renderMeta(){
