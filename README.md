@@ -5,7 +5,9 @@
 
 ## 開啟方式
 
-直接用 Chrome 或 Edge 開啟 `src/index.html`。
+線上版：https://hd1313169.github.io/huebula/ （推到 `main` 後自動更新）
+
+本機：直接用 Chrome 或 Edge 開啟 `src/index.html`。
 
 - 網址後加 `#nointro` 可以略過開場。
 - 加 `#match` 會載入範例圖後自動套用一次（測試用）。
