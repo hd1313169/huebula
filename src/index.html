@@ -339,6 +339,68 @@ select{border:1px solid var(--outline);border-radius:var(--radius-pill);backgrou
   #shell .drawer{left:12px;right:12px;width:auto;top:auto;height:55vh}
 }
 @media (prefers-reduced-motion: reduce){.go{animation:none}#intro{display:none}}
+/* ===== S6 細部調整 ===== */
+#shell #work .drawer{position:relative;inset:auto;top:auto;right:auto;bottom:auto;transform:none;width:auto;flex:0 0 340px;display:none;flex-direction:column;padding:0;overflow:hidden;border-radius:var(--radius-panel)}
+body.adj #shell #work .drawer{display:flex}
+body.adj .hb-rail{display:none}body.adj .hb-mini{display:flex}
+.hb-panel__hd{display:flex;align-items:center;justify-content:space-between;padding:18px 20px 14px;border-bottom:1px solid var(--line)}
+.hb-panel__hd h2{margin:0;font:900 20px/1.2 var(--font-sans)}
+.hb-panel__body{flex:1;overflow-y:auto;padding:4px 20px 20px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.2) transparent}
+.hb-acc{border-bottom:1px solid var(--line)}
+.hb-acc>summary{list-style:none;cursor:pointer;display:flex;align-items:baseline;gap:10px;padding:16px 0;font:600 15px/1 var(--font-sans);color:var(--text)}
+.hb-acc>summary::-webkit-details-marker{display:none}
+.hb-acc>summary::after{content:"";width:7px;height:7px;border-right:1.5px solid var(--text-muted);border-bottom:1.5px solid var(--text-muted);transform:rotate(45deg);margin-left:auto;align-self:center;margin-top:-4px;transition:transform var(--dur-ui,160ms) ease-out}
+.hb-acc[open]>summary::after{transform:rotate(225deg);margin-top:3px}
+.hb-sum{font:400 12px/1 var(--font-sans);color:var(--text-muted)}
+.hb-sum.on{color:var(--text-soft)}
+.hb-acc .sl{grid-template-columns:64px 1fr 44px;gap:12px;margin:12px 0}
+.hb-acc .sl label{color:var(--text-soft);font-size:13px}
+.hb-reset{margin:8px 0 16px}
+.hb-hsltabs{display:flex;margin:2px 0 6px}.hb-hsltabs .tt-tab{flex:1;height:30px;font-size:13px}
+.hb-acc .wheels{gap:12px;margin:4px 0 6px}
+.hb-acc .wcap{font:600 12px var(--font-sans);color:var(--text-soft)}
+.hb-acc .wval{font:400 10.5px var(--font-mono);color:var(--text-muted)}
+/* ===== S7 分享風格／下載照片 ===== */
+.hb-modal{position:fixed;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;padding:40px;background:rgba(10,10,14,.55)}
+.hb-modal[hidden]{display:none}
+.hb-dialog{width:min(980px,100%);max-height:100%;display:flex;flex-direction:column;gap:22px;padding:28px 36px 32px;border-radius:var(--radius-shell);overflow:auto}
+.hb-dialog__hd{display:flex;align-items:center;gap:20px}
+.hb-dialog__hd h2{margin:0;font:900 26px/1.2 var(--font-sans)}
+.hb-close{margin-left:auto}
+.hb-dialog__body{display:flex;gap:36px;align-items:stretch}
+.hb-dialog__body[hidden]{display:none}
+.hb-prev{flex:0 0 auto;padding:22px;border-radius:var(--radius-panel);background:var(--well);display:flex;align-items:center;justify-content:center}
+.hb-prev--card canvas{display:block;width:288px;height:360px;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.45)}
+.hb-prev--photo{flex:1 1 0;min-width:0}
+.hb-prev--photo img{display:block;max-width:100%;max-height:420px}
+.hb-side{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:12px;justify-content:center}
+.hb-lead{margin:0 0 6px;font-size:15px;line-height:1.7;color:var(--text-soft)}
+.hb-opt{display:flex;align-items:center;gap:14px;width:100%;padding:14px 18px;border:1px solid var(--glass-sub-edge);border-radius:var(--radius-card);color:var(--text);font:inherit;text-align:left;cursor:pointer;transition:border-color var(--dur-ui,160ms) ease-out}
+.hb-opt:hover{border-color:rgba(255,255,255,.5)}
+.hb-opt>span{display:flex;flex-direction:column;gap:4px;min-width:0}
+.hb-opt b{font-size:15px;font-weight:600}
+.hb-opt small{font:400 12px/1.3 var(--font-mono);color:var(--text-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hb-adv{margin:6px 0 0;font-size:12.5px;color:var(--text-muted)}
+.hb-link{border:0;background:none;padding:0 2px;color:var(--text-soft);font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.hb-field{display:flex;align-items:center;gap:16px;font-size:14px}
+.hb-field__l{flex:0 0 40px;color:var(--text-muted)}
+.hb-radios{display:flex;gap:10px;flex:1}
+.hb-radio{flex:1;display:flex;align-items:center;gap:10px;padding:10px 14px;border:1px solid var(--glass-sub-edge);border-radius:var(--radius-card);cursor:pointer}
+.hb-radio:has(input:checked){border-color:var(--select-edge);background:rgba(255,255,255,.06)}
+.hb-radio input{accent-color:#EDEDED;margin:0}
+.hb-radio span{display:flex;flex-direction:column;gap:2px}.hb-radio small{font:400 11.5px var(--font-mono);color:var(--text-muted)}
+.hb-input{flex:1;min-width:0;height:40px;padding:0 14px;border:1px solid var(--outline);border-radius:var(--radius-pill);background:transparent;color:var(--text);font:400 13px var(--font-mono)}
+.hb-input:focus{outline:2px solid var(--text);outline-offset:2px}
+#dlSize{font:400 13px var(--font-mono)}
+#dlGo{align-self:flex-start;margin-top:4px}
+@media (max-width:900px){
+  .hb-modal{padding:56px 0 0;align-items:flex-end}
+  .hb-dialog{border-radius:var(--radius-shell) var(--radius-shell) 0 0;padding:22px 20px 28px;max-height:calc(100% - 0px)}
+  .hb-dialog__hd{flex-wrap:wrap;gap:12px}.hb-dialog__hd h2{font-size:22px}
+  .hb-dialog__hd .tt-tabs{order:3;width:100%}.hb-dialog__hd .tt-tab{flex:1}
+  .hb-dialog__body{flex-direction:column;gap:18px}
+  .hb-prev--card canvas{width:192px;height:240px}
+}
 /* ===== S5 套用後 ===== */
 #work{position:absolute;inset:0;box-sizing:border-box;padding:28px 36px;display:flex;flex-direction:column;gap:20px}
 #shell #work .topbar{position:static;height:auto;padding:0 48px 0 0;display:flex;align-items:center;gap:16px}
@@ -545,47 +607,33 @@ body.at-s1 #work{display:none}
       <button class="tt-cta hb-dl" type="button" id="exportOne"><svg class="tt-glow-soft" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" style="overflow:visible"><path d="M12 3v12M7 10l5 5 5-5" fill="none" stroke="#111111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 19h16" stroke="#111111" stroke-width="2" stroke-linecap="round"/><path class="tt-twinkle" d="M21 0.5C21.3 3 22.3 4 24.5 4.2C22.3 4.4 21.3 5.4 21 7.9C20.7 5.4 19.7 4.4 17.5 4.2C19.7 4 20.7 3 21 0.5Z" fill="#FFFFFF"/></svg>下載照片</button>
     </div>
   </div>
-</div>
-<aside class="drawer" id="drawer">
-  <div class="sec">
-    <div class="saverow">
-      <button class="btn primary" id="cardBtn" title="產生可分享的圖卡，拖回 huebula 就能套用同樣的色調">存成風格卡</button>
-      <button class="btn" id="saveBtn">加入快速風格</button>
-    </div>
-  </div>
-  <div class="sec">
-    <h3>快速風格</h3>
-    <div class="chips" id="chips"></div>
-  </div>
-  <div class="sec">
-    <h3>調整</h3>
-    <details class="grp" open>
-      <summary>光線<span class="r"><button class="btn mini" data-reset="light">重設</button></span></summary>
-      <div id="lightBox"></div>
+<aside class="drawer hb-panel tt-glass-sub" id="drawer" aria-label="細部調整">
+  <div class="hb-panel__hd"><h2>細部調整</h2><button class="tt-btn tt-btn--sm" type="button" id="resetAll">全部重設</button></div>
+  <div class="hb-panel__body">
+    <details class="hb-acc" name="adj" data-g="light" open>
+      <summary><span class="hb-acc__t">光線</span><span class="hb-sum" data-sum="light"></span></summary>
+      <div id="lightBox"></div><button class="tt-btn tt-btn--sm hb-reset" type="button" data-reset="light">重設光線</button>
     </details>
-    <details class="grp" open>
-      <summary>色彩<span class="r"><button class="btn mini" data-reset="color">重設</button></span></summary>
-      <div id="colorBox"></div>
+    <details class="hb-acc" name="adj" data-g="color">
+      <summary><span class="hb-acc__t">色彩</span><span class="hb-sum" data-sum="color"></span></summary>
+      <div id="colorBox"></div><button class="tt-btn tt-btn--sm hb-reset" type="button" data-reset="color">重設色彩</button>
     </details>
-    <details class="grp">
-      <summary>個別顏色<span class="r"><button class="btn mini" data-reset="hsl">重設</button></span></summary>
-      <div class="tabs" id="hslTabs"><button data-t="h" class="on">色相</button><button data-t="s">飽和度</button><button data-t="l">明度</button></div>
-      <div id="hslBox"></div>
+    <details class="hb-acc" name="adj" data-g="hsl">
+      <summary><span class="hb-acc__t">個別顏色</span><span class="hb-sum" data-sum="hsl"></span></summary>
+      <div class="tt-tabs hb-hsltabs" id="hslTabs" role="group" aria-label="調整項目"><button type="button" class="tt-tab" data-t="h" aria-pressed="true">色相</button><button type="button" class="tt-tab" data-t="s" aria-pressed="false">飽和度</button><button type="button" class="tt-tab" data-t="l" aria-pressed="false">明度</button></div>
+      <div id="hslBox"></div><button class="tt-btn tt-btn--sm hb-reset" type="button" data-reset="hsl">重設個別顏色</button>
     </details>
-    <details class="grp">
-      <summary>明暗色偏<span class="r"><button class="btn mini" data-reset="wheels">重設</button></span></summary>
-      <div class="wheels" id="wheelBox"></div>
+    <details class="hb-acc" name="adj" data-g="wheels">
+      <summary><span class="hb-acc__t">明暗色偏</span><span class="hb-sum" data-sum="wheels"></span></summary>
+      <div class="wheels" id="wheelBox"></div><button class="tt-btn tt-btn--sm hb-reset" type="button" data-reset="wheels">重設明暗色偏</button>
     </details>
-    <details class="grp">
-      <summary>效果<span class="r"><button class="btn mini" data-reset="fx">重設</button></span></summary>
-      <div id="fxBox"></div>
+    <details class="hb-acc" name="adj" data-g="fx">
+      <summary><span class="hb-acc__t">效果</span><span class="hb-sum" data-sum="fx"></span></summary>
+      <div id="fxBox"></div><button class="tt-btn tt-btn--sm hb-reset" type="button" data-reset="fx">重設效果</button>
     </details>
-  </div>
-  <div class="sec">
-    <h3>套用設定</h3>
-    <details class="grp">
-      <summary>比對方式</summary>
-      <p class="hint">按「套用色調」時，要從參考照片比對哪些項目。</p>
+    <details class="hb-acc" name="adj" data-g="match">
+      <summary><span class="hb-acc__t">比對方式</span><span class="hb-sum">下次套用時</span></summary>
+      <p class="hint">只影響下次按「套用色調」，要從參考照片比對哪些項目。</p>
       <div class="opts">
         <label><input type="checkbox" id="oXfer" checked>整體色彩</label>
         <label><input type="checkbox" id="oTone" checked>亮度與對比</label>
@@ -596,23 +644,50 @@ body.at-s1 #work{display:none}
       <div class="sl"><label>色彩轉移</label><input type="range" id="xfer" min="0" max="100" step="1"><output id="xferO"></output></div>
       <div class="sl"><label>取色方式</label><select id="palMode"><option value="designer">挑代表色</option><option value="area">依面積</option></select><span></span></div>
     </details>
-    <details class="grp">
-      <summary>匯出與分享</summary>
-      <div class="sl"><label>下載格式</label><select id="fmt" aria-label="下載格式"><option value="jpeg">JPG</option><option value="png">PNG</option></select><span></span></div>
-      <div class="btngrid">
-        <button class="btn" id="linkBtn">複製分享連結</button>
-        <button class="btn" id="expJson">匯出設定檔</button>
-        <button class="btn" id="impJson">匯入設定檔</button>
-      </div>
-    </details>
   </div>
   <div hidden>
+    <div class="chips" id="chips"></div>
     <div id="basicBox"></div><div id="basicMoreBox"></div>
     <div class="swatches" id="outSw"></div><canvas id="hist" width="360" height="80"></canvas>
     <button id="pickBtn"></button><button id="pinBtn"></button><button id="wipeBtn"></button>
   </div>
 </aside>
 </div>
+</div>
+</div>
+<div class="hb-modal" id="shareModal" hidden>
+  <div class="hb-dialog tt-glass" role="dialog" aria-modal="true" aria-labelledby="shareTitle">
+    <div class="hb-dialog__hd">
+      <h2 id="shareTitle">帶走這個風格</h2>
+      <div class="tt-tabs" role="tablist" aria-label="帶走方式"><button type="button" role="tab" class="tt-tab" id="tabShare" aria-selected="true" aria-controls="paneShare" data-tab="share">分享風格</button><button type="button" role="tab" class="tt-tab" id="tabDl" aria-selected="false" aria-controls="paneDl" data-tab="dl">下載照片</button></div>
+      <button class="tt-btn tt-btn--icon hb-close" type="button" id="shareClose" aria-label="關閉"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="hb-dialog__body" id="paneShare" role="tabpanel" aria-labelledby="tabShare">
+      <div class="hb-prev hb-prev--card"><canvas id="cardPrev" width="1080" height="1350" role="img" aria-label="風格卡預覽"></canvas></div>
+      <div class="hb-side">
+        <p class="hb-lead">把風格卡傳給朋友，拖回 Huebula 就能套用同樣的色調。</p>
+        <button class="hb-opt tt-glass-sub" type="button" id="cardBtn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><span><b>存成風格卡</b><small>1080 × 1350 PNG</small></span></button>
+        <button class="hb-opt tt-glass-sub" type="button" id="linkBtn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg><span><b>複製分享連結</b><small id="linkPrev"></small></span></button>
+        <button class="hb-opt tt-glass-sub" type="button" id="saveBtn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span><b>加入快速風格</b><small>存在這台裝置</small></span></button>
+        <p class="hb-adv">進階：<button type="button" class="hb-link" id="expJson">匯出</button>或<button type="button" class="hb-link" id="impJson">匯入</button>設定檔（JSON）</p>
+      </div>
+    </div>
+    <div class="hb-dialog__body" id="paneDl" role="tabpanel" aria-labelledby="tabDl" hidden>
+      <div class="hb-prev hb-prev--photo"><img id="dlPrev" alt="套用後的照片預覽"></div>
+      <div class="hb-side">
+        <div class="hb-field"><span class="hb-field__l">格式</span>
+          <div class="hb-radios" role="radiogroup" aria-label="格式">
+            <label class="hb-radio"><input type="radio" name="dlFmt" value="jpeg" checked><span><b>JPG</b><small>品質 92%</small></span></label>
+            <label class="hb-radio"><input type="radio" name="dlFmt" value="png"><span><b>PNG</b><small>無損</small></span></label>
+          </div>
+        </div>
+        <div class="hb-field"><span class="hb-field__l">尺寸</span><span id="dlSize"></span></div>
+        <label class="hb-field"><span class="hb-field__l">檔名</span><input id="dlName" class="hb-input" spellcheck="false"></label>
+        <p class="hb-lead" id="dlNote">下載的是套用後的照片，原圖不會被改動。</p>
+        <button class="tt-cta hb-dl" type="button" id="dlGo"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5" fill="none" stroke="#111111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 19h16" stroke="#111111" stroke-width="2" stroke-linecap="round"/></svg>下載照片</button>
+      </div>
+    </div>
+  </div>
 </div>
 <input type="file" id="fileRef" accept="image/*" hidden>
 <input type="file" id="fileTgt" accept="image/*" hidden>
@@ -633,8 +708,8 @@ const BASIC = [
 const FX = [['fade','褪色',0,100,1],['vignette','暈影',-100,100,1],['grain','顆粒',0,100,1]];
 // key, 名稱, 中心色相, 左寬, 右寬, 顯示色
 const BANDS = [
-  ['red','紅',0,60,30,'#e5483b'],['orange','橙',30,30,30,'#f08a24'],['yellow','黃',60,30,60,'#f2c230'],
-  ['green','綠',120,60,60,'#4caf50'],['aqua','水藍',180,60,60,'#26c6da'],['blue','藍',240,60,30,'#3d6fe0'],
+  ['red','紅',0,60,30,'#e5483b'],['orange','橘',30,30,30,'#f08a24'],['yellow','黃',60,30,60,'#f2c230'],
+  ['green','綠',120,60,60,'#4caf50'],['aqua','青',180,60,60,'#26c6da'],['blue','藍',240,60,30,'#3d6fe0'],
   ['purple','紫',270,30,30,'#8e5bd6'],['magenta','洋紅',300,30,60,'#d63fa0']];
 const WHEELS = [['shadows','陰影'],['midtones','中間調'],['highlights','亮部']];
 const WHEEL_K = 0.16;   // 色輪強度 100 時的 RGB 偏移量
@@ -1338,7 +1413,7 @@ function buildHsl(){
   });
   syncUI();
 }
-$('hslTabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;hslTab=b.dataset.t;$('hslTabs').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));buildHsl();};
+$('hslTabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;hslTab=b.dataset.t;$('hslTabs').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));buildHsl();};
 
 const wheelUI={};
 WHEELS.forEach(([k,l])=>{
@@ -1360,13 +1435,11 @@ WHEELS.forEach(([k,l])=>{
 function syncWheel(k){const w=state.wheels[k],{dot,val}=wheelUI[k];const a=w.h*Math.PI/180,r=w.s/100*50;
   dot.style.left=(50+Math.cos(a)*r)+'%';dot.style.top=(50+Math.sin(a)*r)+'%';
   val.textContent=`${w.h}°  ${w.s}`;}
-function syncUI(){sliders.forEach(s=>{const v=s.get();s.inp.value=v;s.out.textContent=s.fmt(v);});WHEELS.forEach(w=>syncWheel(w[0]));}
+function syncUI(){sliders.forEach(s=>{const v=s.get();s.inp.value=v;s.out.textContent=s.fmt(v);});WHEELS.forEach(w=>syncWheel(w[0]));if(typeof renderSums==='function')renderSums();}
 
 const RESET_KEYS={light:['exposure','contrast','highlights','shadows','whites','blacks'],color:['temp','tint','vibrance','saturation']};
-document.querySelectorAll('[data-reset]').forEach(b=>b.onclick=e=>{e.preventDefault();e.stopPropagation();const g=b.dataset.reset,d=defaultState();
-  if(RESET_KEYS[g])RESET_KEYS[g].forEach(k=>state.basic[k]=d.basic[k]);else state[g]=d[g];syncUI();changed();commit();});
 
-function changed(){request();scheduleStats();}
+function changed(){request();scheduleStats();renderSums();}
 function setName(n){const ch=n!==presetName;presetName=n;$('curName').value=n;renderChips();
   if(ch&&!matchMedia('(prefers-reduced-motion: reduce)').matches)$('curName').animate([{filter:'blur(10px)',transform:'translateX(24px)',opacity:0},{filter:'blur(0)',transform:'none',opacity:1}],{duration:420,easing:'cubic-bezier(.2,.8,.2,1)'});}
 $('curName').addEventListener('change',()=>{presetName=$('curName').value.trim()||presetName;$('curName').value=presetName;renderChips();renderMeta();commit();});
@@ -1445,7 +1518,7 @@ function runMatch(){
     const name=nextToneName();
     const anim=!matchMedia('(prefers-reduced-motion: reduce)').matches&&refPal.length;
     if(anim) playShow(st,name);
-    else{tweenTo(st,name);if(mode!==0)setMode(0);$('bg').classList.add('tt-mesh--settle');renderTone();}
+    else{tweenTo(st,name);baseState=clone(st);if(mode!==0)setMode(0);$('bg').classList.add('tt-mesh--settle');renderTone();}
   },30);
 }
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
@@ -1524,7 +1597,7 @@ async function playShow(st,name,cols){
   }catch(e){if(e!==0)console.error(e);}
   fx.remove();
   if(JSON.stringify(state)!==JSON.stringify(st)){state=clone(st);syncUI();setName(name);}
-  ink={pts:[]};holes={pts:[]};setMode(0);
+  ink={pts:[]};holes={pts:[]};setMode(0);baseState=clone(st);
   $('bg').classList.add('tt-mesh--settle');
   document.body.classList.remove('showing');$('skipBtn').hidden=true;
   showing=false;scheduleStats();commit();renderTone();
@@ -1567,7 +1640,7 @@ function compact(st){const o={};
 const b64=s=>btoa(unescape(encodeURIComponent(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 const unb64=s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return decodeURIComponent(escape(atob(s)));};
 const styleName=()=>($('curName').value.trim()||presetName||'我的風格');
-function encodeStyle(){return b64(JSON.stringify({app:'CML',n:styleName(),c:outPal.map(p=>p.hex),s:compact(state)}));}
+function encodeStyle(){return b64(JSON.stringify({app:'CML',n:styleName(),c:tonePal().map(p=>p.hex),s:compact(state)}));}
 function applyStyleData(d){
   const name=d.n||'分享的風格';const st=mergeState(d.s);
   userPresets=userPresets.filter(x=>x.name!==name);userPresets.push({name,colors:d.c||[],state:st});
@@ -1611,73 +1684,10 @@ function renderScaled(img,m,maxSide){
   x.putImageData(id,0,0);return c;
 }
 function drawCover(x,src,bx,by,bw,bh){const s=Math.max(bw/src.width,bh/src.height);const w=src.width*s,h=src.height*s;x.drawImage(src,bx+(bw-w)/2,by+(bh-h)/2,w,h);}
-async function makeCard(){
-  const img=cur();if(!img)return toast('請先加入照片');
-  const W=1080,Hh=1350,c=document.createElement('canvas');c.width=W;c.height=Hh;const x=c.getContext('2d');
-  const INK='#111',LIME=(refPal[0]&&refPal[0].hex)||'#A193DC',PINK='#ff4fa3',YEL='#ffd60a',PAPER='#fffdf7';
-  const SANS='"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif',DISP='"Arial Black","Noto Sans TC","Microsoft JhengHei",sans-serif',MONO='ui-monospace,Consolas,"Courier New",monospace';
-  const rr=(X,Y,w,h,r)=>{x.beginPath();x.roundRect?x.roundRect(X,Y,w,h,r):x.rect(X,Y,w,h);};
-  const box=(X,Y,w,h,r,fill,sh=8,lw=5)=>{x.fillStyle=INK;rr(X+sh,Y+sh,w,h,r);x.fill();x.fillStyle=fill;rr(X,Y,w,h,r);x.fill();x.lineWidth=lw;x.strokeStyle=INK;x.stroke();};
-  const rot=(cx,cy,deg,fn)=>{x.save();x.translate(cx,cy);x.rotate(deg*Math.PI/180);fn();x.restore();};
-  const star=(cx,cy,s,fill)=>{x.save();x.translate(cx-s/2,cy-s/2);x.scale(s/24,s/24);const p=new Path2D('M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z');x.fillStyle=fill;x.fill(p);x.lineWidth=24/s*3;x.strokeStyle=INK;x.stroke(p);x.restore();};
-  // 背景：點點紙
-  x.fillStyle='#eeebe4';x.fillRect(0,0,W,Hh);
-  // 標頭貼紙
-  rot(250,108,0,()=>{box(-180,-52,360,104,20,LIME,5,5);x.fillStyle=INK;x.font=`900 50px ${DISP}`;x.textAlign='center';x.fillText('HUEBULA',0,18);x.textAlign='left';});
-  rot(830,108,0,()=>{box(-190,-34,380,68,12,'#fff',4,4);x.fillStyle=INK;x.font=`800 25px ${SANS}`;x.textAlign='center';
-    const d=new Date();x.fillText('STYLE CARD · '+d.getFullYear()+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+String(d.getDate()).padStart(2,'0'),0,10);x.textAlign='left';});
-  const name=styleName();
-  x.fillStyle=INK;x.font=`900 58px ${SANS}`;x.fillText(name,64,228,W-128);
-  // 拍立得照片（前後對照）
-  const after=renderScaled(img,0,1400),before=renderScaled(img,1,1400);
-  rot(W/2,545,0,()=>{
-    const pw=900,ph=560,bx=-pw/2,by=-ph/2+10;
-    box(bx-22,by-22,pw+44,ph+44+52,12,'#fff',6,5);
-    x.save();rr(bx,by,pw,ph,4);x.clip();drawCover(x,after,bx,by,pw,ph);
-    const R=mulberry(3),cell=28;x.beginPath();
-    for(let yy=by;yy<by+ph;yy+=cell){const xs=bx+pw*.56+Math.round((R()-.5)*4)*cell;x.rect(xs,yy,bx+pw-xs,cell);}
-    x.clip();drawCover(x,before,bx,by,pw,ph);x.restore();
-    x.lineWidth=4;x.strokeStyle=INK;rr(bx,by,pw,ph,4);x.stroke();
-    const tag=(t,tx,bg,fg)=>{x.font=`800 24px ${SANS}`;const tw=x.measureText(t).width+22;box(tx,by+16,tw,40,8,bg,3,3);x.fillStyle=fg;x.fillText(t,tx+11,by+45);return tw;};
-    tag('AFTER',bx+16,LIME,INK);x.font=`800 24px ${SANS}`;tag('BEFORE',bx+pw-16-(x.measureText('BEFORE').width+22),INK,'#fff');
-    x.fillStyle=INK;x.font=`700 26px ${MONO}`;x.fillText(img.name,bx+4,by+ph+44);
-  });
-  // 膠帶
-  // 色票貼紙
-  const pal=(outPal.length?outPal:refPal).slice(0,5);const R2=mulberry(9);
-  pal.forEach((p,i)=>{const cx=150+i*195,cy=1012;
-    rot(cx,cy,0,()=>{
-      x.fillStyle=INK;x.beginPath();x.arc(4,4,72,0,7);x.fill();
-      x.fillStyle=p.hex;x.beginPath();x.arc(0,0,72,0,7);x.fill();x.lineWidth=5;x.strokeStyle=INK;x.stroke();
-      box(-22,-90,44,38,8,'#fff',0,3);x.fillStyle=INK;x.font=`900 24px ${SANS}`;x.textAlign='center';x.fillText(String(i+1),0,-63);
-      box(-74,86,148,40,10,'#fff',3,3);x.fillStyle=INK;x.font=`700 23px ${MONO}`;x.fillText(p.hex.toUpperCase(),0,114);
-      if(p.role){x.font=`700 20px ${SANS}`;x.fillStyle='#6d6a63';x.fillText(p.role,0,150);}
-      x.textAlign='left';
-    });
-  });
-  // 數值
-  box(64,1192,W-128,88,16,'#fff',4,4);
-  const b=state.basic,sg=v=>(v>0?'+':'')+v;
-  const items=[['曝光',(b.exposure>0?'+':'')+(+b.exposure).toFixed(2)],['對比',sg(Math.round(b.contrast))],['飽和度',sg(Math.round(b.saturation))],['色彩轉移',Math.round(state.xfer.amt)+'%'],['強度',Math.round(state.blend)+'%']];
-  items.forEach(([k,v],i)=>{const ix=96+i*184;x.fillStyle='#6d6a63';x.font=`700 20px ${SANS}`;x.fillText(k,ix,1227);x.fillStyle=INK;x.font=`800 28px ${MONO}`;x.fillText(v,ix,1263);});
-  x.fillStyle='#4a4740';x.font=`500 22px ${SANS}`;x.fillText('把這張卡片拖進 Huebula，就能套用同樣的色調',64,Hh-28);
-  
-  const blob=await new Promise(r=>c.toBlob(r,'image/png'));
-  const out=await pngAddText(blob,'ColorMatchLab',encodeStyle());
-  download(out,`Huebula_${name.replace(/[\\/:*?"<>|]/g,'_')}.png`);request();toast('風格卡已下載');
-  return out;
-}
 $('cardBtn').onclick=makeCard;
 
 /* ---- 匯出 ---- */
 const renderFull=img=>renderScaled(img,0,Infinity);
-async function exportImg(img){
-  const fmt=$('fmt').value;const c=renderFull(img);
-  const blob=await new Promise(r=>c.toBlob(r,'image/'+fmt,.93));
-  const safe=s=>s.replace(/[\\/:*?"<>|]/g,'_');
-  download(blob,`${safe(img.name)}_${safe(presetName)}.${fmt==='jpeg'?'jpg':'png'}`);request();
-}
-$('exportOne').onclick=async()=>{if(!cur())return toast('沒有照片');await exportImg(cur());toast(`已匯出 ${cur().w}×${cur().h}`);};
 function download(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);}
 function copy(t){navigator.clipboard?.writeText(t.toUpperCase()).then(()=>toast('已複製 '+t.toUpperCase()),()=>toast(t.toUpperCase()));}
 let tt=0;function toast(m){const e=$('toast');e.textContent=m;e.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('show'),2000);}
@@ -1828,7 +1838,7 @@ async function refFromFiles(fs){
 let toneSeq=0;try{toneSeq=+localStorage.getItem('huebula-tone-seq')||0;}catch(e){}
 function nextToneName(){toneSeq++;try{localStorage.setItem('huebula-tone-seq',toneSeq);}catch(e){}return '新色票'+String(toneSeq).padStart(2,'0');}
 function goWork(){document.body.classList.remove('at-s1');renderTone();fit();request();}
-function goS1(){if(showing)return;setDrawer(false);$('bg').classList.remove('tt-mesh--settle');ttMesh($('blobs'),meshColors,meshSeed);document.body.classList.add('at-s1');renderS1();}
+function goS1(){if(showing)return;closeShare();setDrawer(false);$('bg').classList.remove('tt-mesh--settle');ttMesh($('blobs'),meshColors,meshSeed);document.body.classList.add('at-s1');renderS1();}
 $('backBtn').onclick=goS1;
 $('applyBtn').onclick=()=>{
   if($('applyBtn').getAttribute('aria-disabled')==='true')return;
@@ -1838,7 +1848,7 @@ $('applyBtn').onclick=()=>{
     if(pick.kind==='photo')runMatch();
     else{const p=pick.kind==='preset'?BUILTIN[pick.i]:pick;const next=mergeState(p.state);next.blend=100;
       if(!matchMedia('(prefers-reduced-motion: reduce)').matches)playShow(next,p.name,pickColors());
-      else{tweenTo(next,p.name);if(mode!==0)setMode(0);$('bg').classList.add('tt-mesh--settle');}}
+      else{tweenTo(next,p.name);baseState=clone(next);if(mode!==0)setMode(0);$('bg').classList.add('tt-mesh--settle');}}
     renderS1();
   },60);
 };
@@ -1880,7 +1890,8 @@ $('refSw').onclick=e=>{const b=e.target.closest('[data-hex]');if(b)copy(b.datase
 function renderMeta(){
   const d=Math.round(state.blend);$('miniPct').textContent=d+'%';$('miniName').textContent=presetName;
   const t=cur();let c='';
-  if(mode===2)c='拖曳中間的分界線比較 · 左：套用後　右：原圖';
+  if(document.body.classList.contains('adj')&&mode!==2)c='調整會即時顯示在照片上';
+  else if(mode===2)c='拖曳中間的分界線比較 · 左：套用後　右：原圖';
   else if(mode===3&&ref)c=(ref.file||ref.name)+' · 參考照片';
   else if(t)c=`${t.file||t.name} · ${t.ow} × ${t.oh} · AFTER · ${d}%`;
   $('caption').textContent=c;
@@ -1888,11 +1899,111 @@ function renderMeta(){
   if(g){const k=d/100;g.style.transform=`scale(${.55+.45*k})`;g.style.opacity=.35+.65*k;}
 }
 $('reshuffle2').onclick=()=>{meshSeed++;ttMesh($('blobs'),meshColors,meshSeed);};
-$('shareBtn').onclick=()=>setDrawer(true);
+/* ---- S6 細部調整 ---- */
+let baseState=null; // 套用色調後的狀態；重設回到這裡
+function groupCount(g,st){
+  const z=v=>Math.abs(v)>1e-6;
+  if(RESET_KEYS[g])return RESET_KEYS[g].filter(k=>z(st.basic[k])).length;
+  if(g==='hsl')return Object.values(st.hsl).reduce((n,v)=>n+[v.h,v.s,v.l].filter(z).length,0);
+  if(g==='wheels')return Object.values(st.wheels).filter(v=>z(v.s)||z(v.l)).length;
+  if(g==='fx')return Object.values(st.fx).filter(z).length;
+  return 0;
+}
+function renderSums(){document.querySelectorAll('[data-sum]').forEach(e=>{const n=groupCount(e.dataset.sum,state);e.textContent=n?`已調整 ${n} 項`:'未調整';e.classList.toggle('on',n>0);});}
+function resetGroup(g){
+  const b=baseState||defaultState(),d=b;
+  if(RESET_KEYS[g])RESET_KEYS[g].forEach(k=>state.basic[k]=d.basic[k]);else state[g]=clone(d[g]);
+}
+document.querySelectorAll('.hb-reset[data-reset]').forEach(b=>b.onclick=e=>{e.preventDefault();resetGroup(b.dataset.reset);syncUI();changed();commit();});
+$('resetAll').onclick=()=>{['light','color','hsl','wheels','fx'].forEach(resetGroup);syncUI();changed();commit();};
+document.querySelectorAll('.hb-acc').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)document.querySelectorAll('.hb-acc').forEach(o=>{if(o!==d)o.open=false;});}));
+function setDrawer(open){
+  if(open)closeShare();
+  document.body.classList.toggle('adj',open);
+  $('drawerBtn').setAttribute('aria-pressed',open?'true':'false');$('drawerBtn').classList.toggle('on',open);
+  renderSums();renderMeta();requestAnimationFrame(()=>{fit();request();});
+}
+$('drawerBtn').onclick=()=>setDrawer(!document.body.classList.contains('adj'));
+/* ---- S7 分享風格／下載照片 ---- */
+let shareTab='share',shareReturn=null;
+function openShare(tab){
+  if(showing||!cur())return;
+  shareReturn=document.activeElement;$('shareModal').hidden=false;setShareTab(tab||'share');
+  $(tab==='dl'?'tabDl':'tabShare').focus();
+}
+function closeShare(){if($('shareModal').hidden)return;$('shareModal').hidden=true;if(shareReturn&&shareReturn.focus)shareReturn.focus();}
+function setShareTab(t){
+  shareTab=t;
+  [['share','tabShare','paneShare'],['dl','tabDl','paneDl']].forEach(([k,tb,pn])=>{$(tb).setAttribute('aria-selected',k===t?'true':'false');$(tb).tabIndex=k===t?0:-1;$(pn).hidden=k!==t;});
+  if(t==='share')drawStyleCard($('cardPrev'));else prepDownload();
+}
+$('shareModal').addEventListener('click',e=>{if(e.target===$('shareModal'))closeShare();const t=e.target.closest('[data-tab]');if(t)setShareTab(t.dataset.tab);});
+$('shareClose').onclick=closeShare;
+$('shareModal').addEventListener('keydown',e=>{
+  if(e.key==='Escape'){e.stopPropagation();closeShare();}
+  if((e.key==='ArrowRight'||e.key==='ArrowLeft')&&e.target.matches('[role=tab]')){const t=shareTab==='share'?'dl':'share';setShareTab(t);$(t==='dl'?'tabDl':'tabShare').focus();}
+  if(e.key==='Tab'){const f=[...$('shareModal').querySelectorAll('button,input,[tabindex]')].filter(x=>!x.closest('[hidden]')&&x.tabIndex>=0);const a=f[0],z=f[f.length-1];
+    if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus();}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus();}}
+});
+$('shareBtn').onclick=()=>openShare('share');
+$('exportOne').onclick=()=>openShare('dl');
+const safeName=s=>String(s).replace(/[\\/:*?"<>|]/g,'_').trim()||'huebula';
+const dlFmt=()=>document.querySelector('input[name=dlFmt]:checked').value;
+function prepDownload(){
+  const t=cur();if(!t)return;
+  const c=renderScaled(t,0,900);$('dlPrev').src=c.toDataURL('image/jpeg',.85);
+  $('dlSize').textContent=t.w<t.ow?`${t.w} × ${t.h}（這台裝置最多輸出 ${MAXTEX} px）`:`原尺寸 · ${t.ow} × ${t.oh}`;
+  $('dlName').value=`${safeName(t.name)}_${safeName(presetName)}.${dlFmt()==='jpeg'?'jpg':'png'}`;
+}
+document.querySelectorAll('input[name=dlFmt]').forEach(r=>r.onchange=()=>{$('dlName').value=$('dlName').value.replace(/\.(jpe?g|png)$/i,'')+(dlFmt()==='jpeg'?'.jpg':'.png');});
+async function exportImg(img){
+  const fmt=dlFmt();const c=renderFull(img);
+  const blob=await new Promise(r=>c.toBlob(r,'image/'+fmt,.92));
+  let name=safeName($('dlName').value);if(!/\.(jpe?g|png)$/i.test(name))name+=fmt==='jpeg'?'.jpg':'.png';
+  download(blob,name);request();
+}
+$('dlGo').onclick=async()=>{const t=cur();if(!t)return;await exportImg(t);toast(`已下載 ${t.w} × ${t.h}`);};
+/* 風格卡：1080 × 1350 */
+async function drawStyleCard(cv2){
+  try{await Promise.all(['900 96px "Noto Sans TC"','700 40px "Space Grotesk"','400 28px "JetBrains Mono"'].map(f=>document.fonts.load(f)));}catch(e){}
+  const W=1080,H=1350,x=cv2.getContext('2d'),pal=tonePal(),hexes=pal.map(p=>p.hex);
+  const L=h=>{const v=[1,3,5].map(i=>srgbLin(parseInt(h.slice(i,i+2),16)));return .2126*v[0]+.7152*v[1]+.0722*v[2];};
+  const light=hexes.slice().sort((a,b)=>L(b)-L(a))[0]||'#EDEDED';
+  const mixW=(h,k)=>'#'+[1,3,5].map(i=>Math.round(parseInt(h.slice(i,i+2),16)*(1-k)+255*k).toString(16).padStart(2,'0')).join('');
+  x.clearRect(0,0,W,H);x.fillStyle=mixW(light,.72);x.fillRect(0,0,W,H);
+  x.save();x.filter='blur(110px)';x.globalAlpha=.55;
+  const r=mulberry(hexes.join('').length*97+7);
+  hexes.forEach((h,i)=>{x.fillStyle=mixW(h,.25);x.beginPath();x.arc(W*(.1+.8*r()),H*(.08+.5*r()),260+r()*140,0,7);x.fill();});
+  x.restore();
+  const INK='#141414',M=84;
+  // 標誌（淺色底：光環與小星用深色）
+  const lx=M+26,ly=M+26;x.save();x.beginPath();x.arc(lx,ly,26,0,7);x.clip();x.fillStyle=hexes[0]||'#6755A0';x.fillRect(lx-26,ly-26,52,52);
+  [[.25,.3],[.8,.35],[.5,.9]].forEach(([cx,cy],i)=>{const g=x.createRadialGradient(lx-26+52*cx,ly-26+52*cy,0,lx-26+52*cx,ly-26+52*cy,34);g.addColorStop(0,hexes[i+1]||'#E992C5');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(lx-26,ly-26,52,52);});
+  x.restore();
+  x.save();x.translate(lx,ly);x.rotate(-22*Math.PI/180);x.strokeStyle=INK;x.lineWidth=4;x.lineCap='round';x.beginPath();x.ellipse(0,0,39,12,0,0,Math.PI);x.stroke();x.restore();
+  x.save();x.translate(lx+16,ly-44);x.scale(.95,.95);x.fillStyle=INK;x.fill(new Path2D('M12 0C12.8 7 17 11.2 24 12C17 12.8 12.8 17 12 24C11.2 17 7 12.8 0 12C7 11.2 11.2 7 12 0Z'));x.restore();
+  x.fillStyle=INK;x.font='700 40px "Space Grotesk"';x.textBaseline='middle';x.fillText('huebula',M+74,ly+2);
+  x.textBaseline='alphabetic';
+  x.font='900 92px "Noto Sans TC"';let name=presetName||'新色票';while(x.measureText(name).width>W-2*M&&name.length>1)name=name.slice(0,-1);
+  x.fillText(name,M,M+210);
+  x.font='400 28px "JetBrains Mono"';x.fillStyle='rgba(20,20,20,.62)';x.fillText(toneSource()||'Huebula 風格卡',M,M+262);
+  const top=M+330,bh=Math.min(150,(H-top-M-90)/Math.max(1,pal.length)-18);
+  pal.forEach((p,i)=>{const y=top+i*(bh+18);x.fillStyle=p.hex;x.beginPath();x.roundRect(M,y,W-2*M,bh,26);x.fill();
+    x.strokeStyle='rgba(255,255,255,.35)';x.lineWidth=2;x.stroke();
+    const ink=inkFor(p.hex);x.fillStyle=ink;x.font='900 40px "Noto Sans TC"';x.fillText(p.role,M+36,y+bh/2+14);
+    x.font='400 30px "JetBrains Mono"';x.fillText(p.hex.toUpperCase(),M+170,y+bh/2+11);
+    if(p.pct!=null){x.font='700 44px "Space Grotesk"';x.textAlign='right';x.fillText(Math.round(p.pct*100)+'%',W-M-36,y+bh/2+15);x.textAlign='left';}});
+  x.fillStyle='rgba(20,20,20,.6)';x.font='400 26px "JetBrains Mono"';x.fillText('拖回 huebula 即可套用 · 1080 × 1350',M,H-M+10);
+  const lk=location.host?location.host+location.pathname.replace(/index\.html$/,''):'本機檔案（放上網站後才能分享）';
+  $('linkPrev').textContent=location.host?lk+'#style=…':lk;
+}
+async function makeCard(){
+  const c=document.createElement('canvas');c.width=1080;c.height=1350;await drawStyleCard(c);
+  const blob=await new Promise(r=>c.toBlob(r,'image/png'));
+  const out=await pngAddText(blob,'ColorMatchLab',encodeStyle());
+  download(out,`Huebula_${safeName(presetName)}.png`);toast('風格卡已下載');
+}
 /* ---- 右側調整抽屜 ---- */
-function setDrawer(open){document.body.classList.toggle('drawer-open',open);$('drawerBtn').classList.toggle('on',open);setTimeout(()=>{fit();request();},420);}
-$('drawerBtn').onclick=()=>setDrawer(!document.body.classList.contains('drawer-open'));
-addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('drawer-open')&&!e.target.matches('input'))setDrawer(false);});
 ttMesh($('blobs'),meshColors,meshSeed);setBrandLogo();$('s1Logo').innerHTML=logoSVG(LOGO_DEFAULT);
 buildHsl();renderChips();syncUI();$('curName').value=presetName;
 $('blendO').textContent='100%';
