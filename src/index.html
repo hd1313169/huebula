@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>tint thief</title>
+<title>huebula</title>
 <style>
 :root{
   --acc:#c8f031; --accInk:#111;
@@ -267,10 +267,10 @@ details.grp[open]>summary{margin-bottom:4px}
 </style>
 </head>
 <body>
-<div id="intro"><div class="word">tint thief</div></div>
+<div id="intro"><div class="word">huebula</div></div>
 <div id="ambient"></div><div id="grain"></div>
 <header class="topbar">
-  <div class="brand"><i></i>tint thief</div>
+  <div class="brand"><i></i>huebula</div>
   <div class="viewseg glass">
     <button class="btn on" data-mode="0">套用後</button>
     <button class="btn" data-mode="2">前後比較</button>
@@ -313,7 +313,7 @@ details.grp[open]>summary{margin-bottom:4px}
     <div class="swatches" id="refSw"></div>
     <div class="sl big"><label>強度</label><input type="range" id="blend" min="0" max="100" step="1"><output id="blendO"></output></div>
     <div class="saverow">
-      <button class="btn primary" id="cardBtn" title="產生可分享的圖卡，拖回 tint thief 就能套用同樣的色調">存成風格卡</button>
+      <button class="btn primary" id="cardBtn" title="產生可分享的圖卡，拖回 huebula 就能套用同樣的色調">存成風格卡</button>
       <button class="btn" id="saveBtn">加入快速風格</button>
     </div>
   </div>
@@ -1394,7 +1394,7 @@ async function makeCard(){
   // 背景：點點紙
   x.fillStyle='#eeebe4';x.fillRect(0,0,W,Hh);
   // 標頭貼紙
-  rot(250,108,0,()=>{box(-180,-52,360,104,20,LIME,5,5);x.fillStyle=INK;x.font=`900 50px ${DISP}`;x.textAlign='center';x.fillText('TINT THIEF',0,18);x.textAlign='left';});
+  rot(250,108,0,()=>{box(-180,-52,360,104,20,LIME,5,5);x.fillStyle=INK;x.font=`900 50px ${DISP}`;x.textAlign='center';x.fillText('HUEBULA',0,18);x.textAlign='left';});
   rot(830,108,0,()=>{box(-190,-34,380,68,12,'#fff',4,4);x.fillStyle=INK;x.font=`800 25px ${SANS}`;x.textAlign='center';
     const d=new Date();x.fillText('STYLE CARD · '+d.getFullYear()+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+String(d.getDate()).padStart(2,'0'),0,10);x.textAlign='left';});
   const name=styleName();
@@ -1431,11 +1431,11 @@ async function makeCard(){
   const b=state.basic,sg=v=>(v>0?'+':'')+v;
   const items=[['曝光',(b.exposure>0?'+':'')+(+b.exposure).toFixed(2)],['對比',sg(Math.round(b.contrast))],['飽和度',sg(Math.round(b.saturation))],['色彩轉移',Math.round(state.xfer.amt)+'%'],['強度',Math.round(state.blend)+'%']];
   items.forEach(([k,v],i)=>{const ix=96+i*184;x.fillStyle='#6d6a63';x.font=`700 20px ${SANS}`;x.fillText(k,ix,1227);x.fillStyle=INK;x.font=`800 28px ${MONO}`;x.fillText(v,ix,1263);});
-  x.fillStyle='#4a4740';x.font=`500 22px ${SANS}`;x.fillText('把這張卡片拖進 Tint Thief，就能套用同樣的色調',64,Hh-28);
+  x.fillStyle='#4a4740';x.font=`500 22px ${SANS}`;x.fillText('把這張卡片拖進 Huebula，就能套用同樣的色調',64,Hh-28);
   
   const blob=await new Promise(r=>c.toBlob(r,'image/png'));
   const out=await pngAddText(blob,'ColorMatchLab',encodeStyle());
-  download(out,`TintThief_${name.replace(/[\\/:*?"<>|]/g,'_')}.png`);request();toast('風格卡已下載');
+  download(out,`Huebula_${name.replace(/[\\/:*?"<>|]/g,'_')}.png`);request();toast('風格卡已下載');
   return out;
 }
 $('cardBtn').onclick=makeCard;

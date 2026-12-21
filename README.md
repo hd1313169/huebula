@@ -1,7 +1,5 @@
 # Huebula
 
-> 舊名 Tint Thief。2026-12-21 起改名，並開始 v3「星體與混色」視覺改版，設計規格見 `docs/設計交接.md`。
-
 從一張喜歡的照片取出色調，套用到自己的照片上的網頁調色工具。
 目前是單一 HTML 原型，不需要安裝任何東西，也能離線使用。
 
@@ -33,7 +31,7 @@
 
 | 檔案 | 說明 |
 |---|---|
-| `archive/v0_ColorMatchLab.html` | 第一版可用的調色工具（原名 Color Match Lab） |
-| `archive/v1_TintThief.html` | 改名 Tint Thief、UX 簡化、套用動畫 |
-| `archive/v2_TintThief.html` | 版面重做 |
-| `archive/v3_TintThief.html` | 與 `src/index.html` 相同，目前最新 |
+| `archive/v0.html` | 第一版可用的調色工具 |
+| `archive/v1.html` | UX 簡化、套用動畫 |
+| `archive/v2.html` | 版面重做 |
+| `archive/v3.html` | v3 原型，`src/index.html` 的起點 |
