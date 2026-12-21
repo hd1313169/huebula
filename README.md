@@ -21,6 +21,7 @@
 | `src/styles/` | 新設計的變數（`tokens.css`）與元件樣式（`components.css`） |
 | `assets/` | 標誌、favicon、App 圖示 |
 | `CLAUDE.md` | 給 Claude Code 的專案規則 |
+| `docs/使用說明.md` | 給使用者看的操作說明（以改版後介面為準） |
 | `docs/設計交接.md` | 改版要做的畫面、流程、狀態、文案、動態與開發順序 |
 | `docs/設計系統.md` | 顏色、字體、間距、元件規則 |
 | `docs/screens/` | 設計畫布的畫面截圖 |
