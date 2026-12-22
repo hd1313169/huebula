@@ -2510,7 +2510,7 @@ function panelDrag(panel,zone,{start,move,end}){
 [['shareModal',closeShare],['toneSheet',closeTone]].forEach(([m,close])=>{
   const d=$(m).querySelector('.hb-dialog');let y=0;
   panelDrag(d,'.hb-grip,.hb-dialog__hd',{start(){y=0;},move(dy){y=Math.max(0,dy);d.style.transform=`translateY(${y}px)`;},
-    end(v){const out=y>d.offsetHeight*.3||(y>10&&v>.4),fin=()=>{d.style.transform='';if(out)close();};
+    end(v){const out=y>Math.min(110,d.offsetHeight*.3)||(y>10&&v>.4),fin=()=>{d.style.transform='';if(out)close();};
       if(matchMedia('(prefers-reduced-motion: reduce)').matches){fin();return;}
       d.animate([{transform:`translateY(${y}px)`},{transform:out?'translateY(100%)':'none'}],{duration:220,easing:'cubic-bezier(.2,.7,.3,1)'}).onfinish=fin;}});
 });
