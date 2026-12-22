@@ -454,6 +454,9 @@ body.showing .hb-name-edit{visibility:hidden}
 .hb-name:focus{outline:none;border-bottom-color:var(--text)}
 .hb-src{letter-spacing:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #railArt svg{display:block;overflow:visible}
+/* 左欄可捲動，會裁掉外溢的光暈：上方與右側多留空間並用負邊距抵銷，光暈縮小到這個範圍內 */
+.hb-rail{flex:0 1 322px;min-width:262px;padding-top:22px;margin-top:-22px;padding-right:22px;margin-right:-22px}
+#railArt svg.tt-glow{filter:drop-shadow(0 0 3px rgba(255,255,255,.5)) drop-shadow(0 0 9px rgba(233,146,197,.4)) drop-shadow(0 0 16px rgba(136,165,223,.25))}
 .hb-swatches{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:8px}
 .hb-swatches .tt-swatch{flex:1 1 46px;height:auto;min-height:46px;max-height:120px}
 #work .tt-btn:disabled{opacity:.35;cursor:not-allowed;pointer-events:none}
@@ -698,7 +701,7 @@ body.at-s1 #work{display:none}
   .hb-hint>span{padding:6px 0}
   .hb-hint__x{width:44px;height:44px;flex:none}
   .hb-mini,body.adj .hb-mini,body.cmp .hb-mini{display:none}
-  .hb-rail,body.cmp .hb-rail{order:2;display:flex;flex:none;min-width:0;padding:0;gap:10px;overflow:visible}
+  .hb-rail,body.cmp .hb-rail{order:2;display:flex;flex:none;min-width:0;padding:0;margin:0;gap:10px;overflow:visible}
   body.adj .hb-rail{display:none}body.showing .hb-rail{visibility:hidden}
   .hb-rail__head{padding:0 16px}
   .hb-name{font-size:22px;min-height:44px}
