@@ -522,8 +522,16 @@ body.at-s1 #work{display:none}
 .hb-thumb img{width:100%;height:100%;object-fit:cover;display:block}
 .hb-pickdots{display:flex;gap:4px}
 .hb-drop:focus{outline:none}
-.hb-palrow{display:flex;flex-wrap:wrap;align-items:center;gap:14px 10px}
-.hb-modes{padding:2px;margin:-6px 0;cursor:default}.hb-modes .tt-tab{height:30px;padding:0 10px;font-size:13px;white-space:nowrap}
+/* 放好圖片後分三層：名稱、色票、取色模式；「更換」固定在卡片右上角 */
+.hb-drop{position:relative}
+.hb-set .hb-drop__body{flex:1}
+.hb-set .hb-drop__no,.hb-set .hb-drop__file{margin-right:92px}
+.hb-set .hb-drop__btn{position:absolute;top:22px;right:28px;margin:0}
+.hb-set--alt .hb-drop__no,.hb-set--alt .hb-drop__file{margin-right:120px}
+.hb-set .hb-bigdots{width:auto}.hb-set .hb-bigdots i:last-child{margin-right:0}
+.hb-palrow{display:flex;flex-direction:column;gap:14px;margin-top:8px}
+.hb-modes{display:flex;box-sizing:border-box;width:100%;max-width:400px;padding:2px;cursor:default}.hb-modes .tt-tab{flex:1 1 0;height:32px;padding:0 4px;font-size:13px;white-space:nowrap}
+.hb-palrow .hb-pickdots{gap:8px}.hb-palrow .hb-pickdots i{width:26px;height:26px}
 .hb-pickdots i{width:18px;height:18px;border-radius:50%;box-shadow:0 0 0 1px rgba(255,255,255,.2)}
 .hb-bigdots{flex:none;width:120px;height:90px;display:flex;align-items:center;justify-content:center}
 .hb-bigdots i{width:40px;height:40px;margin-right:-12px;border-radius:50%;opacity:.94;box-shadow:0 6px 16px rgba(0,0,0,.3)}
@@ -592,13 +600,13 @@ body.at-s1 #work{display:none}
 @media (max-width:1200px){.hb-hero__art{display:none}}
 @media (min-width:1201px) and (max-width:1439px){.hb-thumb{width:150px;height:108px}}
 @media (min-width:901px) and (max-width:1200px){.hb-thumb{width:120px;height:92px}}
-@media (min-width:901px) and (max-width:1060px){.hb-drop{padding:20px 18px;gap:16px}.hb-thumb{width:92px;height:80px}.hb-modes .tt-tab{padding:0 5px}}
+@media (min-width:901px) and (max-width:1060px){.hb-drop{padding:20px 18px;gap:16px}.hb-set .hb-drop__btn{top:16px;right:18px}.hb-thumb{width:92px;height:80px}}
 @media (max-width:900px),(max-width:960px) and (max-height:500px){
   .hb-s1{padding:24px 20px;justify-content:flex-start;gap:18px}
 
   .hb-hero h1{font-size:36px}
   .hb-drops{grid-template-columns:minmax(0,1fr);gap:12px}
-  .hb-drop{min-height:0;padding:16px 18px;gap:16px}
+  .hb-drop{min-height:0;padding:16px 18px;gap:16px}.hb-set .hb-drop__btn{top:16px;right:18px}
   .hb-drop .tt-drop__halo{width:64px;height:64px}.hb-drop .tt-drop__halo svg{width:56px;height:56px}
   .hb-thumb,.hb-bigdots{width:112px;height:80px}
   .hb-presets__grid{display:flex;overflow-x:auto;scrollbar-width:none}
@@ -644,12 +652,14 @@ body.at-s1 #work{display:none}
   .hb-drop .hb-drop__note{font-size:13px}
   /* 取色模式放在縮圖下方，占滿整張卡片的寬度 */
   .hb-drop:has(.hb-modes){align-items:flex-start}.hb-drop:has(.hb-modes) .hb-drop__btn{top:46px}
-  .hb-palrow{flex-direction:column;align-items:flex-start;gap:16px}
-  .hb-modes{display:flex;box-sizing:border-box;width:calc(100% + 164px);margin:0 0 0 -110px}
-  .hb-modes .tt-tab{flex:1;height:44px;padding:0 4px;font-size:14px}
+  .hb-set .hb-drop__no,.hb-set .hb-drop__file{margin-right:0}
+  .hb-palrow{gap:14px;margin-top:2px}.hb-palrow .hb-pickdots i{width:22px;height:22px}
+  .hb-modes{width:calc(100% + 164px);max-width:none;margin:0 0 0 -110px}
+  .hb-modes .tt-tab{height:44px;padding:0 4px;font-size:14px}
   .hb-thumb{width:96px;height:68px}.hb-bigdots{width:80px;height:52px}
   .hb-drop .tt-drop__halo{width:64px;height:64px}.hb-drop .tt-drop__halo svg{width:52px;height:52px}
   .hb-drop__file{font-size:17px}.hb-drop__title{font-size:17px}
+  .hb-set .hb-drop__no{white-space:nowrap}
   /* 快速風格：和電腦版同一張卡，寬度讓下一張露出一角；鉛筆和 × 看起來小，點擊範圍 44px */
   #quickSec{padding-top:16px;gap:10px}
   .hb-presets__grid{gap:12px;margin:0 -20px;padding:0 20px;scroll-padding:0 20px;scroll-snap-type:x proximity}
@@ -772,6 +782,7 @@ body.at-s1 #work{display:none}
   .hb-sheet h2{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .hb-sheet .hb-swatches .tt-swatch{flex:none;height:52px}
 }
+@media (max-width:350px){.hb-set .hb-thumb{width:64px;height:60px}.hb-modes{width:calc(100% + 132px);margin-left:-78px}.hb-palrow .hb-pickdots{gap:4px}.hb-palrow .hb-pickdots i{width:18px;height:18px}}
 /* 橫放的手機：照片在左、控制在右 */
 @media (min-width:560px) and (max-width:960px) and (max-height:500px){
   #shell{inset:8px max(8px,env(safe-area-inset-right,0px)) 0 max(8px,env(safe-area-inset-left,0px))}
@@ -2290,7 +2301,7 @@ function renderS1(){
     R.setAttribute('aria-label','要取色的圖片：選擇圖片或風格卡');
   }else if(pick.kind==='photo'){
     const modes=`<span class="tt-tabs hb-modes" role="group" aria-label="取色模式">${PAL_MODES.map(([v,n,d])=>`<button type="button" class="tt-tab" data-pm="${v}" aria-pressed="${v===palMode}" title="${d}">${n}</button>`).join('')}</span>`;
-    R.innerHTML=`<span class="hb-thumb"><img src="${ref.thumb}" alt=""></span><span class="hb-drop__body"><span class="hb-drop__no">要取色的圖片</span><span class="hb-drop__file">${esc(ref.file||ref.name)}</span><span class="hb-palrow"><span class="hb-pickdots">${refPal.map(p=>`<i style="background:${p.hex}"></i>`).join('')}</span>${modes}</span>${btn(ICON_SWAP,'更換')}</span>`;
+    R.innerHTML=`<span class="hb-thumb"><img src="${ref.thumb}" alt=""></span><span class="hb-drop__body"><span class="hb-drop__no">要取色的圖片</span><span class="hb-drop__file">${esc(ref.file||ref.name)}</span>${btn(ICON_SWAP,'更換')}<span class="hb-palrow"><span class="hb-pickdots">${refPal.map(p=>`<i style="background:${p.hex}"></i>`).join('')}</span>${modes}</span></span>`;
     R.setAttribute('aria-label','要取色的圖片：'+(ref.file||ref.name)+'，更換');
   }else if(pick.kind==='preset'){
     const p=userPresets[pick.i];
@@ -2312,6 +2323,9 @@ function renderS1(){
   }
   zoneSpecial('mine',M);
   M.dataset.filled=t?'true':'false';
+  // 已放好內容（不含讀取中、打不開）的格子用三層版面
+  R.classList.toggle('hb-set',!!pick&&!R.dataset.state);R.classList.toggle('hb-set--alt',!!pick&&pick.kind!=='photo');
+  M.classList.toggle('hb-set',!!t&&!M.dataset.state);
   [R,M].forEach(z=>{
     z.insertAdjacentHTML('beforeend','<span class="hb-drop__release" aria-hidden="true">放開就好</span>');
     const b=z.querySelector('.hb-drop__btn');if(b)b.setAttribute('aria-label',z.getAttribute('aria-label'));
