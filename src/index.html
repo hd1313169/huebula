@@ -492,7 +492,7 @@ body.showing .hb-cap{visibility:hidden}
 .hb-burst-clip{position:absolute;overflow:hidden;pointer-events:none;z-index:6}
 .hb-tail{position:absolute;left:0;top:0;height:3px;margin-top:-1.5px;transform-origin:0 50%;border-radius:2px}
 /* ===== S1 空白狀態 ===== */
-.hb-s1{position:absolute;inset:0;box-sizing:border-box;padding:var(--space-9) var(--space-13);display:flex;flex-direction:column;justify-content:flex-start;gap:32px;overflow-y:auto}
+.hb-s1{position:absolute;inset:0;box-sizing:border-box;padding:36px var(--space-13) 32px;display:flex;flex-direction:column;justify-content:flex-start;gap:22px;overflow-y:auto}
 body:not(.at-s1) .hb-s1{display:none}
 body.at-s1 #work{display:none}
 .hb-head{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
@@ -500,7 +500,7 @@ body.at-s1 #work{display:none}
 .hb-head .tt-btn{height:40px}
 .hb-hero{display:flex;align-items:center;justify-content:space-between;gap:32px}
 .hb-hero__txt{flex:1 1 560px;display:flex;flex-direction:column;gap:14px}
-.hb-hero h1{margin:0;font:900 52px/1.2 var(--font-sans);letter-spacing:-.01em}
+.hb-hero h1{margin:0;font:900 60px/1.2 var(--font-sans);letter-spacing:-.01em}
 .hb-hero p{margin:0;font-size:16px;line-height:1.7;color:var(--text-soft)}
 .hb-hero__art{flex:none;overflow:visible}
 .hb-drops{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
@@ -525,32 +525,39 @@ body.at-s1 #work{display:none}
 .hb-bigdots i{width:40px;height:40px;margin-right:-12px;border-radius:50%;opacity:.94;box-shadow:0 6px 16px rgba(0,0,0,.3)}
 .hb-presets{display:flex;flex-direction:column;gap:12px}
 .hb-presets__hd{display:flex;align-items:baseline;gap:12px;font-size:15px;font-weight:600}
-.hb-presets__grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.hb-presets__grid{display:flex;gap:12px;overflow-x:auto;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.25) transparent}
+.hb-presets__grid>.hb-quick,.hb-presets__grid>.hb-qadd{flex:0 0 248px}
 .tt-preset{width:100%}
 .hb-quick{position:relative;display:block;min-width:0}
-.hb-quick .tt-preset{height:156px}
+.hb-quick .tt-preset{height:132px}
 .hb-quick__nm{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.hb-qadd{min-height:156px;width:100%;border:1px solid var(--glass-sub-edge);border-radius:var(--radius-card,18px);background:rgba(255,255,255,.04);color:var(--text-soft);font:600 14px var(--font-sans);display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;transition:background var(--dur-ui,160ms),border-color var(--dur-ui,160ms)}
+.hb-qadd{min-height:132px;width:100%;border:1px solid var(--glass-sub-edge);border-radius:var(--radius-card,18px);background:rgba(255,255,255,.04);color:var(--text-soft);font:600 14px var(--font-sans);display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;transition:background var(--dur-ui,160ms),border-color var(--dur-ui,160ms)}
 .hb-qadd:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.5)}
 #quickSec.hover .hb-qadd{border-color:rgba(255,255,255,.85);background:rgba(255,255,255,.1)}
 #quickSec{padding-top:20px;border-top:1px solid var(--line);gap:10px}
 .hb-quick__hint{margin:-4px 0 2px;font-size:13px;color:var(--text-muted)}
 .hb-quick__hint[hidden]{display:none}
 .hb-cta[aria-disabled="false"]:hover{background-image:linear-gradient(110deg,#A9BFEE 0%,#BCAFEC 30%,#93CCDC 60%,#A9BFEE 80%,#BCAFEC 100%)}
-.hb-qcard{background:linear-gradient(160deg,rgba(64,72,98,.62),rgba(40,45,64,.62));border-color:rgba(255,255,255,.14);justify-content:flex-start;gap:8px;padding:12px 12px 12px 14px}
+.hb-qcard .tt-check{display:none}.hb-qcard[aria-pressed="true"]{background:linear-gradient(160deg,rgba(84,94,128,.75),rgba(52,58,84,.75))}
+.hb-qcard{background:linear-gradient(160deg,rgba(64,72,98,.62),rgba(40,45,64,.62));border-color:rgba(255,255,255,.14);justify-content:flex-start;gap:0;padding:16px 20px}
 .hb-qcard[aria-pressed="true"]{border-color:rgba(255,255,255,.85)}
-.hb-qcard__ft{width:100%;margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:6px}
-.hb-qdots{display:flex;gap:5px}
-.hb-qdots i{width:24px;height:24px;border-radius:50%;box-shadow:0 0 0 1.5px rgba(255,255,255,.4)}
-.hb-quick__acts{position:absolute;right:6px;top:6px;display:flex;gap:0}
-.hb-quick__act{width:30px;height:30px;border:0;border-radius:50%;background:none;color:var(--text-muted);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background var(--dur-ui,160ms),color var(--dur-ui,160ms)}
+.hb-qdots{flex:1;width:100%;display:flex;align-items:center;justify-content:space-between;padding:0 4px;box-sizing:border-box}
+.hb-qdots i{position:relative;isolation:isolate;width:30px;height:30px;flex:none}
+.hb-qdots i::before,.hb-qdots i::after{content:"";position:absolute;left:-7px;right:-7px;top:50%;height:11px;margin-top:-5.5px;border:1.5px solid rgba(255,255,255,.6);border-radius:50%;transform:rotate(-22deg);box-sizing:border-box}
+.hb-qdots i::before{z-index:-1}
+.hb-qdots i::after{z-index:1;clip-path:inset(50% 0 0 0)}
+.hb-qdots b{display:block;width:100%;height:100%;border-radius:50%;background:var(--c)}
+.hb-quick__act{width:36px;height:36px;border:0;border-radius:50%;background:none;color:var(--text-muted);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background var(--dur-ui,160ms),color var(--dur-ui,160ms)}
 .hb-quick__act:hover{background:rgba(255,255,255,.12);color:var(--text)}
-.hb-quick__act svg{width:14px;height:14px;stroke:currentColor}
-.hb-quick .hb-quick__nm{max-width:calc(100% - 60px);font-size:15px;line-height:1.3}
-.hb-quick__art svg{display:block;overflow:visible}
-.hb-quick__in{position:absolute;left:8px;right:8px;top:8px;height:34px;box-sizing:border-box;padding:0 10px;border:1px solid rgba(255,255,255,.6);border-radius:10px;background:rgba(20,20,24,.94);color:var(--text);font:600 14px var(--font-sans)}
+.hb-quick__act svg{width:18px;height:18px;stroke:currentColor}
+.hb-quick__sp{display:block;height:28px;flex:none}
+.hb-quick__top{position:absolute;left:20px;right:52px;top:12px;display:flex;align-items:center;gap:2px;pointer-events:none}
+.hb-quick__top .hb-quick__nm{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:700 17px/1.3 var(--font-sans);color:var(--text)}
+.hb-quick__top .hb-quick__act{pointer-events:auto;flex:none}
+.hb-quick__del{position:absolute;right:10px;top:12px}
+.hb-quick__in{position:absolute;left:12px;right:12px;top:11px;height:38px;box-sizing:border-box;padding:0 10px;border:1px solid rgba(255,255,255,.6);border-radius:10px;background:rgba(20,20,24,.94);color:var(--text);font:600 16px var(--font-sans)}
 .hb-quick__in:focus{outline:none;border-color:#fff}
-.hb-quick.editing .hb-quick__acts{display:none}
+.hb-quick.editing .hb-quick__top,.hb-quick.editing .hb-quick__del{display:none}
 .tt-preset__top{width:100%;display:flex;align-items:center;justify-content:space-between}
 .hb-foot{margin-top:auto;padding-left:40px;display:flex;align-items:center;justify-content:flex-end;gap:20px;flex-wrap:wrap}
 .hb-status{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:600;color:var(--text-soft)}
@@ -562,19 +569,29 @@ body.at-s1 #work{display:none}
 .hb-cta[aria-disabled="true"]:not([aria-busy="true"]) .hb-cta__off{display:block}
 .hb-cta[aria-busy="true"] .hb-cta__on{display:none}
 .hb-cta[aria-busy="true"] .hb-cta__busy{display:block;margin:0 4px}
-@media (max-width:1200px){.hb-presets__grid{grid-template-columns:repeat(4,minmax(0,1fr))}.hb-hero__art{display:none}}
+@media (min-width:761px){
+  #shell{inset:clamp(20px,6.2vh,56px) 64px}
+  .hb-s1{padding:clamp(20px,4vh,36px) var(--space-13) clamp(18px,3.6vh,32px);gap:clamp(12px,2.4vh,22px)}
+  .hb-hero h1{font-size:clamp(38px,6.2vh,60px)}
+  .hb-hero__art{height:clamp(110px,18vh,170px);width:auto}
+  .hb-drop{min-height:clamp(124px,calc(100vh - 710px),200px)}
+  .hb-drop .tt-drop__halo{width:clamp(84px,14vh,128px);height:clamp(84px,14vh,128px)}.hb-drop .tt-drop__halo>svg{width:clamp(68px,11.5vh,104px);height:clamp(68px,11.5vh,104px)}
+  .hb-quick .tt-preset{height:clamp(112px,15vh,132px)}.hb-qadd{min-height:clamp(112px,15vh,132px)}
+  .hb-presets__grid>.hb-qadd:only-child{min-height:clamp(64px,9vh,84px)}
+}
+@media (max-width:1200px){.hb-hero__art{display:none}}
 @media (max-width:900px){
   .hb-s1{padding:24px 20px;justify-content:flex-start;gap:18px}
   .hb-head__acts{padding-right:0}
-  .hb-hero h1{font-size:32px}
+  .hb-hero h1{font-size:36px}
   .hb-drops{grid-template-columns:1fr;gap:12px}
   .hb-drop{min-height:0;padding:16px 18px;gap:16px}
   .hb-drop .tt-drop__halo{width:64px;height:64px}.hb-drop .tt-drop__halo svg{width:56px;height:56px}
   .hb-thumb,.hb-bigdots{width:112px;height:80px}
   .hb-presets__grid{display:flex;overflow-x:auto;scrollbar-width:none}
-  .hb-presets__grid .hb-quick,.hb-presets__grid .hb-qadd{flex:0 0 176px}
+  .hb-presets__grid>.hb-quick,.hb-presets__grid>.hb-qadd{flex:0 0 236px}
   .hb-drop .hb-bigdots i{width:22px;height:22px;margin-right:-7px}
-  .hb-quick__act{width:40px;height:40px}.hb-quick__acts{right:2px;top:2px}.hb-quick .tt-preset{height:150px}.hb-qadd{min-height:150px}
+  .hb-quick__act{width:40px;height:40px}.hb-quick__del{right:6px;top:10px}.hb-quick__top{top:10px;right:48px;left:16px}.hb-qcard{padding:16px}.hb-quick .tt-preset{height:128px}.hb-qadd{min-height:128px}
   .hb-foot{padding-left:0;flex-direction:column;align-items:stretch;gap:12px}
   .hb-status{justify-content:center}
   .hb-cta{justify-content:center;min-height:52px}
@@ -1557,7 +1574,7 @@ function sizeName(){const el=$('curName'),c=sizeName.c||(sizeName.c=document.cre
   el.style.width=Math.ceil(c.measureText(el.value||' ').width+4)+'px';}
 $('curName').addEventListener('input',sizeName);
 $('nameEdit').onclick=()=>{const el=$('curName');el.focus();el.select();};
-if(document.fonts)document.fonts.ready.then(sizeName);
+if(document.fonts)document.fonts.ready.then(()=>{sizeName();fitS1Soon();});
 
 /* ---- 復原／重做 ---- */
 let hist=[],hi=-1;
@@ -1916,6 +1933,14 @@ function s1StatusText(){
   if(cur())return '還差喜歡的色調';
   return userPresets.length?'先放入喜歡的照片，或選一份快速風格':'先放入喜歡的照片';
 }
+/* 首頁不出現垂直捲動：內容超過可用高度時整體等比縮小 */
+function fitS1(){const el=$('s1');if(!el||!document.body.classList.contains('at-s1'))return;
+  el.style.zoom='';el.style.width='';el.style.height='';el.style.right='';el.style.bottom='';el.style.overflowY='';
+  const W=el.clientWidth,H=el.clientHeight,need=el.scrollHeight;if(need<=H)return;
+  const lo=innerWidth<=760?.82:.6,z=Math.max(lo,(H-2)/need);if(z>lo)el.style.overflowY='hidden';
+  el.style.right='auto';el.style.bottom='auto';el.style.width=W/z+'px';el.style.height=H/z+'px';el.style.zoom=z;}
+const fitS1Soon=(()=>{let r=0;return()=>{cancelAnimationFrame(r);r=requestAnimationFrame(fitS1);};})();
+window.addEventListener('resize',fitS1Soon);
 function renderS1(){
   const R=$('dropRef'),M=$('dropMine');
   const btn=(icon,t)=>`<span class="tt-btn tt-btn--sm hb-drop__btn">${icon}${t}</span>`;
@@ -1952,12 +1977,12 @@ function renderS1(){
   cta.setAttribute('aria-disabled',(applying||!(pick&&cur()))?'true':'false');
   if(applying)cta.setAttribute('aria-busy','true');else cta.removeAttribute('aria-busy');
   cta.querySelector('.hb-cta__txt').textContent=applying?'套用中…':'套用色調';
+  fitS1Soon();
 }
 function updateCTA(){renderS1();}
 function setPick(p){pick=p;if(p&&p.kind!=='photo')zoneErr.ref=false;const c=pickColors();applyTheme(c?c.map(h=>({hex:h})):null);renderS1();}
 let quickEdit=-1;
 const ICON_PEN='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4Z"/><path d="M13.5 6.5l4 4"/></svg>';
-function planetArt(c,id){return `<svg width="52" height="42" viewBox="0 0 78 64"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c[1]||c[0]}"/><stop offset="1" stop-color="${c[0]}"/></linearGradient></defs><ellipse cx="32" cy="36" rx="28" ry="9" fill="none" stroke="${c[2]||'#EDEDED'}" stroke-width="2.5" transform="rotate(-22 32 36)"/><circle cx="32" cy="36" r="13" fill="url(#${id})"/><path d="M66 4C66.6 10 69 12.4 75 13C69 13.6 66.6 16 66 22C65.4 16 63 13.6 57 13C63 12.4 65.4 10 66 4Z" fill="${c[3]||c[2]||'#EDEDED'}"/><circle cx="8" cy="58" r="2.5" fill="${c[4]||c[1]||c[0]}"/></svg>`;}
 function renameQuick(i,v){
   quickEdit=-1;const p=userPresets[i];v=(v||'').trim();
   if(p&&v&&v!==p.name){if(userPresets.some((x,k)=>k!==i&&x.name===v))toast('已經有同名的快速風格');else{if(presetName===p.name)setName(v);p.name=v;saveQuick();return;}}
@@ -1966,13 +1991,14 @@ function renameQuick(i,v){
 function renderQuick(){
   const g=$('presetGrid'),n=userPresets.length,full=n>=QUICK_MAX;
   $('presetCount').textContent=full?`${n} / ${QUICK_MAX} 已滿`:`${n} / ${QUICK_MAX}`;
-  g.innerHTML=userPresets.map((p,i)=>`<span class="hb-quick${quickEdit===i?' editing':''}"><button type="button" class="tt-preset hb-qcard" aria-pressed="false" data-i="${i}"><span class="hb-quick__nm">${esc(p.name)}</span><span class="hb-quick__art" aria-hidden="true">${planetArt(presetCols(p),'qp'+i)}</span><span class="hb-qcard__ft"><span class="hb-qdots">${presetCols(p).map(c=>`<i style="background:${c}"></i>`).join('')}</span><span class="tt-check" aria-hidden="true">${ICON_CHECK}</span></span></button>${quickEdit===i?`<input class="hb-quick__in" data-ren="${i}" value="${esc(p.name)}" maxlength="24" spellcheck="false" aria-label="快速風格名稱">`:''}<span class="hb-quick__acts"><button type="button" class="hb-quick__act" data-edit="${i}" aria-label="修改名稱 ${esc(p.name)}" title="修改名稱">${ICON_PEN}</button><button type="button" class="hb-quick__act" data-del="${i}" aria-label="刪除快速風格 ${esc(p.name)}" title="刪除">${ICON_X}</button></span></span>`).join('')
+  g.innerHTML=userPresets.map((p,i)=>`<span class="hb-quick${quickEdit===i?' editing':''}"><button type="button" class="tt-preset hb-qcard" aria-pressed="false" data-i="${i}" aria-label="${esc(p.name)}"><span class="hb-quick__sp"></span><span class="hb-qdots" aria-hidden="true">${presetCols(p).map(c=>`<i style="--c:${c}"><b></b></i>`).join('')}</span></button><span class="hb-quick__top"><span class="hb-quick__nm" aria-hidden="true">${esc(p.name)}</span><button type="button" class="hb-quick__act" data-edit="${i}" aria-label="修改名稱 ${esc(p.name)}" title="修改名稱">${ICON_PEN}</button></span><button type="button" class="hb-quick__act hb-quick__del" data-del="${i}" aria-label="刪除快速風格 ${esc(p.name)}" title="刪除">${ICON_X}</button>${quickEdit===i?`<input class="hb-quick__in" data-ren="${i}" value="${esc(p.name)}" maxlength="24" spellcheck="false" aria-label="快速風格名稱">`:''}</span>`).join('')
     +(full?'':`<button type="button" class="hb-qadd" id="qAdd" aria-label="上傳風格卡或風格檔">${ICON_PLUS}<span>上傳風格卡</span></button>`)
 ;
   $('quickHint').hidden=n>0;
   const inp=g.querySelector('.hb-quick__in');if(inp){inp.focus();inp.select();}
   $('s1').classList.toggle('noquick',!n);
   if(atS1())renderS1();
+  fitS1Soon();
 }
 // 匯入風格卡 PNG 或匯出的風格檔，只存成快速風格，不套用
 async function importQuick(fs){
