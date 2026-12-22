@@ -406,8 +406,8 @@ body.adj .hb-rail{display:none}body.adj .hb-mini{display:flex}
 .hb-opt:hover{border-color:rgba(255,255,255,.5)}
 .hb-opt>span{display:flex;flex-direction:column;gap:4px;min-width:0}
 .hb-opt b{font-size:15px;font-weight:600}
+
 .hb-opt small{font:400 12px/1.3 var(--font-mono);color:var(--text-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.hb-adv{margin:6px 0 0;font-size:12.5px;color:var(--text-muted)}
 .hb-link{border:0;background:none;padding:0 2px;color:var(--text-soft);font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .hb-field{display:flex;align-items:center;gap:16px;font-size:14px}
 .hb-field__l{flex:0 0 40px;color:var(--text-muted)}
@@ -533,14 +533,12 @@ body.at-s1 #work{display:none}
 .hb-quick__del:hover{background:rgba(255,255,255,.1);color:var(--text)}
 .hb-quick__del svg{width:14px;height:14px;stroke:currentColor}
 .hb-quick .tt-dot{width:22px;height:22px;margin-right:-7px}
-.hb-qdrop{min-height:0;padding:18px 24px;gap:18px}
-.hb-qdrop[hidden],.hb-presets__grid[hidden]{display:none}
-.hb-qdrop__ico{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center}
-.hb-qdrop__ico::before{content:"";width:14px;height:14px;background:linear-gradient(currentColor,currentColor) center/2px 100% no-repeat,linear-gradient(currentColor,currentColor) center/100% 2px no-repeat}
 .hb-qadd{min-height:88px;width:100%;border:1px solid var(--glass-sub-edge);border-radius:var(--radius-card,18px);background:rgba(255,255,255,.04);color:var(--text-soft);font:600 14px var(--font-sans);display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;transition:background var(--dur-ui,160ms),border-color var(--dur-ui,160ms)}
 .hb-qadd:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.5)}
-#quickSec.hover .hb-qadd,#quickSec.hover .hb-qdrop{border-color:rgba(255,255,255,.85)}
-#quickSec.hover .hb-qdrop .hb-drop__body{display:none}#quickSec.hover .hb-qdrop .hb-drop__release{display:block}
+#quickSec.hover .hb-qadd{border-color:rgba(255,255,255,.85);background:rgba(255,255,255,.1)}
+#quickSec{padding-top:20px;border-top:1px solid var(--line);gap:10px}
+#quickSec .hb-presets__hd{font-size:13px;font-weight:600;color:var(--text-muted)}
+.hb-quick__hint{align-self:center;font-size:13px;color:var(--text-muted);white-space:nowrap}
 .hb-cta[aria-disabled="false"]:hover{background-image:linear-gradient(110deg,#A9BFEE 0%,#BCAFEC 30%,#93CCDC 60%,#A9BFEE 80%,#BCAFEC 100%)}
 @media (hover:none){.hb-quick__del{opacity:1}}
 .tt-preset__top{width:100%;display:flex;align-items:center;justify-content:space-between}
@@ -565,7 +563,6 @@ body.at-s1 #work{display:none}
   .hb-thumb,.hb-bigdots{width:112px;height:80px}
   .hb-presets__grid{display:flex;overflow-x:auto;scrollbar-width:none}
   .hb-presets__grid .hb-quick,.hb-presets__grid .hb-qadd{flex:0 0 150px}
-  .hb-qdrop{padding:14px 16px;gap:14px}
   .hb-drop .hb-bigdots i{width:22px;height:22px;margin-right:-7px}
   .hb-quick__del{width:44px;height:44px;right:0;bottom:0}
   .hb-foot{padding-left:0;flex-direction:column;align-items:stretch;gap:12px}
@@ -675,7 +672,6 @@ body.at-s1 #work{display:none}
   </div>
   <div class="hb-presets" id="quickSec">
     <div class="hb-presets__hd"><span>快速風格</span><span class="tt-micro" id="presetCount"></span></div>
-    <button class="tt-glass-sub tt-drop hb-drop hb-qdrop" type="button" id="qDrop" aria-label="匯入風格：選擇風格卡或風格檔"><span class="hb-qdrop__ico" aria-hidden="true"></span><span class="hb-drop__body"><span class="hb-drop__title">匯入風格</span><span class="hb-drop__note">拖進風格卡或風格檔，或點擊選擇。</span></span><span class="hb-drop__release" aria-hidden="true">放開就好</span></button>
     <div class="hb-presets__grid" id="presetGrid"></div>
   </div>
 <input type="file" id="fileQuick" accept=".json,application/json,image/png" multiple hidden>
@@ -805,7 +801,7 @@ body.at-s1 #work{display:none}
         <button class="hb-opt tt-glass-sub" type="button" id="cardBtn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><span><b>存成風格卡</b><small>1080 × 1350 PNG</small></span></button>
         <button class="hb-opt tt-glass-sub" type="button" id="linkBtn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg><span><b>複製分享連結</b><small id="linkPrev"></small></span></button>
         <button class="hb-opt tt-glass-sub" type="button" id="saveBtn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span><b>加入快速風格</b><small>存在這台裝置</small></span></button>
-        <p class="hb-adv">進階：<button type="button" class="hb-link" id="expJson">匯出</button>或<button type="button" class="hb-link" id="impJson">匯入</button>設定檔（JSON）</p>
+        <button class="hb-opt tt-glass-sub" type="button" id="expJson"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M5 13v6a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-6"/></svg><span><b>匯出風格檔</b><small>JSON · 可在首頁匯入快速風格</small></span></button>
       </div>
     </div>
     <div class="hb-dialog__body" id="paneDl" role="tabpanel" aria-labelledby="tabDl" hidden>
@@ -827,7 +823,6 @@ body.at-s1 #work{display:none}
 </div>
 <input type="file" id="fileRef" accept="image/*" hidden>
 <input type="file" id="fileTgt" accept="image/*" hidden>
-<input type="file" id="fileJson" accept=".json,application/json,image/png" hidden>
 <div class="toast" id="toast"></div>
 <script>
 "use strict";
@@ -1611,13 +1606,6 @@ $('expJson').onclick=()=>{
   const data={app:'Color Match Lab',version:1,name:presetName,colors:outPal.map(p=>p.hex),state};
   download(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),(presetName||'preset')+'.json');
 };
-$('impJson').onclick=()=>$('fileJson').click();
-$('fileJson').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
-  const sd=await readStyleFromPng(f);if(sd)return applyStyleData(sd);
-  try{const d=JSON.parse(await f.text());const list=Array.isArray(d)?d:[d];
-    let full=false;list.forEach(p=>{if(!addQuick({name:p.name||f.name,colors:p.colors||[],state:mergeState(p.state)}))full=true;});if(full)toast(`快速風格最多 ${QUICK_MAX} 份，有些沒有匯入`);
-    saveQuick();const p=list[list.length-1];tweenTo(mergeState(p.state),p.name||f.name);toast('已匯入');
-  }catch(err){toast('JSON 格式不正確');}};
 
 /* ---- 套用參考風格（含過程動畫） ---- */
 function runMatch(){
@@ -1958,9 +1946,9 @@ function setPick(p){pick=p;if(p&&p.kind!=='photo')zoneErr.ref=false;const c=pick
 function renderQuick(){
   const g=$('presetGrid'),n=userPresets.length,full=n>=QUICK_MAX;
   $('presetCount').textContent=full?`${n} / ${QUICK_MAX} 已滿`:`${n} / ${QUICK_MAX}`;
-  $('qDrop').hidden=n>0;g.hidden=!n;
   g.innerHTML=userPresets.map((p,i)=>`<span class="hb-quick"><button type="button" class="tt-preset" aria-pressed="false" data-i="${i}"><span class="tt-preset__top"><span class="tt-dots">${presetCols(p).map(c=>`<span class="tt-dot" style="--c:${c}"></span>`).join('')}</span><span class="tt-check" aria-hidden="true">${ICON_CHECK}</span></span><span class="hb-quick__nm">${esc(p.name)}</span></button><button type="button" class="hb-quick__del" data-del="${i}" aria-label="刪除快速風格 ${esc(p.name)}" title="刪除">${ICON_X}</button></span>`).join('')
-    +(full?'':`<button type="button" class="hb-qadd" id="qAdd" aria-label="匯入風格">${ICON_PLUS}<span>匯入風格</span></button>`);
+    +(full?'':`<button type="button" class="hb-qadd" id="qAdd" aria-label="匯入風格卡或風格檔">${ICON_PLUS}<span>匯入</span></button>`)
+    +(n?'':'<span class="hb-quick__hint">存過的風格會出現在這裡</span>');
   $('s1').classList.toggle('noquick',!n);
   if(atS1())renderS1();
 }
@@ -1977,7 +1965,6 @@ async function importQuick(fs){
   else if(bad&&!added)toast('這不是風格卡或風格檔');
   else if(added)toast(added>1?`已加入 ${added} 份快速風格`:`已加入快速風格「${last}」`);
 }
-$('qDrop').onclick=()=>$('fileQuick').click();
 $('fileQuick').onchange=e=>{const fs=[...e.target.files];e.target.value='';if(fs.length)importQuick(fs);};
 dropZone($('quickSec'),fs=>importQuick(fs));
 $('presetGrid').onclick=e=>{
