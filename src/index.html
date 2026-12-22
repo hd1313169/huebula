@@ -509,6 +509,16 @@ body.at-s1 #work{display:none}
 .hb-presets__hd{display:flex;align-items:baseline;gap:12px;font-size:15px;font-weight:600}
 .hb-presets__grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}
 .tt-preset{width:100%}
+.hb-quick{position:relative;display:block;min-width:0}
+.hb-quick .tt-preset{height:100%}
+.hb-quick__nm{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hb-quick__del{position:absolute;right:6px;bottom:6px;width:32px;height:32px;border:0;border-radius:50%;background:none;color:var(--text-muted);cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity var(--dur-ui,160ms)}
+.hb-quick:hover .hb-quick__del,.hb-quick__del:focus-visible{opacity:1}
+.hb-quick__del:hover{background:rgba(255,255,255,.1);color:var(--text)}
+.hb-quick__del svg{width:14px;height:14px;stroke:currentColor}
+.hb-quick .tt-dot{width:22px;height:22px;margin-right:-7px}
+.hb-quick__empty{margin:0;font-size:14px;line-height:1.6;color:var(--text-muted)}
+@media (hover:none){.hb-quick__del{opacity:1}}
 .tt-preset__top{width:100%;display:flex;align-items:center;justify-content:space-between}
 .hb-foot{padding-left:40px;display:flex;align-items:center;justify-content:flex-end;gap:20px;flex-wrap:wrap}
 .hb-status{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:600;color:var(--text-soft)}
@@ -529,7 +539,9 @@ body.at-s1 #work{display:none}
   .hb-drop .tt-drop__halo{width:64px;height:64px}.hb-drop .tt-drop__halo svg{width:56px;height:56px}
   .hb-thumb,.hb-bigdots{width:80px;height:60px}
   .hb-presets__grid{display:flex;overflow-x:auto;scrollbar-width:none}
-  .hb-presets__grid .tt-preset{flex:0 0 132px}
+  .hb-presets__grid .hb-quick{flex:0 0 150px}
+  .hb-drop .hb-bigdots i{width:22px;height:22px;margin-right:-7px}
+  .hb-quick__del{width:44px;height:44px;right:0;bottom:0}
   .hb-foot{padding-left:0;flex-direction:column;align-items:stretch;gap:12px}
   .hb-status{justify-content:center}
   .hb-cta{justify-content:center;min-height:52px}
@@ -636,7 +648,8 @@ body.at-s1 #work{display:none}
     <button class="tt-glass-sub tt-drop hb-drop" type="button" id="dropMine" data-filled="false" aria-label="02 你的照片：選擇照片"></button>
   </div>
   <div class="hb-presets">
-    <div class="hb-presets__hd"><span>或直接拿一份現成的</span><span class="tt-micro" id="presetCount"></span></div>
+    <div class="hb-presets__hd"><span>快速風格</span><span class="tt-micro" id="presetCount"></span></div>
+    <p class="hb-quick__empty" id="quickEmpty">還沒有快速風格。套用後在「分享風格」按「加入快速風格」，就會出現在這裡。</p>
     <div class="hb-presets__grid" id="presetGrid"></div>
   </div>
   <footer class="hb-foot">
@@ -828,34 +841,6 @@ function mergeState(p){ // 允許預設只寫部分欄位
   if(p.xfer) s.xfer={amt:+p.xfer.amt||0,m:(p.xfer.m||[0,0,0]).slice(0,3),s:(p.xfer.s||[1,1,1]).slice(0,3)};
   return s;
 }
-// 內建預設（原創主題）
-const H = (h,s,l)=>({h,s,l});
-const BUILTIN = [
-  {name:'苔原薄荷', colors:['#8fceb3','#5d9576','#4a6e5f','#b07655'], state:{
-    basic:{contrast:-10,highlights:-25,shadows:20,blacks:10,temp:-5,vibrance:5},
-    hsl:{yellow:H(25,-25,0),green:H(40,-5,10),aqua:H(-15,15,0),blue:H(-25,-15,0),purple:H(0,-30,0),red:H(-5,5,0)},
-    wheels:{shadows:H(166,28,0),midtones:H(155,16,0),highlights:H(100,12,0)}, fx:{fade:15}}},
-  {name:'餘燼暖橘', colors:['#e9a77a','#a8735a','#f0e4cf','#f07a3a','#f2cf55'], state:{
-    basic:{contrast:12,highlights:-20,shadows:10,blacks:-5,temp:18,vibrance:10},
-    hsl:{red:H(12,10,0),orange:H(-4,20,5),yellow:H(-15,5,0),green:H(-30,-40,-5),aqua:H(-10,-35,0),blue:H(-10,-30,-10),purple:H(0,-25,0),magenta:H(0,-20,0)},
-    wheels:{shadows:H(15,22,0),midtones:H(25,16,0),highlights:H(40,22,0)}}},
-  {name:'海霧淡藍', colors:['#5aa6ba','#8ccde0','#e6dcc0','#977b6e','#40585b'], state:{
-    basic:{contrast:-5,highlights:-30,shadows:20,whites:5,blacks:5,temp:-8,vibrance:15},
-    hsl:{blue:H(-10,-10,15),aqua:H(-15,10,5),orange:H(5,-15,10),green:H(20,-30,0),yellow:H(-10,-30,0)},
-    wheels:{shadows:H(200,20,0),midtones:H(195,10,0),highlights:H(40,12,0)}, fx:{fade:10}}},
-  {name:'電光暖黃', colors:['#f2d36b','#d8b45a','#f7e8a0','#222','#d9564a'], state:{
-    basic:{contrast:20,highlights:-15,shadows:5,blacks:-12,temp:10,vibrance:15},
-    hsl:{yellow:H(-8,25,10),orange:H(-5,15,0),green:H(-25,-10,0),blue:H(0,-10,-15),red:H(5,10,0)},
-    wheels:{shadows:H(220,10,0),midtones:H(50,12,0),highlights:H(50,20,0)}}},
-  {name:'夜城冷調', colors:['#1d2b4a','#2f6ba8','#c04aa0','#7fd3e0'], state:{
-    basic:{exposure:-0.3,contrast:18,temp:-20,tint:8},
-    hsl:{blue:H(0,20,-10),aqua:H(10,10,0),magenta:H(0,30,0),orange:H(0,-10,0),green:H(20,-50,-10)},
-    wheels:{shadows:H(230,30,0),highlights:H(320,15,0)}, fx:{vignette:30}}},
-  {name:'褪色底片', colors:['#c9b8a0','#8a9a96','#e8dcc4','#6a5a50'], state:{
-    basic:{contrast:-15,temp:6,saturation:-10}, wheels:{shadows:H(190,15,0),highlights:H(45,15,0)}, fx:{fade:40,grain:30}}},
-  {name:'經典黑白', colors:['#111','#555','#999','#eee'], state:{
-    basic:{saturation:-100,contrast:25,blacks:-10}, hsl:{red:H(0,0,10),orange:H(0,0,15),blue:H(0,0,-20)}, fx:{grain:25,vignette:20}}},
-];
 
 /* ====================================================================
    色彩工具（JS 端）
@@ -1545,7 +1530,8 @@ $('undo').onclick=undo;$('redo').onclick=redo;
 /* ---- 預設 ---- */
 const LS='colormatchlab-presets';
 let userPresets=[];try{userPresets=JSON.parse(localStorage.getItem(LS)||'[]');}catch(e){}
-function allPresets(){return BUILTIN.concat(userPresets.map(p=>({...p,user:true})));}
+function allPresets(){return userPresets.map(p=>({...p,user:true}));}
+function saveQuick(){try{localStorage.setItem(LS,JSON.stringify(userPresets));}catch(e){}renderChips();renderQuick();}
 const fullHex=h=>h.length===4?'#'+[...h.slice(1)].map(c=>c+c).join(''):h;
 function chipCols(p){const c=(p.colors||[]).slice(0,5).map(fullHex);return c.length?c:['#888'];}
 function renderChips(){
@@ -1579,10 +1565,10 @@ function tweenTo(next,name){
   })(t0);
 }
 $('saveBtn').onclick=()=>{
-  let name=$('curName').value.trim();if(!name||name==='自訂'||BUILTIN.some(b=>b.name===name))name='我的風格 '+(userPresets.length+1);
-  const colors=(ref?refPal:outPal).map(p=>p.hex);
+  let name=$('curName').value.trim();if(!name||name==='自訂')name='我的風格 '+(userPresets.length+1);
+  const colors=tonePal().map(p=>p.hex);
   userPresets=userPresets.filter(p=>p.name!==name);userPresets.push({name,colors,state:clone(state)});
-  localStorage.setItem(LS,JSON.stringify(userPresets));setName(name);toast('已加入快速風格');
+  saveQuick();setName(name);toast('已加入快速風格');
 };
 $('expJson').onclick=()=>{
   const data={app:'Color Match Lab',version:1,name:presetName,colors:outPal.map(p=>p.hex),state};
@@ -1593,7 +1579,7 @@ $('fileJson').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(
   const sd=await readStyleFromPng(f);if(sd)return applyStyleData(sd);
   try{const d=JSON.parse(await f.text());const list=Array.isArray(d)?d:[d];
     list.forEach(p=>{userPresets=userPresets.filter(x=>x.name!==p.name);userPresets.push({name:p.name||f.name,colors:p.colors||[],state:mergeState(p.state)});});
-    localStorage.setItem(LS,JSON.stringify(userPresets));renderChips();const p=list[list.length-1];tweenTo(mergeState(p.state),p.name||f.name);toast('已匯入');
+    saveQuick();const p=list[list.length-1];tweenTo(mergeState(p.state),p.name||f.name);toast('已匯入');
   }catch(err){toast('JSON 格式不正確');}};
 
 /* ---- 套用參考風格（含過程動畫） ---- */
@@ -1734,8 +1720,6 @@ const styleName=()=>($('curName').value.trim()||presetName||'我的風格');
 function encodeStyle(){return b64(JSON.stringify({app:'CML',n:styleName(),c:tonePal().map(p=>p.hex),s:compact(state)}));}
 function applyStyleData(d){
   const name=d.n||'分享的風格';const st=mergeState(d.s);
-  userPresets=userPresets.filter(x=>x.name!==name);userPresets.push({name,colors:d.c||[],state:st});
-  localStorage.setItem(LS,JSON.stringify(userPresets));renderChips();
   if(atS1()){setPick({kind:'card',name,state:st,colors:d.c||[]});return;}
   tweenTo(clone(st),name);toast('已套用風格「'+name+'」');
 }
@@ -1862,11 +1846,11 @@ const ART_MOON='<span class="tt-drop__halo" aria-hidden="true" style="background
 let pick=null;      // 喜歡的色調：{kind:'photo'}｜{kind:'preset',i}｜{kind:'card',name,state,colors}
 let applying=false;
 const atS1=()=>document.body.classList.contains('at-s1');
-const presetCols=p=>chipCols(p).slice(0,4);
+const presetCols=p=>chipCols(p).slice(0,5);
 function pickColors(){
   if(!pick)return null;
   if(pick.kind==='photo')return refPal.map(p=>p.hex);
-  if(pick.kind==='preset')return presetCols(BUILTIN[pick.i]);
+  if(pick.kind==='preset')return presetCols(userPresets[pick.i]);
   return (pick.colors||[]).map(fullHex);
 }
 function s1StatusText(){
@@ -1874,7 +1858,7 @@ function s1StatusText(){
   if(pick&&cur())return '準備好了';
   if(pick)return '還差你的照片';
   if(cur())return '還差喜歡的色調';
-  return '先放入喜歡的照片，或選一份內建色票';
+  return userPresets.length?'先放入喜歡的照片，或選一份快速風格':'先放入喜歡的照片';
 }
 function renderS1(){
   const R=$('dropRef'),M=$('dropMine');
@@ -1886,11 +1870,11 @@ function renderS1(){
     R.innerHTML=`<span class="hb-thumb"><img src="${ref.thumb}" alt=""></span><span class="hb-drop__body"><span class="hb-drop__no">01 · 喜歡的照片</span><span class="hb-drop__file">${esc(ref.file||ref.name)}</span><span class="hb-pickdots">${refPal.map(p=>`<i style="background:${p.hex}"></i>`).join('')}</span>${btn(ICON_SWAP,'更換')}</span>`;
     R.setAttribute('aria-label','01 喜歡的照片：'+(ref.file||ref.name)+'，更換');
   }else if(pick.kind==='preset'){
-    const p=BUILTIN[pick.i];
-    R.innerHTML=`<span class="hb-bigdots" aria-hidden="true">${presetCols(p).map(c=>`<i style="background:${c}"></i>`).join('')}</span><span class="hb-drop__body"><span class="hb-drop__title">${esc(p.name)}</span>${btn(ICON_PLUS,'改用照片')}</span>`;
-    R.setAttribute('aria-label','已選內建色票 '+p.name+'，改用照片');
+    const p=userPresets[pick.i];
+    R.innerHTML=`<span class="hb-bigdots" aria-hidden="true">${presetCols(p).map(c=>`<i style="background:${c}"></i>`).join('')}</span><span class="hb-drop__body"><span class="hb-drop__no">01 · 快速風格</span><span class="hb-drop__file">${esc(p.name)}</span>${btn(ICON_PLUS,'改用照片')}</span>`;
+    R.setAttribute('aria-label','已選快速風格 '+p.name+'，改用照片');
   }else{
-    R.innerHTML=`<span class="hb-bigdots" aria-hidden="true">${pickColors().slice(0,4).map(c=>`<i style="background:${c}"></i>`).join('')}</span><span class="hb-drop__body"><span class="hb-drop__no">01 · 已載入風格卡</span><span class="hb-drop__file">${esc(pick.name)}</span><span class="hb-drop__note">朋友分享的風格，已經準備好了。</span>${btn(ICON_PLUS,'改用照片')}</span>`;
+    R.innerHTML=`<span class="hb-bigdots" aria-hidden="true">${pickColors().slice(0,5).map(c=>`<i style="background:${c}"></i>`).join('')}</span><span class="hb-drop__body"><span class="hb-drop__no">01 · 已載入風格卡</span><span class="hb-drop__file">${esc(pick.name)}</span><span class="hb-drop__note">朋友分享的風格，已經準備好了。</span>${btn(ICON_PLUS,'改用照片')}</span>`;
     R.setAttribute('aria-label','已載入風格卡 '+pick.name+'，改用照片');
   }
   zoneSpecial('ref',R);R.classList.toggle('fresh',freshRef&&!!pick);freshRef=false;
@@ -1915,9 +1899,19 @@ function renderS1(){
 }
 function updateCTA(){renderS1();}
 function setPick(p){pick=p;if(p&&p.kind!=='photo')zoneErr.ref=false;const c=pickColors();applyTheme(c?c.map(h=>({hex:h})):null);renderS1();}
-$('presetGrid').innerHTML=BUILTIN.map((p,i)=>`<button type="button" class="tt-preset" aria-pressed="false" data-i="${i}"><span class="tt-preset__top"><span class="tt-dots">${presetCols(p).map(c=>`<span class="tt-dot" style="--c:${c}"></span>`).join('')}</span><span class="tt-check" aria-hidden="true">${ICON_CHECK}</span></span><span>${esc(p.name)}</span></button>`).join('');
-$('presetCount').textContent=BUILTIN.length+' 份內建色票';
-$('presetGrid').onclick=e=>{const b=e.target.closest('.tt-preset');if(!b)return;const i=+b.dataset.i;
+function renderQuick(){
+  const g=$('presetGrid');
+  $('presetCount').textContent=userPresets.length?userPresets.length+' 份':'';
+  $('quickEmpty').hidden=userPresets.length>0;g.hidden=!userPresets.length;
+  g.innerHTML=userPresets.map((p,i)=>`<span class="hb-quick"><button type="button" class="tt-preset" aria-pressed="false" data-i="${i}"><span class="tt-preset__top"><span class="tt-dots">${presetCols(p).map(c=>`<span class="tt-dot" style="--c:${c}"></span>`).join('')}</span><span class="tt-check" aria-hidden="true">${ICON_CHECK}</span></span><span class="hb-quick__nm">${esc(p.name)}</span></button><button type="button" class="hb-quick__del" data-del="${i}" aria-label="刪除快速風格 ${esc(p.name)}" title="刪除">${ICON_X}</button></span>`).join('');
+  if(atS1())renderS1();
+}
+$('presetGrid').onclick=e=>{
+  const d=e.target.closest('[data-del]');
+  if(d){const i=+d.dataset.del;userPresets.splice(i,1);
+    if(pick&&pick.kind==='preset'){if(pick.i===i)pick=ref?{kind:'photo'}:null;else if(pick.i>i)pick.i--;setPick(pick);}
+    saveQuick();return;}
+  const b=e.target.closest('.tt-preset');if(!b)return;const i=+b.dataset.i;
   if(pick&&pick.kind==='preset'&&pick.i===i)setPick(ref?{kind:'photo'}:null);else setPick({kind:'preset',i});};
 $('dropRef').onclick=()=>$('fileRef').click();
 $('dropMine').onclick=()=>$('fileTgt').click();
@@ -1935,7 +1929,7 @@ $('applyBtn').onclick=()=>{
   setTimeout(()=>{
     applying=false;goWork();
     if(pick.kind==='photo')runMatch();
-    else{const p=pick.kind==='preset'?BUILTIN[pick.i]:pick;const next=mergeState(p.state);next.blend=100;
+    else{const p=pick.kind==='preset'?userPresets[pick.i]:pick;const next=mergeState(p.state);next.blend=100;
       if(!matchMedia('(prefers-reduced-motion: reduce)').matches)playShow(next,p.name,pickColors());
       else{tweenTo(next,p.name);baseState=clone(next);if(mode!==0)setMode(0);$('bg').classList.add('tt-mesh--settle');}}
     renderS1();
@@ -2017,7 +2011,7 @@ function tonePal(){ // 左欄色票：照片取色有角色與占比；內建色
 function toneSource(){
   if(!pick)return '';
   if(pick.kind==='photo')return '採集自 '+(ref.file||ref.name);
-  if(pick.kind==='preset')return '內建色票';
+  if(pick.kind==='preset')return '快速風格';
   return '來自分享的風格卡';
 }
 function railArt(c){return `<svg class="tt-glow" width="78" height="64" viewBox="0 0 78 64"><defs><linearGradient id="rsPlanet" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c[1]||c[0]}"/><stop offset="1" stop-color="${c[0]}"/></linearGradient></defs><ellipse cx="32" cy="36" rx="28" ry="9" fill="none" stroke="${c[2]||'#EDEDED'}" stroke-width="2" transform="rotate(-22 32 36)"/><circle cx="32" cy="36" r="13" fill="url(#rsPlanet)"/><path class="tt-twinkle" d="M66 4C66.6 10 69 12.4 75 13C69 13.6 66.6 16 66 22C65.4 16 63 13.6 57 13C63 12.4 65.4 10 66 4Z" fill="${c[2]||'#EDEDED'}"/><circle cx="8" cy="58" r="2" fill="${c[1]||c[0]}"/></svg>`;}
@@ -2168,7 +2162,7 @@ async function makeCard(){
 }
 /* ---- 右側調整抽屜 ---- */
 ttMesh($('blobs'),meshColors,meshSeed);setBrandLogo();$('s1Logo').innerHTML=logoSVG(LOGO_DEFAULT);
-buildHsl();renderChips();syncUI();$('curName').value=presetName;
+buildHsl();renderChips();renderQuick();syncUI();$('curName').value=presetName;
 $('blendO').textContent='100%';
 if(location.hash.includes('match'))loadSamples();
 renderS1();
