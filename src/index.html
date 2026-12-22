@@ -1892,22 +1892,23 @@ async function playShow(st,name,cols){
     const [W,H]=size();
     const dest=palette(readSmall(cur(),cur().tex,1,state));
     ink={pts:[]};
-    const pops=hexes.slice(0,5).map((c,i)=>{
+    // 小行星逐一彈出，全部出現後停一下讓人看清楚，才進入染開
+    const items=hexes.slice(0,5).map((c,i)=>{
       const q=dest[i]||{u:.2+.6*Math.random(),v:.2+.6*Math.random()};
-      const x=q.u*W,y=(1-q.v)*H,d=i*180*SL;
-      spark(x,y,d,.8);
+      const x=q.u*W,y=(1-q.v)*H,d=i*260*SL;
+      spark(x,y,d,.9);
       const o=document.createElement('div');o.className='hb-orb';o.innerHTML=ORB(c);fx.appendChild(o);put(o,x,y);
-      return o.animate([{transform:`translate(${x}px,${y}px) scale(0,.0)`,opacity:0,filter:'brightness(2.4)'},{transform:`translate(${x}px,${y}px) scale(1.25,.9)`,opacity:1,filter:'brightness(1.3)',offset:.55},{transform:`translate(${x}px,${y}px) scale(1)`,opacity:1,filter:'brightness(1)'}],{duration:460*SL,delay:d+160*SL,easing:'cubic-bezier(.2,.9,.3,1.2)',fill:'both'}).finished.then(()=>{
-        if(skipShow)return;
-        if(!ink.pts.length){mode=4;request();}
-        ink.pts.push({u:q.u,v:q.v,t:performance.now()/1000});
-        inkBurst(fx,x,y,c||'#fff',Math.max(W,H)*.75,2200*SL,0);
-        o.animate([{opacity:1,transform:`translate(${x}px,${y}px) scale(1)`},{opacity:0,transform:`translate(${x}px,${y}px) scale(.7)`}],{duration:700*SL,delay:250*SL,fill:'forwards'});
-      });
-    });
-    await Promise.race([Promise.all(pops),wait(1800*SL)]);if(skipShow)throw 0;
-    // ④ 染開（3.1–5.7s）：落點像墨水一樣暈開成新色調
-    setStep(4);await wait(2600*SL);
+      o.animate([{transform:`translate(${x}px,${y}px) scale(0,0)`,opacity:0,filter:'brightness(2.4)'},{transform:`translate(${x}px,${y}px) scale(.5,.2)`,opacity:1,filter:'brightness(2)',offset:.3},{transform:`translate(${x}px,${y}px) scale(1.25,.95)`,opacity:1,filter:'brightness(1.3)',offset:.65},{transform:`translate(${x}px,${y}px) scale(1)`,opacity:1,filter:'brightness(1)'}],{duration:760*SL,delay:d+180*SL,easing:'cubic-bezier(.2,.9,.3,1.15)',fill:'both'});
+      // 停留時輕輕浮動
+      o.animate([{marginTop:'-26px'},{marginTop:'-30px'},{marginTop:'-26px'}],{duration:1400,delay:(d+940*SL),iterations:Infinity,easing:'ease-in-out'});
+      return {o,x,y,c,q};});
+    await wait((4*260+180+760+700)*SL);if(skipShow)throw 0;
+    // ④ 染開：從每顆小行星的位置依序暈開成新色調，小行星同時淡出
+    setStep(4);
+    items.forEach(({o,x,y,c,q},i)=>{const d=i*140*SL;
+      setTimeout(()=>{if(skipShow)return;if(!ink.pts.length){mode=4;request();}ink.pts.push({u:q.u,v:q.v,t:performance.now()/1000});inkBurst(fx,x,y,c||'#fff',Math.max(W,H)*.75,2200*SL,0);},d);
+      o.animate([{opacity:1,transform:`translate(${x}px,${y}px) scale(1)`},{opacity:0,transform:`translate(${x}px,${y}px) scale(.6)`}],{duration:600*SL,delay:d,fill:'forwards',composite:'replace'});});
+    await wait(2600*SL);
   }catch(e){if(e!==0)console.error(e);}
   fx.remove();
   if(JSON.stringify(state)!==JSON.stringify(st)){state=clone(st);syncUI();setName(name);}
