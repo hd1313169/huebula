@@ -1377,22 +1377,72 @@ function paletteArea(S,k=5){
   const G=kmeans(samplePixels(S,6000),k).sort((a,b)=>b.share-a.share);
   return G.map(g=>swatchOf(g,S.w,S.h,null));
 }
-// 設計師挑色：先細分 12 群，再依「面積＋鮮豔度」挑出彼此差異夠大的 5 色，並保留暗部
+// 均勻取樣：每個小格子取一點（位置固定微幅錯開），避免只取到固定幾條直排
+function sampleGrid(S,max){
+  const {px,w,h}=S,st=Math.max(1,Math.sqrt(w*h/max)),rnd=mulberry(11),P=[];
+  for(let gy=0;gy<h;gy+=st)for(let gx=0;gx<w;gx+=st){
+    const x=Math.min(w-1,Math.floor(gx+rnd()*st)),y=Math.min(h-1,Math.floor(gy+rnd()*st)),i=(y*w+x)*4;
+    const rgb=[px[i],px[i+1],px[i+2]],lab=srgbToLab(...rgb);P.push({lab,rgb,ch:Math.hypot(lab[1],lab[2]),x,y});
+  }
+  return P;
+}
+// 分群結果會受起點影響：換幾個起點各跑一次，留下誤差最小的
+function kmeansBest(P,k,iters,runs){
+  let best=null,be=Infinity;
+  for(let r=0;r<runs;r++){
+    const G=kmeans(P,k,iters,7+r);
+    const e=G.reduce((s,g)=>s+g.m.reduce((t,p)=>t+(p.lab[0]-g.c[0])**2+(p.lab[1]-g.c[1])**2+(p.lab[2]-g.c[2])**2,0),0);
+    if(e<be){be=e;best=G;}
+  }
+  return best;
+}
+// 同樣明度與色相下，螢幕能顯示的最高彩度（藍綠的上限比黃、橘、紫低很多）
+function maxChroma(c){
+  const h=Math.atan2(c[2],c[1]),y=(c[0]+16)/116,f=t=>t>.2069?t*t*t:(t-16/116)/7.787;
+  const ok=C=>{const X=f(y+C*Math.cos(h)/500)*.95047,Y=f(y),Z=f(y-C*Math.sin(h)/200)*1.08883;
+    return [3.2406*X-1.5372*Y-.4986*Z,-.9689*X+1.8758*Y+.0415*Z,.0557*X-.204*Y+1.057*Z].every(v=>v>-.002&&v<1.002);};
+  let lo=0,hi=140;for(let i=0;i<12;i++){const m=(lo+hi)/2;if(ok(m))lo=m;else hi=m;}
+  return lo;
+}
+const hueGap=(a,b)=>{const d=Math.abs(Math.atan2(a[2],a[1])-Math.atan2(b[2],b[1]))*180/Math.PI;return d>180?360-d:d;};
+// 色相家族：把有彩色的群依色相由近到遠合併，平均色相相差 40° 以上就分開
+function hueFamilies(G){
+  const F=G.map(g=>[g]);
+  const mean=f=>f.reduce((s,g)=>[0,s[1]+g.c[1]*g.share,s[2]+g.c[2]*g.share],[0,0,0]);
+  for(;;){
+    let bd=40,at=null;const M=F.map(mean);
+    for(let i=0;i<F.length;i++)for(let j=i+1;j<F.length;j++){const d=hueGap(M[i],M[j]);if(d<bd){bd=d;at=[i,j];}}
+    if(!at)return F;
+    F[at[0]].push(...F[at[1]]);F.splice(at[1],1);
+  }
+}
+// 挑代表色：先細分 16 群，再分色系，每個色系先出一個最醒目的顏色，並保留明暗層次
 function paletteDesigner(S,k=5){
-  const G=kmeans(samplePixels(S,8000),12,14).filter(g=>g.share>=.004);
+  const G=kmeansBest(sampleGrid(S,8000),16,14,4).filter(g=>g.share>=.004);
   if(G.length<=k)return paletteArea(S,k);
-  const score=g=>Math.sqrt(g.share)*(.35+Math.min(g.C,70)/70*1.4)*(g.C<10?.6:1);
+  // 鮮豔度：一半看絕對彩度，一半看占該色相上限的比例
+  G.forEach(g=>{
+    g.vivid=.5*Math.min(g.C,70)/70+.4*Math.min(1,g.C/Math.max(20,maxChroma(g.c)));
+    g.contrast=G.reduce((s,q)=>s+q.share*Math.min(60,dE(q.c,g.c)),0)/40; // 與整張圖其他顏色的平均色差
+  });
+  const score=g=>Math.sqrt(g.share)*g.vivid*g.contrast;
+  // 同色系選代表：看鮮豔度與對比，太暗或面積太小的往後排，所以大片膚色會讓給更醒目的顏色
+  const lead=g=>(g.share>=.02?1:.3)*g.C*g.vivid*g.contrast**2*Math.min(1,g.L/45);
   const pick=[];const far=(g,min)=>pick.every(p=>dE(p.c,g.c)>=min);
-  // 1 主色：面積最大
+  // 1 面積最大的顏色
   const dom=G.slice().sort((a,b)=>b.share-a.share)[0];pick.push(dom);
-  const ranked=G.filter(g=>g!==dom).sort((a,b)=>score(b)-score(a));
-  // 2 依分數挑，色差至少 ΔE 20（不夠再放寬到 12）
-  for(const min of [22,16])for(const g of ranked){if(pick.length>=k-1)break;if(!pick.includes(g)&&far(g,min))pick.push(g);}
+  // 2 每個色系出一色，面積大又鮮豔的色系優先
+  const fams=hueFamilies(G.filter(g=>g.C>=10&&(g.L>=18||g.C>=25))).filter(f=>!f.includes(dom))
+    .map(f=>({area:f.reduce((s,g)=>s+g.share,0),rep:f.slice().sort((a,b)=>lead(b)-lead(a))[0]}))
+    .filter(f=>f.area>=.015).sort((a,b)=>Math.sqrt(b.area)*b.rep.vivid-Math.sqrt(a.area)*a.rep.vivid);
+  for(const f of fams){if(pick.length>=k-1)break;if(far(f.rep,14))pick.push(f.rep);}
   // 3 補明暗錨點：缺暗色補暗部、缺亮色補亮部（色票才有深淺層次）
   const anchor=(test)=>G.filter(g=>test(g)&&g.share>=.01&&!pick.includes(g)&&far(g,12)).sort((a,b)=>b.share-a.share)[0];
-  if(pick.length<k&&!pick.some(g=>g.L<30)){const d=anchor(g=>g.L<30);if(d)pick.push(d);}
+  if(!pick.some(g=>g.L<30)){const d=anchor(g=>g.L<30);if(d)pick.push(d);}
   if(pick.length<k&&!pick.some(g=>g.L>78)){const l=anchor(g=>g.L>78);if(l)pick.push(l);}
-  for(const min of [16,10,5])for(const g of ranked){if(pick.length>=k)break;if(!pick.includes(g)&&far(g,min))pick.push(g);}
+  // 4 還有名額時依分數補，色差太近的最後才用
+  const ranked=G.slice().sort((a,b)=>score(b)-score(a));
+  for(const min of [22,16,10,0])for(const g of ranked){if(pick.length>=k)break;if(!pick.includes(g)&&far(g,min))pick.push(g);}
   // 占比：每個細分群歸到最接近的入選色，加總面積
   const tot=new Map(pick.map(g=>[g,0]));
   G.forEach(g=>{let bi=pick[0],bd=1e9;pick.forEach(q=>{const d=dE(q.c,g.c);if(d<bd){bd=d;bi=q;}});tot.set(bi,tot.get(bi)+g.share);});
