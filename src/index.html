@@ -801,7 +801,7 @@ body.at-s1 #work{display:none}
 <div id="intro"><span id="introLogo"></span><div class="word">huebula</div></div>
 <div class="tt tt-mesh" id="bg"><div class="tt-mesh__blobs" id="blobs"></div></div>
 <div class="tt tt-glass" id="shell">
-<section class="hb-s1" id="s1" aria-label="選擇照片">
+<section class="hb-s1" id="s1" aria-label="選擇圖片">
   <div class="hb-s1__scroll">
   <header class="hb-head">
     <div class="brand"><span id="s1Logo"></span>huebula<small>COLOR PICKUP</small></div>
@@ -809,7 +809,7 @@ body.at-s1 #work{display:none}
   <div class="hb-hero">
     <div class="hb-hero__txt">
       <h1>讓你的照片，<br>換上喜歡的色調。</h1>
-      <p>從喜歡的照片取出顏色，套到你自己的照片上。</p>
+      <p>從喜歡的圖片取出顏色，套到你自己的圖片上。</p>
     </div>
     <svg class="tt-glow hb-hero__art" width="260" height="170" viewBox="0 0 260 170" aria-hidden="true">
       <path d="M26 96A62 20 0 0 1 150 96" fill="none" stroke="#88A5DF" stroke-width="3" stroke-linecap="round" transform="rotate(-24 88 96)"/>
@@ -821,8 +821,8 @@ body.at-s1 #work{display:none}
     </svg>
   </div>
   <div class="hb-drops">
-    <div class="tt-glass-sub tt-drop hb-drop" role="group" tabindex="-1" id="dropRef" data-filled="false" aria-label="取色照片"></div>
-    <div class="tt-glass-sub tt-drop hb-drop" role="group" tabindex="-1" id="dropMine" data-filled="false" aria-label="要調色的照片"></div>
+    <div class="tt-glass-sub tt-drop hb-drop" role="group" tabindex="-1" id="dropRef" data-filled="false" aria-label="要取色的圖片"></div>
+    <div class="tt-glass-sub tt-drop hb-drop" role="group" tabindex="-1" id="dropMine" data-filled="false" aria-label="要套用的圖片"></div>
   </div>
   <div class="hb-presets" id="quickSec">
     <div class="hb-presets__hd"><span>快速風格</span><span class="tt-micro" id="presetCount"></span></div>
@@ -846,9 +846,9 @@ body.at-s1 #work{display:none}
   <div class="tt-tabs viewseg" role="group" aria-label="檢視">
     <button type="button" class="tt-tab" data-mode="0" aria-pressed="true">套用後</button>
     <button type="button" class="tt-tab" data-mode="2" aria-pressed="false">前後比較</button>
-    <button type="button" class="tt-tab" data-mode="3" aria-pressed="false" id="tabRef">取色照片</button>
+    <button type="button" class="tt-tab" data-mode="3" aria-pressed="false" id="tabRef">取色圖片</button>
   </div>
-  <h2 class="hb-showttl" aria-live="polite">顏色正在落進你的照片</h2>
+  <h2 class="hb-showttl" aria-live="polite">顏色正在落進你的圖片</h2>
   <div class="hb-top__r">
     <span class="hb-acts">
       <button class="tt-btn tt-btn--icon" type="button" id="undo" title="復原（Ctrl+Z）" aria-label="復原"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
@@ -872,7 +872,7 @@ body.at-s1 #work{display:none}
     <div class="tt-glass-sub hb-density" id="densityPanel"><span class="hb-grip" aria-hidden="true"></span>
       <div class="hb-density__row"><label for="blend">濃度</label><output id="blendO" for="blend">100%</output></div>
       <input type="range" id="blend" min="0" max="100" step="1" aria-label="濃度">
-      <div class="hb-mbtns" id="mBtns"></div><div class="hb-density__btns"><button class="tt-btn" type="button" id="reshuffle2" aria-label="重新混色"><svg class="hb-ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h3c5 0 5 10 10 10h3M17 14l3 3-3 3M4 17h3c1.6 0 2.7-1 3.5-2.3M13.5 9.3C14.3 8 15.4 7 17 7h3M17 4l3 3-3 3"/></svg><span class="hb-lbl">重新混色</span></button><button class="tt-btn" type="button" id="backBtn" aria-label="換照片"><svg class="hb-ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="14" height="12" rx="2"/><path d="M3 15l4-4 4 4 2-2 4 4"/><path d="M20 9v9a3 3 0 0 1-3 3H8"/></svg><span class="hb-lbl">換照片</span></button></div>
+      <div class="hb-mbtns" id="mBtns"></div><div class="hb-density__btns"><button class="tt-btn" type="button" id="reshuffle2" aria-label="重新混色"><svg class="hb-ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h3c5 0 5 10 10 10h3M17 14l3 3-3 3M4 17h3c1.6 0 2.7-1 3.5-2.3M13.5 9.3C14.3 8 15.4 7 17 7h3M17 4l3 3-3 3"/></svg><span class="hb-lbl">重新混色</span></button><button class="tt-btn" type="button" id="backBtn" aria-label="換圖片"><svg class="hb-ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="14" height="12" rx="2"/><path d="M3 15l4-4 4 4 2-2 4 4"/><path d="M20 9v9a3 3 0 0 1-3 3H8"/></svg><span class="hb-lbl">換圖片</span></button></div>
     </div>
   </aside>
   <aside class="hb-mini" id="railMini" aria-hidden="true"><div class="hb-mini__name" id="miniName"></div><div class="hb-mini__dots" id="miniDots"></div><div class="hb-mini__pct" id="miniPct"></div></aside>
@@ -889,7 +889,7 @@ body.at-s1 #work{display:none}
     </main>
     <div class="hb-hints" id="hints"></div>
     <div class="hb-cap"><span class="tt-micro" id="caption"></span><span class="tt-micro hb-hold" id="holdHint">按住圖片看原圖</span>
-      <button class="tt-cta hb-dl" type="button" id="exportOne"><svg class="tt-glow-soft" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" style="overflow:visible"><path d="M12 3v12M7 10l5 5 5-5" fill="none" stroke="#111111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 19h16" stroke="#111111" stroke-width="2" stroke-linecap="round"/><path class="tt-twinkle" d="M21 0.5C21.3 3 22.3 4 24.5 4.2C22.3 4.4 21.3 5.4 21 7.9C20.7 5.4 19.7 4.4 17.5 4.2C19.7 4 20.7 3 21 0.5Z" fill="#FFFFFF"/></svg>下載照片</button>
+      <button class="tt-cta hb-dl" type="button" id="exportOne"><svg class="tt-glow-soft" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" style="overflow:visible"><path d="M12 3v12M7 10l5 5 5-5" fill="none" stroke="#111111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 19h16" stroke="#111111" stroke-width="2" stroke-linecap="round"/><path class="tt-twinkle" d="M21 0.5C21.3 3 22.3 4 24.5 4.2C22.3 4.4 21.3 5.4 21 7.9C20.7 5.4 19.7 4.4 17.5 4.2C19.7 4 20.7 3 21 0.5Z" fill="#FFFFFF"/></svg>下載圖片</button>
     </div>
   </div>
 <aside class="drawer hb-panel tt-glass-sub" id="drawer" aria-label="細部調整">
@@ -920,7 +920,7 @@ body.at-s1 #work{display:none}
     </details>
     <details class="hb-acc" data-g="match">
       <summary><span class="hb-acc__t">比對方式</span><span class="hb-sum">下次套用時</span></summary>
-      <p class="hint">只影響下次按「套用色調」，要從取色照片比對哪些項目。</p>
+      <p class="hint">只影響下次按「套用色調」，要從要取色的圖片比對哪些項目。</p>
       <div class="opts">
         <label><input type="checkbox" id="oXfer" checked>整體色彩</label>
         <label><input type="checkbox" id="oTone" checked>亮度與對比</label>
@@ -947,7 +947,7 @@ body.at-s1 #work{display:none}
     <span class="hb-grip" aria-hidden="true"></span>
     <div class="hb-dialog__hd">
       <h2 id="shareTitle">帶走這個風格</h2>
-      <div class="tt-tabs" role="tablist" aria-label="帶走方式"><button type="button" role="tab" class="tt-tab" id="tabShare" aria-selected="true" aria-controls="paneShare" data-tab="share">分享風格</button><button type="button" role="tab" class="tt-tab" id="tabDl" aria-selected="false" aria-controls="paneDl" data-tab="dl">下載照片</button></div>
+      <div class="tt-tabs" role="tablist" aria-label="帶走方式"><button type="button" role="tab" class="tt-tab" id="tabShare" aria-selected="true" aria-controls="paneShare" data-tab="share">分享風格</button><button type="button" role="tab" class="tt-tab" id="tabDl" aria-selected="false" aria-controls="paneDl" data-tab="dl">下載圖片</button></div>
       <button class="tt-btn tt-btn--icon hb-close" type="button" id="shareClose" aria-label="關閉"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     </div>
     <div class="hb-dialog__body" id="paneShare" role="tabpanel" aria-labelledby="tabShare">
@@ -961,7 +961,7 @@ body.at-s1 #work{display:none}
       </div>
     </div>
     <div class="hb-dialog__body" id="paneDl" role="tabpanel" aria-labelledby="tabDl" hidden>
-      <div class="hb-prev hb-prev--photo"><img id="dlPrev" alt="套用後的照片預覽"></div>
+      <div class="hb-prev hb-prev--photo"><img id="dlPrev" alt="套用後的圖片預覽"></div>
       <div class="hb-side">
         <div class="hb-field"><span class="hb-field__l">格式</span>
           <div class="hb-radios" role="radiogroup" aria-label="格式">
@@ -971,8 +971,8 @@ body.at-s1 #work{display:none}
         </div>
         <div class="hb-field"><span class="hb-field__l">尺寸</span><span id="dlSize"></span></div>
         <label class="hb-field"><span class="hb-field__l">檔名</span><input id="dlName" class="hb-input" spellcheck="false"></label>
-        <p class="hb-lead" id="dlNote">下載的是套用後的照片，原圖不會被改動。</p>
-        <button class="tt-cta hb-dl" type="button" id="dlGo"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5" fill="none" stroke="#111111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 19h16" stroke="#111111" stroke-width="2" stroke-linecap="round"/></svg>下載照片</button>
+        <p class="hb-lead" id="dlNote">下載的是套用後的圖片，原圖不會被改動。</p>
+        <button class="tt-cta hb-dl" type="button" id="dlGo"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5" fill="none" stroke="#111111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 19h16" stroke="#111111" stroke-width="2" stroke-linecap="round"/></svg>下載圖片</button>
       </div>
     </div>
   </div>
@@ -1526,7 +1526,7 @@ function paletteMono(S,k=5){
   return swatchesOf(labs,P,S,rolesByTone);
 }
 // 取色模式：[值, 名稱, 說明]
-const PAL_MODES=[['vivid','醒目','每個色系先挑一個最醒目的顏色'],['area','主色','依面積挑色，最接近整張照片的比例'],['soft','柔和','降低飽和與明暗對比'],['mono','同色系','以最有份量的色系取五階深淺']];
+const PAL_MODES=[['vivid','醒目','每個色系先挑一個最醒目的顏色'],['area','主色','依面積挑色，最接近整張圖片的比例'],['soft','柔和','降低飽和與明暗對比'],['mono','同色系','以最有份量的色系取五階深淺']];
 let palMode='vivid';
 const palette=S=>({vivid:paletteDesigner,area:paletteArea,soft:paletteSoft,mono:paletteMono})[palMode](S);
 /* 讓套色跟著取色模式走：把參考照片每個像素往 5 個代表色靠攏，再交給 measure／labStats 量測。
@@ -1692,7 +1692,7 @@ new ResizeObserver(()=>{if(showing||sheet)return;fit();request();}).observe($('v
 // 檢視模式
 document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>inkSwitch(+b.dataset.mode));
 function setMode(m){
-  if(m===3&&!ref){toast('先放入取色照片');return;}
+  if(m===3&&!ref){toast('先放入要取色的圖片');return;}
   mode=m;document.querySelectorAll('[data-mode]').forEach(b=>{const on=+b.dataset.mode===m||(m===1&&b.dataset.mode==='0')||(m===4&&b.dataset.mode==='0');b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false');});
   document.body.classList.toggle('cmp',m===2);
   $('tagA').textContent=m===3?'REFERENCE':m===1?'BEFORE':'AFTER';
@@ -1742,7 +1742,7 @@ function updatePins(){
   pal.forEach((p,i)=>{const d=document.createElement('div');d.className='pin';d.dataset.i=i;d.style.background=p.hex;d.style.left=p.u*W+'px';d.style.top=(1-p.v)*Hh+'px';d.innerHTML=`<b>${i+1}</b>`;box.appendChild(d);});
 }
 function renderSw(el,pal){
-  el.innerHTML=pal.map((p,i)=>`<div class="sw" data-hex="${p.hex}" data-i="${i}"><span class="no">${i+1}</span><i style="background:${p.hex}"></i>${p.hex.toUpperCase()}<br><span style="color:var(--text-muted)">${p.role?p.role+' ':''}${Math.round(p.pct*100)}%</span></div>`).join('')||'<div class="note" style="grid-column:1/-1">尚無照片</div>';
+  el.innerHTML=pal.map((p,i)=>`<div class="sw" data-hex="${p.hex}" data-i="${i}"><span class="no">${i+1}</span><i style="background:${p.hex}"></i>${p.hex.toUpperCase()}<br><span style="color:var(--text-muted)">${p.role?p.role+' ':''}${Math.round(p.pct*100)}%</span></div>`).join('')||'<div class="note" style="grid-column:1/-1">尚無圖片</div>';
 }
 ['refSw','outSw'].forEach(id=>{
   $(id).addEventListener('click',e=>{const s=e.target.closest('.sw');if(s)copy(s.dataset.hex);});
@@ -1860,8 +1860,33 @@ $('undo').onclick=undo;$('redo').onclick=redo;histBtns();
 /* ---- 預設 ---- */
 const LS='colormatchlab-presets';
 let userPresets=[];try{userPresets=JSON.parse(localStorage.getItem(LS)||'[]');}catch(e){}
+// 預設色票：第一次使用時放進快速風格，之後就和自己存的風格一樣，可以改名、刪除
+// xfer 的數值由該組 5 色（加少量黑、白）用 labStatsOf 算出，讓效果在各種照片上都看得出來
+const STARTERS=(()=>{const H=(h,s,l)=>({h,s,l});return [
+  {name:'餘燼暖橘',colors:['#e9a77a','#a8735a','#f0e4cf','#f07a3a','#f2cf55'],state:{
+    basic:{contrast:12,highlights:-20,shadows:10,blacks:-5,temp:18,vibrance:10},
+    hsl:{red:H(12,10,0),orange:H(-4,20,5),yellow:H(-15,5,0),green:H(-30,-40,-5),aqua:H(-10,-35,0),blue:H(-10,-30,-10),purple:H(0,-25,0),magenta:H(0,-20,0)},
+    wheels:{shadows:H(15,22,0),midtones:H(25,16,0),highlights:H(40,22,0)},xfer:{amt:55,m:[-2.663,.576,.094],s:[2.841,.486,.083]}}},
+  {name:'海霧淡藍',colors:['#5aa6ba','#8ccde0','#e6dcc0','#977b6e','#40585b'],state:{
+    basic:{contrast:-5,highlights:-30,shadows:20,whites:5,blacks:5,temp:-8,vibrance:15},
+    hsl:{blue:H(-10,-10,15),aqua:H(-15,10,5),orange:H(5,-15,10),green:H(20,-30,0),yellow:H(-10,-30,0)},
+    wheels:{shadows:H(200,20,0),midtones:H(195,10,0),highlights:H(40,12,0)},fx:{fade:10},xfer:{amt:60,m:[-2.864,-.063,-.035],s:[2.91,.228,.069]}}},
+  {name:'夜城冷調',colors:['#1d2b4a','#2f6ba8','#c04aa0','#7fd3e0','#e3dcec'],state:{
+    basic:{exposure:-0.3,contrast:18,temp:-20,tint:8},
+    hsl:{blue:H(0,20,-10),aqua:H(10,10,0),magenta:H(0,30,0),orange:H(0,-10,0),green:H(20,-50,-10)},
+    wheels:{shadows:H(230,30,0),highlights:H(320,15,0)},fx:{vignette:30},xfer:{amt:45,m:[-3.286,-.404,-.03],s:[3.135,.34,.139]}}},
+  {name:'褪色底片',colors:['#c9b8a0','#8a9a96','#e8dcc4','#6a5a50','#b08d6e'],state:{
+    basic:{contrast:-15,temp:6,saturation:-10},wheels:{shadows:H(190,15,0),highlights:H(45,15,0)},fx:{fade:40,grain:30},xfer:{amt:60,m:[-2.863,.165,.026],s:[2.853,.186,.036]}}}
+];})();
+function addStarters(){ // 每台裝置只放一次；已經有自己的風格時只補空位，不動原本的
+  const KEY='huebula-starters';
+  try{if(localStorage.getItem(KEY))return;}catch(e){return;}
+  STARTERS.forEach(p=>{if(userPresets.length<QUICK_MAX&&!userPresets.some(x=>x.name===p.name))userPresets.push({name:p.name,colors:p.colors,state:mergeState(p.state)});});
+  try{localStorage.setItem(LS,JSON.stringify(userPresets));localStorage.setItem(KEY,'1');}catch(e){}
+}
 function allPresets(){return userPresets.map(p=>({...p,user:true}));}
 const QUICK_MAX=10;
+addStarters();
 // 同名會取代舊的；滿了就不加入
 function addQuick(p){const i=userPresets.findIndex(x=>x.name===p.name);if(i>=0){userPresets.splice(i,1);userPresets.push(p);return true;}if(userPresets.length>=QUICK_MAX)return false;userPresets.push(p);return true;}
 function saveQuick(){try{localStorage.setItem(LS,JSON.stringify(userPresets));}catch(e){}renderChips();renderQuick();if(typeof updSave==='function')updSave();}
@@ -1922,8 +1947,8 @@ $('expJson').onclick=()=>{
 /* ---- 套用參考風格（含過程動畫） ---- */
 function runMatch(){
   if(showing)return;
-  if(!ref){toast('先放入取色照片');$('fileRef').click();return;}
-  if(!cur()){toast('先放入要調色的照片');$('fileTgt').click();return;}
+  if(!ref){toast('先放入要取色的圖片');$('fileRef').click();return;}
+  if(!cur()){toast('先放入要套用的圖片');$('fileTgt').click();return;}
   $('busy').classList.add('show');
   setTimeout(()=>{
     const st=autoMatch();$('busy').classList.remove('show');checkHeavy(st);
@@ -2229,29 +2254,29 @@ function renderS1(){
   const act=document.activeElement,fz=[R,M].find(z=>z.contains(act)),fm=fz&&act.dataset.pm;
   const btn=(icon,t)=>`<button type="button" class="tt-btn tt-btn--sm hb-drop__btn">${icon}<span class="hb-lbl">${t}</span></button>`;
   if(!pick){
-    R.innerHTML=ART_PLANET+`<span class="hb-drop__body"><span class="hb-drop__title">取色照片</span><span class="hb-drop__note"><span class="hb-w">放一張喜歡的照片，從中取出 5 個顏色。</span><span class="hb-m">取出 5 色，也可放風格卡</span></span>${btn(ICON_PLUS,'選擇照片或風格卡')}</span>`;
-    R.setAttribute('aria-label','取色照片：選擇照片或風格卡');
+    R.innerHTML=ART_PLANET+`<span class="hb-drop__body"><span class="hb-drop__title">要取色的圖片</span><span class="hb-drop__note"><span class="hb-w">放一張喜歡的圖片，從中取出 5 個顏色。</span><span class="hb-m">取出 5 色，也可放風格卡</span></span>${btn(ICON_PLUS,'選擇圖片或風格卡')}</span>`;
+    R.setAttribute('aria-label','要取色的圖片：選擇圖片或風格卡');
   }else if(pick.kind==='photo'){
     const modes=`<span class="tt-tabs hb-modes" role="group" aria-label="取色模式">${PAL_MODES.map(([v,n,d])=>`<button type="button" class="tt-tab" data-pm="${v}" aria-pressed="${v===palMode}" title="${d}">${n}</button>`).join('')}</span>`;
-    R.innerHTML=`<span class="hb-thumb"><img src="${ref.thumb}" alt=""></span><span class="hb-drop__body"><span class="hb-drop__no">取色照片</span><span class="hb-drop__file">${esc(ref.file||ref.name)}</span><span class="hb-palrow"><span class="hb-pickdots">${refPal.map(p=>`<i style="background:${p.hex}"></i>`).join('')}</span>${modes}</span>${btn(ICON_SWAP,'更換')}</span>`;
-    R.setAttribute('aria-label','取色照片：'+(ref.file||ref.name)+'，更換');
+    R.innerHTML=`<span class="hb-thumb"><img src="${ref.thumb}" alt=""></span><span class="hb-drop__body"><span class="hb-drop__no">要取色的圖片</span><span class="hb-drop__file">${esc(ref.file||ref.name)}</span><span class="hb-palrow"><span class="hb-pickdots">${refPal.map(p=>`<i style="background:${p.hex}"></i>`).join('')}</span>${modes}</span>${btn(ICON_SWAP,'更換')}</span>`;
+    R.setAttribute('aria-label','要取色的圖片：'+(ref.file||ref.name)+'，更換');
   }else if(pick.kind==='preset'){
     const p=userPresets[pick.i];
-    R.innerHTML=`<span class="hb-bigdots" aria-hidden="true">${presetCols(p).map(c=>`<i style="background:${c}"></i>`).join('')}</span><span class="hb-drop__body"><span class="hb-drop__no">快速風格</span><span class="hb-drop__file">${esc(p.name)}</span>${btn(ICON_PLUS,'改用照片')}</span>`;
-    R.setAttribute('aria-label','已選快速風格 '+p.name+'，改用照片');
+    R.innerHTML=`<span class="hb-bigdots" aria-hidden="true">${presetCols(p).map(c=>`<i style="background:${c}"></i>`).join('')}</span><span class="hb-drop__body"><span class="hb-drop__no">快速風格</span><span class="hb-drop__file">${esc(p.name)}</span>${btn(ICON_PLUS,'改用圖片')}</span>`;
+    R.setAttribute('aria-label','已選快速風格 '+p.name+'，改用圖片');
   }else{
-    R.innerHTML=`<span class="hb-bigdots" aria-hidden="true">${pickColors().slice(0,5).map(c=>`<i style="background:${c}"></i>`).join('')}</span><span class="hb-drop__body"><span class="hb-drop__no">已載入風格卡</span><span class="hb-drop__file">${esc(pick.name)}</span><span class="hb-drop__note">朋友分享的風格，已經準備好了。</span>${btn(ICON_PLUS,'改用照片')}</span>`;
-    R.setAttribute('aria-label','已載入風格卡 '+pick.name+'，改用照片');
+    R.innerHTML=`<span class="hb-bigdots" aria-hidden="true">${pickColors().slice(0,5).map(c=>`<i style="background:${c}"></i>`).join('')}</span><span class="hb-drop__body"><span class="hb-drop__no">已載入風格卡</span><span class="hb-drop__file">${esc(pick.name)}</span><span class="hb-drop__note">朋友分享的風格，已經準備好了。</span>${btn(ICON_PLUS,'改用圖片')}</span>`;
+    R.setAttribute('aria-label','已載入風格卡 '+pick.name+'，改用圖片');
   }
   zoneSpecial('ref',R);R.classList.toggle('fresh',freshRef&&!!pick);freshRef=false;
   R.dataset.filled=pick?'true':'false';
   const t=cur();
   if(!t){
-    M.innerHTML=ART_MOON+`<span class="hb-drop__body"><span class="hb-drop__title">要調色的照片</span><span class="hb-drop__note"><span class="hb-w">放你自己的照片，換上取出的顏色。</span><span class="hb-m">換上取出的顏色</span></span>${btn(ICON_PLUS,'選擇照片')}</span>`;
-    M.setAttribute('aria-label','要調色的照片：選擇照片');
+    M.innerHTML=ART_MOON+`<span class="hb-drop__body"><span class="hb-drop__title">要套用的圖片</span><span class="hb-drop__note"><span class="hb-w">放你自己的圖片，換上取出的顏色。</span><span class="hb-m">換上取出的顏色</span></span>${btn(ICON_PLUS,'選擇圖片')}</span>`;
+    M.setAttribute('aria-label','要套用的圖片：選擇圖片');
   }else{
-    M.innerHTML=`<span class="hb-thumb"><img src="${t.thumb}" alt=""></span><span class="hb-drop__body"><span class="hb-drop__no">要調色的照片</span><span class="hb-drop__file">${esc(t.file||t.name)}</span><span class="hb-drop__note">${t.ow} × ${t.oh}</span>${btn(ICON_SWAP,'更換')}</span>`;
-    M.setAttribute('aria-label','要調色的照片：'+(t.file||t.name)+'，更換');
+    M.innerHTML=`<span class="hb-thumb"><img src="${t.thumb}" alt=""></span><span class="hb-drop__body"><span class="hb-drop__no">要套用的圖片</span><span class="hb-drop__file">${esc(t.file||t.name)}</span><span class="hb-drop__note">${t.ow} × ${t.oh}</span>${btn(ICON_SWAP,'更換')}</span>`;
+    M.setAttribute('aria-label','要套用的圖片：'+(t.file||t.name)+'，更換');
   }
   zoneSpecial('mine',M);
   M.dataset.filled=t?'true':'false';
@@ -2341,14 +2366,14 @@ const ICON_X='<svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke
 const SPIN_STAR='<svg class="tt-spin" width="40" height="40" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C12.8 7 17 11.2 24 12C17 12.8 12.8 17 12 24C11.2 17 7 12.8 0 12C7 11.2 11.2 7 12 0Z" fill="#EDEDED"/></svg>';
 function zoneSpecial(which,el){
   const btn=(icon,t)=>`<button type="button" class="tt-btn tt-btn--sm hb-drop__btn">${icon}<span class="hb-lbl">${t}</span></button>`;
-  const no=which==='ref'?'取色照片':'要調色的照片';
+  const no=which==='ref'?'要取色的圖片':'要套用的圖片';
   if(zoneBusy[which]){
-    el.innerHTML=`<span class="hb-thumb hb-thumb--busy">${SPIN_STAR}</span><span class="hb-drop__body"><span class="hb-drop__no">${no}</span><span class="hb-drop__title">${which==='ref'?'正在摘下 5 個代表色…':'正在讀取照片…'}</span>${which==='ref'?'<span class="hb-pickdots hb-pickdots--wait"><i></i><i></i><i></i><i></i><i></i></span>':''}</span>`;
+    el.innerHTML=`<span class="hb-thumb hb-thumb--busy">${SPIN_STAR}</span><span class="hb-drop__body"><span class="hb-drop__no">${no}</span><span class="hb-drop__title">${which==='ref'?'正在摘下 5 個代表色…':'正在讀取圖片…'}</span>${which==='ref'?'<span class="hb-pickdots hb-pickdots--wait"><i></i><i></i><i></i><i></i><i></i></span>':''}</span>`;
     el.dataset.state='busy';return true;
   }
   if(zoneErr[which]){
-    el.innerHTML=`<span class="tt-drop__halo hb-halo--err" aria-hidden="true">${ICON_X}</span><span class="hb-drop__body"><span class="hb-drop__title">這個檔案打不開</span><span class="hb-drop__note">只支援 JPG、PNG 和 WebP 照片。</span>${btn(ICON_SWAP,'換一個檔案')}</span>`;
-    el.dataset.state='error';el.setAttribute('aria-label','這個檔案打不開，只支援 JPG、PNG 和 WebP 照片。換一個檔案');return true;
+    el.innerHTML=`<span class="tt-drop__halo hb-halo--err" aria-hidden="true">${ICON_X}</span><span class="hb-drop__body"><span class="hb-drop__title">這個檔案打不開</span><span class="hb-drop__note">只支援 JPG、PNG 和 WebP 圖片。</span>${btn(ICON_SWAP,'換一個檔案')}</span>`;
+    el.dataset.state='error';el.setAttribute('aria-label','這個檔案打不開，只支援 JPG、PNG 和 WebP 圖片。換一個檔案');return true;
   }
   el.dataset.state='';return false;
 }
@@ -2366,10 +2391,10 @@ async function loadTargets(files){
   const f=files[0];if(!f)return;
   zoneErr.mine=false;
   if(/png$/i.test(f.type)||/\.png$/i.test(f.name)){const sd=await readStyleFromPng(f);if(sd)return applyStyleData(sd);}
-  if(!okFile(f)){zoneErr.mine=true;renderS1();if(!atS1())toast('這個檔案打不開，只支援 JPG、PNG 和 WebP 照片。');return;}
+  if(!okFile(f)){zoneErr.mine=true;renderS1();if(!atS1())toast('這個檔案打不開，只支援 JPG、PNG 和 WebP 圖片。');return;}
   zoneBusy.mine=true;renderS1();await nextPaint();
   try{const img=await fileToImg(f);zoneBusy.mine=false;addTargets([img]);heavyHint=false;if(!atS1()){renderHints();renderMeta();}}
-  catch(err){zoneBusy.mine=false;zoneErr.mine=true;if(!atS1())toast('這個檔案打不開，只支援 JPG、PNG 和 WebP 照片。');}
+  catch(err){zoneBusy.mine=false;zoneErr.mine=true;if(!atS1())toast('這個檔案打不開，只支援 JPG、PNG 和 WebP 圖片。');}
   renderS1();
 }
 // 拖曳中：檔案拖到畫面上方時，放入區外框變亮
@@ -2383,8 +2408,8 @@ function meanLuma(img){const S=readSmall(img,img.tex,1,defaultState());let s=0,c
 function checkHeavy(st){heavyOff=false;heavyHint=!!(ref&&cur()&&st.xfer&&st.xfer.amt>0&&Math.abs(meanLuma(ref)-meanLuma(cur()))>.28);}
 function renderHints(){
   const t=cur(),out=[];
-  if(heavyHint&&!heavyOff&&state.xfer.amt>0)out.push(`<div class="hb-hint" role="status"><span>色調好像太重了？兩張照片的光線差很多時常會這樣。</span><button type="button" class="tt-btn tt-btn--sm" id="hintXfer">調低色彩轉移</button><button type="button" class="hb-hint__x" id="hintClose" aria-label="關閉提示"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>`);
-  if(t&&t.w<t.ow)out.push(`<div class="hb-hint" role="status"><span>照片很大（${t.ow} × ${t.oh}）。${matchMedia('(pointer: coarse)').matches?'這支手機':'這台裝置'}最多輸出 ${MAXTEX} px 寬，下載時會等比縮小。</span></div>`);
+  if(heavyHint&&!heavyOff&&state.xfer.amt>0)out.push(`<div class="hb-hint" role="status"><span>色調好像太重了？兩張圖片的光線差很多時常會這樣。</span><button type="button" class="tt-btn tt-btn--sm" id="hintXfer">調低色彩轉移</button><button type="button" class="hb-hint__x" id="hintClose" aria-label="關閉提示"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>`);
+  if(t&&t.w<t.ow)out.push(`<div class="hb-hint" role="status"><span>圖片很大（${t.ow} × ${t.oh}）。${matchMedia('(pointer: coarse)').matches?'這支手機':'這台裝置'}最多輸出 ${MAXTEX} px 寬，下載時會等比縮小。</span></div>`);
   $('hints').innerHTML=out.join('');
   const hx=$('hintXfer');if(hx)hx.onclick=()=>{state.xfer.amt=Math.round(state.xfer.amt/2);syncUI();changed();commit();heavyOff=true;renderHints();toast(`色彩轉移已調低到 ${state.xfer.amt}%`);};
   const hc=$('hintClose');if(hc)hc.onclick=()=>{heavyOff=true;renderHints();};
@@ -2430,9 +2455,9 @@ function renderMeta(){
   sizeName();
   const d=Math.round(state.blend);$('miniPct').textContent=d+'%';$('miniName').textContent=presetName;
   const t=cur();let c='';
-  if(document.body.classList.contains('adj')&&mode!==2)c='調整會即時顯示在照片上';
+  if(document.body.classList.contains('adj')&&mode!==2)c='調整會即時顯示在圖片上';
   else if(mode===2)c='拖曳中間的分界線比較 · 左：套用後　右：原圖';
-  else if(mode===3&&ref)c=(ref.file||ref.name)+' · 取色照片';
+  else if(mode===3&&ref)c=(ref.file||ref.name)+' · 取色圖片';
   else if(t)c=phoneMQ.matches?`${t.file||t.name} · ${d}%`:`${t.file||t.name} · ${t.ow} × ${t.oh} · AFTER · ${d}%`;
   if(mode===2&&phoneMQ.matches)c='拖曳分界線比較，左：套用後，右：原圖';
   $('caption').textContent=c;$('holdHint').hidden=mode!==0;
@@ -2666,13 +2691,13 @@ $('dlGo').onclick=async()=>{
     let file=dlReady&&dlReady.key===key&&dlReady.img===t?dlReady.file:null;
     if(!file){
       const blob=await new Promise(r=>renderFull(t).toBlob(r,'image/'+fmt,.92));request();
-      if(!blob){toast('照片太大，這台裝置沒辦法輸出');return;}
+      if(!blob){toast('圖片太大，這台裝置沒辦法輸出');return;}
       file=new File([blob],name,{type:'image/'+fmt});
     }
     if(IOS&&navigator.canShare&&navigator.canShare({files:[file]})){
       try{await navigator.share({files:[file]});dlReady=null;}
       catch(e){
-        if(e.name==='NotAllowedError'){dlReady={key,img:t,file};toast('照片準備好了，再按一次就能儲存');}
+        if(e.name==='NotAllowedError'){dlReady={key,img:t,file};toast('圖片準備好了，再按一次就能儲存');}
         else if(e.name!=='AbortError'){download(file,name);}
       }
     }else{download(file,name);toast(`已下載 ${t.w} × ${t.h}`);}
