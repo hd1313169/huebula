@@ -515,12 +515,15 @@ body.at-s1 #work{display:none}
 .hb-drop__title{font-size:26px;font-weight:600;line-height:1.3}
 .hb-drop__file{font-size:24px;font-weight:600;line-height:1.3;padding-bottom:.12em;margin-bottom:-.12em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .hb-drop__note{font-size:15px;color:var(--text-muted);line-height:1.5}
-.hb-drop__btn{align-self:flex-start;margin-top:8px;pointer-events:none}
+.hb-drop__btn{align-self:flex-start;margin-top:8px}
 .hb-drop .hb-drop__btn{height:40px;padding:0 18px 0 14px;font-size:15px;gap:8px}
 .hb-drop .tt-drop__halo{width:128px;height:128px}.hb-drop .tt-drop__halo>svg{width:104px;height:104px}
 .hb-thumb{flex:none;width:180px;height:120px;border-radius:14px;overflow:hidden;background:var(--well);box-shadow:0 0 0 1px rgba(255,255,255,.25),0 10px 26px rgba(0,0,0,.35)}
 .hb-thumb img{width:100%;height:100%;object-fit:cover;display:block}
 .hb-pickdots{display:flex;gap:4px}
+.hb-drop:focus{outline:none}
+.hb-palrow{display:flex;flex-wrap:wrap;align-items:center;gap:14px 10px}
+.hb-modes{padding:2px;margin:-6px 0;cursor:default}.hb-modes .tt-tab{height:30px;padding:0 10px;font-size:13px;white-space:nowrap}
 .hb-pickdots i{width:18px;height:18px;border-radius:50%;box-shadow:0 0 0 1px rgba(255,255,255,.2)}
 .hb-bigdots{flex:none;width:120px;height:90px;display:flex;align-items:center;justify-content:center}
 .hb-bigdots i{width:40px;height:40px;margin-right:-12px;border-radius:50%;opacity:.94;box-shadow:0 6px 16px rgba(0,0,0,.3)}
@@ -580,6 +583,9 @@ body.at-s1 #work{display:none}
   .hb-presets__grid>.hb-qadd:only-child{min-height:clamp(64px,9vh,84px)}
 }
 @media (max-width:1200px){.hb-hero__art{display:none}}
+@media (min-width:1201px) and (max-width:1439px){.hb-thumb{width:150px;height:108px}}
+@media (min-width:901px) and (max-width:1200px){.hb-thumb{width:120px;height:92px}}
+@media (min-width:901px) and (max-width:1060px){.hb-drop{padding:20px 18px;gap:16px}.hb-thumb{width:92px;height:80px}.hb-modes .tt-tab{padding:0 5px}}
 @media (max-width:900px),(max-width:960px) and (max-height:500px){
   .hb-s1{padding:24px 20px;justify-content:flex-start;gap:18px}
 
@@ -630,6 +636,11 @@ body.at-s1 #work{display:none}
   .hb-drop .hb-drop__btn svg{width:16px;height:16px}
   .hb-drop__btn .hb-lbl,#backBtn .hb-lbl,#shareBtn .hb-lbl,#reshuffle2 .hb-lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   .hb-drop .hb-drop__note{font-size:13px}
+  /* 取色模式放在縮圖下方，占滿整張卡片的寬度 */
+  .hb-drop:has(.hb-modes){align-items:flex-start}.hb-drop:has(.hb-modes) .hb-drop__btn{top:46px}
+  .hb-palrow{flex-direction:column;align-items:flex-start;gap:16px}
+  .hb-modes{display:flex;box-sizing:border-box;width:calc(100% + 164px);margin:0 0 0 -110px}
+  .hb-modes .tt-tab{flex:1;height:44px;padding:0 4px;font-size:14px}
   .hb-thumb{width:96px;height:68px}.hb-bigdots{width:80px;height:52px}
   .hb-drop .tt-drop__halo{width:64px;height:64px}.hb-drop .tt-drop__halo svg{width:52px;height:52px}
   .hb-drop__file{font-size:17px}.hb-drop__title{font-size:17px}
@@ -814,8 +825,8 @@ body.at-s1 #work{display:none}
     </svg>
   </div>
   <div class="hb-drops">
-    <button class="tt-glass-sub tt-drop hb-drop" type="button" id="dropRef" data-filled="false" aria-label="喜歡的照片：選擇照片或風格卡"></button>
-    <button class="tt-glass-sub tt-drop hb-drop" type="button" id="dropMine" data-filled="false" aria-label="你的照片：選擇照片"></button>
+    <div class="tt-glass-sub tt-drop hb-drop" role="group" tabindex="-1" id="dropRef" data-filled="false" aria-label="喜歡的照片"></div>
+    <div class="tt-glass-sub tt-drop hb-drop" role="group" tabindex="-1" id="dropMine" data-filled="false" aria-label="你的照片"></div>
   </div>
   <div class="hb-presets" id="quickSec">
     <div class="hb-presets__hd"><span>快速風格</span><span class="tt-micro" id="presetCount"></span></div>
@@ -923,7 +934,6 @@ body.at-s1 #work{display:none}
         <label><input type="checkbox" id="oHsl" checked>個別顏色</label>
       </div>
       <div class="sl"><label>色彩轉移</label><input type="range" id="xfer" min="0" max="100" step="1"><output id="xferO"></output></div>
-      <div class="sl"><label>取色方式</label><select id="palMode"><option value="designer">挑代表色</option><option value="area">依面積</option></select><span></span></div>
     </details>
   </div>
   <div hidden>
@@ -1321,11 +1331,14 @@ function toLabJS(r,g,b){
 function labStats(img){
   if(img.ls)return img.ls;
   img.ls={m:[0,0,0],s:[1,1,1]}; // 防重入
-  const S=readSmall(img,img.tex,1,defaultState());const n=S.w*S.h,step=Math.max(1,Math.floor(n/20000));
+  return img.ls=labStatsOf(readSmall(img,img.tex,1,defaultState()));
+}
+function labStatsOf(S){
+  const n=S.w*S.h,step=Math.max(1,Math.floor(n/20000));
   const sum=[0,0,0],sq=[0,0,0];let c=0;
   for(let i=0;i<n;i+=step){const q=toLabJS(S.px[i*4],S.px[i*4+1],S.px[i*4+2]);for(let k=0;k<3;k++){sum[k]+=q[k];sq[k]+=q[k]*q[k];}c++;}
   const m=sum.map(v=>v/c),sd=sq.map((v,k)=>Math.max(.02,Math.sqrt(Math.max(0,v/c-m[k]*m[k]))));
-  return img.ls={m,s:sd};
+  return {m,s:sd};
 }
 function measure(S){
   const {px,w,h}=S; const n=w*h; const step=Math.max(1,Math.floor(n/30000));
@@ -1385,7 +1398,7 @@ function swatchOf(g,w,h,role){
   const s=[0,0,0];m.forEach(p=>{s[0]+=p.rgb[0];s[1]+=p.rgb[1];s[2]+=p.rgb[2];});
   return {hex:hex(...s.map(v=>v/m.length)),pct:g.share,role,u:(g.best.x+.5)/w,v:(g.best.y+.5)/h};
 }
-// 依面積：分 5 群，照占比排序
+// 主色：分 5 群，照占比排序
 function paletteArea(S,k=5){
   const G=kmeans(samplePixels(S,6000),k).sort((a,b)=>b.share-a.share);
   return G.map(g=>swatchOf(g,S.w,S.h,null));
@@ -1429,7 +1442,7 @@ function hueFamilies(G){
     F[at[0]].push(...F[at[1]]);F.splice(at[1],1);
   }
 }
-// 挑代表色：先細分 16 群，再分色系，每個色系先出一個最醒目的顏色，並保留明暗層次
+// 醒目：先細分 16 群，再分色系，每個色系先出一個最醒目的顏色，並保留明暗層次
 function paletteDesigner(S,k=5){
   const G=kmeansBest(sampleGrid(S,8000),16,14,4).filter(g=>g.share>=.004);
   if(G.length<=k)return paletteArea(S,k);
@@ -1467,8 +1480,79 @@ function paletteDesigner(S,k=5){
   const order={'主色':0,'輔色':1,'點綴':2,'亮部':3,'暗部':4};
   return pick.map(g=>({g,r:role(g)})).sort((a,b)=>order[a.r]-order[b.r]||tot.get(b.g)-tot.get(a.g)).map(o=>({...swatchOf(o.g,S.w,S.h,o.r),pct:tot.get(o.g)}));
 }
-let palMode='designer';
-function palette(S,k=5){return palMode==='area'?paletteArea(S,k):paletteDesigner(S,k);}
+// Lab → sRGB（0..255），超出螢幕範圍的裁掉
+function labToRgb(L,a,b){
+  const y=(L+16)/116,f=t=>t>.2069?t*t*t:(t-16/116)/7.787;
+  const X=f(y+a/500)*.95047,Y=f(y),Z=f(y-b/200)*1.08883;
+  return [3.2406*X-1.5372*Y-.4986*Z,-.9689*X+1.8758*Y+.0415*Z,.0557*X-.204*Y+1.057*Z]
+    .map(v=>{v=Math.max(0,Math.min(1,v));return 255*(v<=.0031308?12.92*v:1.055*Math.pow(v,1/2.4)-.055);});
+}
+// 把算出來的 Lab 顏色做成色票：占比是最接近它的像素比例，取色點放在照片上最接近的位置
+function swatchesOf(labs,P,S,roles){
+  const near=labs.map(()=>({d:Infinity,p:P[0],n:0}));
+  for(const p of P){let bi=0,bd=Infinity;labs.forEach((c,i)=>{const d=dE(p.lab,c);if(d<near[i].d){near[i].d=d;near[i].p=p;}if(d<bd){bd=d;bi=i;}});near[bi].n++;}
+  const out=labs.map((c,i)=>({hex:hex(...labToRgb(...c)),pct:near[i].n/P.length,role:null,u:(near[i].p.x+.5)/S.w,v:(near[i].p.y+.5)/S.h,L:c[0]}));
+  return roles(out);
+}
+// 角色：最亮、最暗各一，其餘依占比是主色、輔色
+function rolesByTone(sw){
+  const byL=sw.slice().sort((a,b)=>b.L-a.L),hi=byL[0],lo=byL[byL.length-1];
+  hi.role='亮部';lo.role='暗部';
+  sw.filter(s=>!s.role).sort((a,b)=>b.pct-a.pct).forEach((s,i)=>{s.role=i?'輔色':'主色';});
+  const order=['主色','輔色','亮部','暗部'];
+  return sw.sort((a,b)=>order.indexOf(a.role)-order.indexOf(b.role)||b.pct-a.pct).map(({L,...s})=>s);
+}
+const chromaCap=(c,max)=>{const C=Math.hypot(c[1],c[2]),q=C>max?max/C:1;return [c[0],c[1]*q,c[2]*q];};
+// 柔和：沿用醒目的五個色系，每色降低飽和、把明暗收進中間，像褪色底片
+function paletteSoft(S,k=5){
+  const P=sampleGrid(S,8000);
+  const labs=paletteDesigner(S,k).map(s=>{
+    const c=srgbToLab(...[1,3,5].map(i=>parseInt(s.hex.slice(i,i+2),16))),C=Math.hypot(c[1],c[2]);
+    return [30+c[0]*.62,...chromaCap(c,C*.35+Math.min(C,20)*.25).slice(1)];
+  });
+  return labs.length<3?paletteDesigner(S,k):swatchesOf(labs,P,S,rolesByTone);
+}
+// 同色系：找出最有份量的色系，用同一個色相排出五階深淺
+function paletteMono(S,k=5){
+  const P=sampleGrid(S,8000),G=kmeansBest(P,16,14,4).filter(g=>g.share>=.004);
+  const fams=hueFamilies(G.filter(g=>g.C>=8&&g.L>=12)).map(f=>{
+    const area=f.reduce((s,g)=>s+g.share,0),m=f.reduce((s,g)=>[s[0]+g.c[1]*g.share,s[1]+g.c[2]*g.share],[0,0]);
+    return {f,area,h:Math.atan2(m[1],m[0]),C:f.reduce((s,g)=>s+g.C*g.share,0)/area};
+  }).sort((a,b)=>Math.sqrt(b.area)*b.C-Math.sqrt(a.area)*a.C);
+  const main=fams[0]&&fams[0].area>=.015?fams[0]:null;
+  const labs=[18,38,56,74,91].map(L=>{
+    if(!main)return [L,0,0];
+    // 照片裡有明度相近的同色系顏色就跟著它的色相走，讓深淺之間帶一點鄰近色
+    const g=main.f.slice().sort((a,b)=>Math.abs(a.L-L)-Math.abs(b.L-L))[0],w=Math.max(0,1-Math.abs(g.L-L)/20)*.6;
+    const h0=main.h;let d=Math.atan2(g.c[2],g.c[1])-h0;d=Math.atan2(Math.sin(d),Math.cos(d));
+    const h=h0+d*w,C=Math.min(Math.max(main.C,14)*1.15*Math.sin(Math.PI*Math.min(1,(L+14)/118)),maxChroma([L,Math.cos(h),Math.sin(h)])*.9);
+    return [L,C*Math.cos(h),C*Math.sin(h)];
+  });
+  return swatchesOf(labs,P,S,rolesByTone);
+}
+// 取色模式：[值, 名稱, 說明]
+const PAL_MODES=[['vivid','醒目','每個色系先挑一個最醒目的顏色'],['area','主色','依面積挑色，最接近整張照片的比例'],['soft','柔和','降低飽和與明暗對比'],['mono','同色系','以最有份量的色系取五階深淺']];
+let palMode='vivid';
+const palette=S=>({vivid:paletteDesigner,area:paletteArea,soft:paletteSoft,mono:paletteMono})[palMode](S);
+/* 讓套色跟著取色模式走：把參考照片每個像素往 5 個代表色靠攏，再交給 measure／labStats 量測。
+   醒目模式不經過這裡，直接量測原本的參考照片。 */
+function tintToPalette(S,pal){
+  const T=pal.map(p=>srgbToLab(...[1,3,5].map(i=>parseInt(p.hex.slice(i,i+2),16))));
+  const px=new Uint8Array(S.px.length),memo=new Map();
+  for(let i=0;i<px.length;i+=4){
+    const r=S.px[i],g=S.px[i+1],b=S.px[i+2],key=(r>>2)<<12|(g>>2)<<6|b>>2;let o=memo.get(key);
+    if(!o){
+      const c=srgbToLab(r,g,b);let w=0,L=0,A=0,B=0;
+      const D=T.map(t=>(c[0]-t[0])**2+.5*((c[1]-t[1])**2+(c[2]-t[2])**2)),d0=Math.min(...D);
+      T.forEach((t,j)=>{const q=Math.exp((d0-D[j])/300);w+=q;L+=q*t[0];A+=q*t[1];B+=q*t[2];}); // 依距離混合，避免色塊邊界
+      o=labToRgb(c[0]*.5+L/w*.5,c[1]*.1+A/w*.9,c[2]*.1+B/w*.9);memo.set(key,o);
+    }
+    px[i]=o[0];px[i+1]=o[1];px[i+2]=o[2];px[i+3]=255;
+  }
+  return {px,w:S.w,h:S.h};
+}
+const refTinted=S=>palMode==='vivid'||!refPal.length?S:tintToPalette(S,refPal);
+const refLabStats=()=>palMode==='vivid'?labStats(ref):labStatsOf(refTinted(readSmall(ref,ref.tex,1,defaultState())));
 
 /* ====================================================================
    風格配對（反覆渲染→量測→修正）
@@ -1476,10 +1560,10 @@ function palette(S,k=5){return palMode==='area'?paletteArea(S,k):paletteDesigner
 const clampv=(v,a,b)=>Math.max(a,Math.min(b,v));
 function autoMatch(){
   if(!ref||!cur()) return;
-  const R=measure(readSmall(ref,ref.tex,1,state));
+  const R=measure(refTinted(readSmall(ref,ref.tex,1,state)));
   const opt={tone:$('oTone').checked,color:$('oColor').checked,sat:$('oSat').checked,hsl:$('oHsl').checked};
   const st=defaultState(); st.blend=state.blend; st.fx=clone(state.fx);
-  if($('oXfer').checked){const ls=labStats(ref);st.xfer={amt:60,m:ls.m.slice(),s:ls.s.slice()};}
+  if($('oXfer').checked){const ls=refLabStats();st.xfer={amt:60,m:ls.m.slice(),s:ls.s.slice()};}
   const full=clone(st); full.blend=100;
   const off=WHEELS.map(()=>[0,0,0]);
   for(let it=0;it<9;it++){
@@ -1500,6 +1584,7 @@ function autoMatch(){
     if(opt.hsl&&it>=2){
       BANDS.forEach((bd,k)=>{
         const r=R.bands[k],t=T.bands[k];
+        if(palMode==='mono'&&r.f<=.02&&t.f>.005)st.hsl[bd[0]].s=-50; // 同色系：不屬於這個色系的顏色退淡
         if(!(r.f>.02&&t.f>.02))return;
         const q=st.hsl[bd[0]];
         const dh=((r.hue-t.hue)%360+540)%360-180;
@@ -1552,7 +1637,11 @@ function addTargets(imgs){ // 一次只處理一張照片
   targets.push(imgs[0]);ci=0;
   renderS1();fit();request();scheduleStats();
 }
-$('palMode').onchange=e=>{palMode=e.target.value;if(ref){refPal=palette(readSmall(ref,ref.tex,1,state));if(pick&&pick.kind==='photo'){setPick(pick);renderTone();}}updateStats();updatePins();};
+// 切換取色模式：重新取 5 色，色票與背景跟著換；按「套用色調」時照片也會照這個模式調
+function setPalMode(m){
+  if(m===palMode||!ref||!pick||pick.kind!=='photo')return;
+  palMode=m;refPal=palette(readSmall(ref,ref.tex,1,state));freshRef=true;setPick(pick);updatePins();
+}
 $('fileRef').onchange=async e=>{const fs=[...e.target.files];e.target.value='';await refFromFiles(fs);};
 $('fileTgt').onchange=async e=>{const fs=[...e.target.files];e.target.value='';await loadTargets(fs);};
 // 拖放
@@ -1681,7 +1770,7 @@ function updateStats(){
   ['#d04040','#40b050','#4070e0'].forEach((col,c)=>{x.fillStyle=col;x.beginPath();x.moveTo(0,hc.height);
     for(let i=0;i<64;i++){const y=hc.height-Math.min(1,bins[c][i]/mx)*(hc.height-4);x.lineTo(i/63*hc.width,y);}x.lineTo(hc.width,hc.height);x.fill();});
   x.globalCompositeOperation='source-over';
-  outPal=palette(S);renderSw($('outSw'),outPal);updatePins();
+  outPal=paletteDesigner(S);renderSw($('outSw'),outPal);updatePins();
 }
 
 /* ====================================================================
@@ -1712,7 +1801,7 @@ $('blend').addEventListener('input',()=>{state.blend=+$('blend').value;$('blendO
 $('blend').addEventListener('change',commit);
 sliders.push(blendS);
 const xferS={inp:$('xfer'),out:$('xferO'),get:()=>state.xfer.amt,fmt:v=>Math.round(v)+'%',def:0};
-$('xfer').addEventListener('input',()=>{state.xfer.amt=+$('xfer').value;$('xferO').textContent=xferS.fmt(state.xfer.amt);if(state.xfer.amt>0&&!state.xfer.m.some(v=>v)&&ref){const ls=labStats(ref);state.xfer.m=ls.m.slice();state.xfer.s=ls.s.slice();}changed();});
+$('xfer').addEventListener('input',()=>{state.xfer.amt=+$('xfer').value;$('xferO').textContent=xferS.fmt(state.xfer.amt);if(state.xfer.amt>0&&!state.xfer.m.some(v=>v)&&ref){const ls=refLabStats();state.xfer.m=ls.m.slice();state.xfer.s=ls.s.slice();}changed();});
 $('xfer').addEventListener('change',commit);
 sliders.push(xferS);
 
@@ -1914,7 +2003,7 @@ async function playShow(st,name,cols){
     state=clone(st);syncUI();setName(name);
     setMode(1);await wait(40);
     const [W,H]=size();
-    const dest=palette(readSmall(cur(),cur().tex,1,state));
+    const dest=paletteDesigner(readSmall(cur(),cur().tex,1,state));
     ink={pts:[]};
     // 小行星逐一彈出，全部出現後停一下讓人看清楚，才進入染開
     const items=hexes.slice(0,5).map((c,i)=>{
@@ -2148,12 +2237,15 @@ const fitS1Soon=(()=>{let r=0;return()=>{cancelAnimationFrame(r);r=requestAnimat
 window.addEventListener('resize',fitS1Soon);
 function renderS1(){
   const R=$('dropRef'),M=$('dropMine');
-  const btn=(icon,t)=>`<span class="tt-btn tt-btn--sm hb-drop__btn">${icon}<span class="hb-lbl">${t}</span></span>`;
+  // 重畫會換掉裡面的按鈕，先記住鍵盤焦點，畫完放回同一顆
+  const act=document.activeElement,fz=[R,M].find(z=>z.contains(act)),fm=fz&&act.dataset.pm;
+  const btn=(icon,t)=>`<button type="button" class="tt-btn tt-btn--sm hb-drop__btn">${icon}<span class="hb-lbl">${t}</span></button>`;
   if(!pick){
     R.innerHTML=ART_PLANET+`<span class="hb-drop__body"><span class="hb-drop__title">喜歡的照片</span><span class="hb-drop__note"><span class="hb-w">拖進照片或風格卡，或點擊選擇。</span><span class="hb-m">從相簿選照片或風格卡</span></span>${btn(ICON_PLUS,'選擇照片')}</span>`;
     R.setAttribute('aria-label','喜歡的照片：選擇照片或風格卡');
   }else if(pick.kind==='photo'){
-    R.innerHTML=`<span class="hb-thumb"><img src="${ref.thumb}" alt=""></span><span class="hb-drop__body"><span class="hb-drop__no">喜歡的照片</span><span class="hb-drop__file">${esc(ref.file||ref.name)}</span><span class="hb-pickdots">${refPal.map(p=>`<i style="background:${p.hex}"></i>`).join('')}</span>${btn(ICON_SWAP,'更換')}</span>`;
+    const modes=`<span class="tt-tabs hb-modes" role="group" aria-label="取色模式">${PAL_MODES.map(([v,n,d])=>`<button type="button" class="tt-tab" data-pm="${v}" aria-pressed="${v===palMode}" title="${d}">${n}</button>`).join('')}</span>`;
+    R.innerHTML=`<span class="hb-thumb"><img src="${ref.thumb}" alt=""></span><span class="hb-drop__body"><span class="hb-drop__no">喜歡的照片</span><span class="hb-drop__file">${esc(ref.file||ref.name)}</span><span class="hb-palrow"><span class="hb-pickdots">${refPal.map(p=>`<i style="background:${p.hex}"></i>`).join('')}</span>${modes}</span>${btn(ICON_SWAP,'更換')}</span>`;
     R.setAttribute('aria-label','喜歡的照片：'+(ref.file||ref.name)+'，更換');
   }else if(pick.kind==='preset'){
     const p=userPresets[pick.i];
@@ -2175,7 +2267,11 @@ function renderS1(){
   }
   zoneSpecial('mine',M);
   M.dataset.filled=t?'true':'false';
-  [R,M].forEach(z=>z.insertAdjacentHTML('beforeend','<span class="hb-drop__release" aria-hidden="true">放開就好</span>'));
+  [R,M].forEach(z=>{
+    z.insertAdjacentHTML('beforeend','<span class="hb-drop__release" aria-hidden="true">放開就好</span>');
+    const b=z.querySelector('.hb-drop__btn');if(b)b.setAttribute('aria-label',z.getAttribute('aria-label'));
+  });
+  if(fz)((fm&&fz.querySelector(`[data-pm="${fm}"]`))||fz.querySelector('.hb-drop__btn')||fz).focus({preventScroll:true});
   $('presetGrid').querySelectorAll('.tt-preset').forEach((b,i)=>b.setAttribute('aria-pressed',pick&&pick.kind==='preset'&&pick.i===i?'true':'false'));
   const st=$('s1Status');st.lastElementChild.textContent=s1StatusText();st.classList.toggle('ready',!!(pick&&cur())||applying);
   const cta=$('applyBtn');
@@ -2231,7 +2327,7 @@ $('presetGrid').onclick=e=>{
     saveQuick();return;}
   const b=e.target.closest('.tt-preset');if(!b)return;const i=+b.dataset.i;
   if(pick&&pick.kind==='preset'&&pick.i===i)setPick(ref?{kind:'photo'}:null);else setPick({kind:'preset',i});};
-$('dropRef').onclick=()=>$('fileRef').click();
+$('dropRef').onclick=e=>{const m=e.target.closest('[data-pm]');if(m)setPalMode(m.dataset.pm);else if(!e.target.closest('.hb-modes'))$('fileRef').click();};
 $('dropMine').onclick=()=>$('fileTgt').click();
 let toneSeq=0;try{toneSeq=+localStorage.getItem('huebula-tone-seq')||0;}catch(e){}
 function nextToneName(){toneSeq++;try{localStorage.setItem('huebula-tone-seq',toneSeq);}catch(e){}return '新色票'+String(toneSeq).padStart(2,'0');}
@@ -2257,7 +2353,7 @@ const nextPaint=()=>new Promise(r=>requestAnimationFrame(()=>setTimeout(r,30)));
 const ICON_X='<svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#F2A7A7" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg>';
 const SPIN_STAR='<svg class="tt-spin" width="40" height="40" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C12.8 7 17 11.2 24 12C17 12.8 12.8 17 12 24C11.2 17 7 12.8 0 12C7 11.2 11.2 7 12 0Z" fill="#EDEDED"/></svg>';
 function zoneSpecial(which,el){
-  const btn=(icon,t)=>`<span class="tt-btn tt-btn--sm hb-drop__btn">${icon}<span class="hb-lbl">${t}</span></span>`;
+  const btn=(icon,t)=>`<button type="button" class="tt-btn tt-btn--sm hb-drop__btn">${icon}<span class="hb-lbl">${t}</span></button>`;
   const no=which==='ref'?'喜歡的照片':'你的照片';
   if(zoneBusy[which]){
     el.innerHTML=`<span class="hb-thumb hb-thumb--busy">${SPIN_STAR}</span><span class="hb-drop__body"><span class="hb-drop__no">${no}</span><span class="hb-drop__title">${which==='ref'?'正在摘下 5 個代表色…':'正在讀取照片…'}</span>${which==='ref'?'<span class="hb-pickdots hb-pickdots--wait"><i></i><i></i><i></i><i></i><i></i></span>':''}</span>`;
