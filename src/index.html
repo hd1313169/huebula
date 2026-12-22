@@ -561,7 +561,6 @@ body.at-s1 #work{display:none}
   #work .viewseg .tt-tab{min-height:44px;padding:0 16px;font-size:14px}
   .hb-acts{gap:6px}
   #redo{display:none}
-  #reshuffle{display:none}
   #shareBtn{width:44px;padding:0;justify-content:center}
   #shareBtn .hb-ico{display:block}
   #shareBtn .hb-lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -626,7 +625,6 @@ body.at-s1 #work{display:none}
   <header class="hb-head">
     <div class="brand"><span id="s1Logo"></span>huebula<small>COLOR PICKUP</small></div>
     <div class="hb-head__acts">
-      <button class="tt-btn" type="button" id="reshuffle">重新混色</button>
       <button class="tt-btn" type="button" id="openCard">開啟風格卡</button>
     </div>
   </header>
@@ -1917,7 +1915,6 @@ $('dropRef').onclick=()=>$('fileRef').click();
 $('dropMine').onclick=()=>$('fileTgt').click();
 $('openCard').onclick=()=>$('fileCard').click();
 $('fileCard').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const sd=await readStyleFromPng(f);if(sd)applyStyleData(sd);else toast('這張圖不是風格卡');};
-$('reshuffle').onclick=()=>{meshSeed++;ttMesh($('blobs'),meshColors,meshSeed);};
 let toneSeq=0;try{toneSeq=+localStorage.getItem('huebula-tone-seq')||0;}catch(e){}
 function nextToneName(){toneSeq++;try{localStorage.setItem('huebula-tone-seq',toneSeq);}catch(e){}return '新色票'+String(toneSeq).padStart(2,'0');}
 function goWork(){document.body.classList.remove('at-s1');renderTone();fit();request();}
