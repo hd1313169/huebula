@@ -1863,26 +1863,29 @@ let userPresets=[];try{userPresets=JSON.parse(localStorage.getItem(LS)||'[]');}c
 // 預設色票：第一次使用時放進快速風格，之後就和自己存的風格一樣，可以改名、刪除
 // xfer 的數值由該組 5 色（加少量黑、白）用 labStatsOf 算出，讓效果在各種照片上都看得出來
 const STARTERS=(()=>{const H=(h,s,l)=>({h,s,l});return [
-  {name:'餘燼暖橘',colors:['#e9a77a','#a8735a','#f0e4cf','#f07a3a','#f2cf55'],state:{
-    basic:{contrast:12,highlights:-20,shadows:10,blacks:-5,temp:18,vibrance:10},
-    hsl:{red:H(12,10,0),orange:H(-4,20,5),yellow:H(-15,5,0),green:H(-30,-40,-5),aqua:H(-10,-35,0),blue:H(-10,-30,-10),purple:H(0,-25,0),magenta:H(0,-20,0)},
-    wheels:{shadows:H(15,22,0),midtones:H(25,16,0),highlights:H(40,22,0)},xfer:{amt:55,m:[-2.663,.576,.094],s:[2.841,.486,.083]}}},
-  {name:'海霧淡藍',colors:['#5aa6ba','#8ccde0','#e6dcc0','#977b6e','#40585b'],state:{
-    basic:{contrast:-5,highlights:-30,shadows:20,whites:5,blacks:5,temp:-8,vibrance:15},
-    hsl:{blue:H(-10,-10,15),aqua:H(-15,10,5),orange:H(5,-15,10),green:H(20,-30,0),yellow:H(-10,-30,0)},
-    wheels:{shadows:H(200,20,0),midtones:H(195,10,0),highlights:H(40,12,0)},fx:{fade:10},xfer:{amt:60,m:[-2.864,-.063,-.035],s:[2.91,.228,.069]}}},
-  {name:'夜城冷調',colors:['#1d2b4a','#2f6ba8','#c04aa0','#7fd3e0','#e3dcec'],state:{
-    basic:{exposure:-0.3,contrast:18,temp:-20,tint:8},
-    hsl:{blue:H(0,20,-10),aqua:H(10,10,0),magenta:H(0,30,0),orange:H(0,-10,0),green:H(20,-50,-10)},
-    wheels:{shadows:H(230,30,0),highlights:H(320,15,0)},fx:{vignette:30},xfer:{amt:45,m:[-3.286,-.404,-.03],s:[3.135,.34,.139]}}},
-  {name:'褪色底片',colors:['#c9b8a0','#8a9a96','#e8dcc4','#6a5a50','#b08d6e'],state:{
-    basic:{contrast:-15,temp:6,saturation:-10},wheels:{shadows:H(190,15,0),highlights:H(45,15,0)},fx:{fade:40,grain:30},xfer:{amt:60,m:[-2.863,.165,.026],s:[2.853,.186,.036]}}}
+  {name:'咖啡館',colors:['#c49a6c','#8a5a3c','#efe2cf','#5a3a2a','#d9b48f'],state:{basic:{exposure:-.12,contrast:10,highlights:-15,shadows:12,temp:14,vibrance:-5,saturation:-8},hsl:{green:H(-20,-40,0),aqua:H(0,-45,0),blue:H(0,-45,-5),purple:H(0,-35,0),magenta:H(0,-25,0),red:H(8,-10,0)},wheels:{shadows:H(22,20,0),midtones:H(28,14,0),highlights:H(38,14,0)},fx:{fade:12,vignette:12},xfer:{amt:60,m:[-3.366,.409,.078],s:[3.001,.32,.062]}}},
+  {name:'海邊晴天',colors:['#4fb3d9','#a5dff0','#fdf4de','#f2cf8e','#2f7fa6'],state:{basic:{exposure:.2,contrast:6,highlights:-10,shadows:25,whites:8,temp:-4,vibrance:25},hsl:{blue:H(-12,15,8),aqua:H(-5,20,5),orange:H(3,0,8),yellow:H(0,5,8)},wheels:{shadows:H(200,16,0),midtones:H(195,6,0),highlights:H(45,8,0)},xfer:{amt:50,m:[-2.169,-.109,-.053],s:[2.987,.391,.087]}}},
+  {name:'城市夜景',colors:['#1d2b4a','#2f6ba8','#c04aa0','#7fd3e0','#e3dcec'],state:{basic:{exposure:-.3,contrast:18,temp:-20,tint:8},hsl:{blue:H(0,20,-10),aqua:H(10,10,0),magenta:H(0,30,0),orange:H(0,-10,0),green:H(20,-50,-10)},wheels:{shadows:H(230,30,0),highlights:H(320,15,0)},fx:{vignette:30},xfer:{amt:45,m:[-3.286,-.404,-.03],s:[3.135,.34,.139]}}},
+  {name:'老照片',colors:['#d9bf8c','#a3946f','#f1e4c3','#77634a','#b8735a'],state:{basic:{contrast:-15,temp:16,saturation:-30},wheels:{shadows:H(40,24,0),midtones:H(46,24,0),highlights:H(50,40,0)},fx:{fade:60,grain:30,vignette:15},xfer:{amt:60,m:[-2.934,.35,.056],s:[2.834,.245,.054]}}},
+  {name:'黑白復古',colors:['#f1efeb','#c2bfba','#8f8c88','#66635f','#454340'],state:{basic:{contrast:18,highlights:-10,saturation:-100,vibrance:-100},fx:{fade:18,grain:40,vignette:35}}}
 ];})();
+const starterItem=p=>({name:p.name,colors:p.colors,state:mergeState(p.state)});
+// 第一版預設色票的指紋 → 換成哪一份新的（只換沒改過的）
+const OLD_STARTERS={3136293751:'咖啡館',2870578518:'海邊晴天',3622001737:'城市夜景',822502038:'老照片'};
+const OLD_NAMES=['餘燼暖橘','海霧淡藍','夜城冷調','褪色底片'];
+const styleHash=p=>{const s=JSON.stringify([p.colors,p.state]);let v=5381;for(let i=0;i<s.length;i++)v=(v*33^s.charCodeAt(i))>>>0;return v;};
 function addStarters(){ // 每台裝置只放一次；已經有自己的風格時只補空位，不動原本的
-  const KEY='huebula-starters';
-  try{if(localStorage.getItem(KEY))return;}catch(e){return;}
-  STARTERS.forEach(p=>{if(userPresets.length<QUICK_MAX&&!userPresets.some(x=>x.name===p.name))userPresets.push({name:p.name,colors:p.colors,state:mergeState(p.state)});});
-  try{localStorage.setItem(LS,JSON.stringify(userPresets));localStorage.setItem(KEY,'1');}catch(e){}
+  const KEY='huebula-starters';let ver;
+  try{ver=localStorage.getItem(KEY);}catch(e){return;}
+  if(ver==='2')return;
+  const has=n=>userPresets.some(x=>x.name===n),room=()=>userPresets.length<QUICK_MAX;
+  if(!ver)STARTERS.forEach(p=>{if(room()&&!has(p.name))userPresets.push(starterItem(p));});
+  else{ // 放過第一版：沒改名也沒改內容的原地換成新版，改過或刪掉的不動
+    let n=0;
+    userPresets.forEach((x,i)=>{const to=OLD_NAMES.includes(x.name)&&OLD_STARTERS[styleHash(x)];if(to&&!has(to)){userPresets[i]=starterItem(STARTERS.find(p=>p.name===to));n++;}});
+    const bw=STARTERS[STARTERS.length-1];if(n&&room()&&!has(bw.name))userPresets.push(starterItem(bw));
+  }
+  try{localStorage.setItem(LS,JSON.stringify(userPresets));localStorage.setItem(KEY,'2');}catch(e){}
 }
 function allPresets(){return userPresets.map(p=>({...p,user:true}));}
 const QUICK_MAX=10;
