@@ -605,6 +605,9 @@ body.at-s1 #work{display:none}
   .hb-w{display:none}.hb-m{display:inline}
   /* 卡片上、左、右留一樣的 8px；外框用陰影畫，裡面的面板才能貼齊卡片邊緣 */
   #shell{inset:calc(8px + env(safe-area-inset-top,0px)) 8px 0;border:0;box-shadow:0 0 0 1px var(--glass-sub-edge)}
+  /* 首頁：下方也留 8px；讓瀏覽器收得到下拉重新整理（結果頁不開放，避免誤拉弄丟調整） */
+  body.at-s1{overflow:visible}
+  body.at-s1 #shell{bottom:8px;border-radius:var(--radius-shell)}
   #shell .tt-btn,.hb-dialog .tt-btn{min-height:44px}
   #shell .tt-btn--icon,.hb-dialog .tt-btn--icon{min-width:44px;width:44px;height:44px}
   .hb-grip{display:flex;flex:none;align-items:center;justify-content:center;height:24px;touch-action:none;cursor:grab}
@@ -613,7 +616,7 @@ body.at-s1 #work{display:none}
   .toast.show{transform:translateX(-50%)}
   /* S1：內容捲動，狀態提示與主按鈕固定在底部 */
   .hb-s1{padding:0;gap:0;overflow:hidden}
-  .hb-s1__scroll{display:flex;flex-direction:column;gap:16px;flex:1 1 0;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;padding:18px 20px 16px}
+  .hb-s1__scroll{display:flex;flex-direction:column;gap:16px;flex:1 1 0;min-height:0;overflow-y:auto;scrollbar-width:none;padding:18px 20px 16px}
   .hb-s1__scroll>*{flex:none}
   .hb-hero__txt{flex:1 1 auto;min-width:0;gap:8px}
   .hb-hero h1{font-size:30px;line-height:1.25}
@@ -696,6 +699,7 @@ body.at-s1 #work{display:none}
   /* S6：面板接在照片下面，不蓋住照片 */
   body.adj #work .viewseg,body.adj .hb-cap,body.adj #hints,body.adj #shareBtn,body.adj #backBtn{display:none}
   body.adj #redo{display:inline-flex}
+  body.adj #shell #work .topbar{row-gap:0}
   body.adj .hb-stage{min-height:150px}
   #shell #work .drawer{order:3;flex:none;width:auto;height:min(424px,54vh);height:min(424px,54dvh)}
   /* 濃度面板和細部調整是同一塊面板：底色不透明，左右和下方貼齊畫面邊緣 */
@@ -1597,6 +1601,8 @@ function frame(t){
   if(m===4||wipe||(mode===3&&holes.pts.length))request();
 }
 window.addEventListener('resize',()=>{fit();request();});
+// 照片區大小一變就重新縮放，任何檢視都完整顯示整張照片（套用動畫和拉動面板時由它們自己控制）
+new ResizeObserver(()=>{if(showing||sheet)return;fit();request();}).observe($('viewer'));
 
 // 檢視模式
 document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>inkSwitch(+b.dataset.mode));
