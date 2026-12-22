@@ -363,12 +363,16 @@ body.dragging .hb-drop{border-color:rgba(255,255,255,.5)}
 body.showing .hb-hints{visibility:hidden}
 @media (prefers-reduced-motion: reduce){.hb-pickdots--wait i,.hb-drop.fresh .hb-pickdots i{animation:none}.hb-thumb,.hb-bigdots,.tt-drop__halo{transition:none}}
 /* ===== S6 細部調整 ===== */
+#shell #work .drawer>*{min-width:340px;box-sizing:border-box}
 #shell #work .drawer{position:relative;inset:auto;top:auto;right:auto;bottom:auto;transform:none;width:auto;flex:0 0 340px;display:none;flex-direction:column;padding:0;overflow:hidden;border-radius:var(--radius-panel)}
 body.adj #shell #work .drawer{display:flex}
 body.adj .hb-rail{display:none}body.adj .hb-mini{display:flex}
 .hb-panel__hd{display:flex;align-items:center;justify-content:space-between;padding:18px 20px 14px;border-bottom:1px solid var(--line)}
+.hb-panel__ft{flex:none;padding:14px 20px;border-top:1px solid var(--line)}
+.hb-panel__ft .tt-btn{width:100%;justify-content:center}
+.hb-collapse{width:36px;height:36px}
 .hb-panel__hd h2{margin:0;font:900 20px/1.2 var(--font-sans)}
-.hb-panel__body{flex:1;overflow-y:auto;padding:4px 20px 20px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.2) transparent}
+.hb-panel__body{flex:1;min-height:0;overflow-y:auto;padding:4px 20px 20px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.2) transparent}
 .hb-acc{border-bottom:1px solid var(--line)}
 .hb-acc>summary{list-style:none;cursor:pointer;display:flex;align-items:baseline;gap:10px;padding:16px 0;font:600 15px/1 var(--font-sans);color:var(--text)}
 .hb-acc>summary::-webkit-details-marker{display:none}
@@ -606,7 +610,9 @@ body.at-s1 #work{display:none}
   #shell #work .drawer{position:absolute;left:0;right:0;bottom:0;top:auto;height:min(520px,68%);flex:none;z-index:20;padding-top:10px;border-radius:24px 24px 0 0;border-bottom:0;background:linear-gradient(135deg,rgba(255,255,255,.12) 0%,rgba(255,255,255,.02) 45%),rgba(22,21,30,.94)}
   #shell #work .drawer::before{content:"";align-self:center;flex:none;width:40px;height:4px;border-radius:2px;background:rgba(255,255,255,.35)}
   .hb-panel__hd{padding:10px 16px 12px;border-bottom:0}
-  #resetAll{margin-left:auto;margin-right:8px;padding:0 14px}
+  .hb-collapse{display:none}
+  #shell #work .drawer>*{min-width:0}
+  .hb-panel__ft{padding:10px 16px calc(12px + env(safe-area-inset-bottom,0px))}
   .hb-mdone{display:inline-flex;padding:0 18px}
   .hb-gtabs{display:flex;flex:none;gap:6px;overflow-x:auto;scrollbar-width:none;padding:0 16px 6px}
   .hb-gtabs::-webkit-scrollbar{display:none}
@@ -721,7 +727,7 @@ body.at-s1 #work{display:none}
     </div>
   </div>
 <aside class="drawer hb-panel tt-glass-sub" id="drawer" aria-label="細部調整">
-  <div class="hb-panel__hd"><h2>細部調整</h2><button class="tt-btn tt-btn--sm" type="button" id="resetAll">全部重設</button><button class="tt-btn hb-mdone" type="button" id="adjDone">完成</button></div>
+  <div class="hb-panel__hd"><h2>細部調整</h2><button class="tt-btn tt-btn--icon hb-collapse" type="button" id="adjCollapse" aria-label="收起細部調整" title="收起"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l6 6-6 6"/><path d="M13 6l6 6-6 6"/></svg></button><button class="tt-btn hb-mdone" type="button" id="adjDone">完成</button></div>
   <div class="hb-gtabs" id="gTabs" role="group" aria-label="調整分組"><button type="button" class="tt-tab" data-g="light">光線</button><button type="button" class="tt-tab" data-g="color">色彩</button><button type="button" class="tt-tab" data-g="hsl">個別顏色</button><button type="button" class="tt-tab" data-g="wheels">明暗色偏</button><button type="button" class="tt-tab" data-g="fx">效果</button><button type="button" class="tt-tab" data-g="match">比對方式</button></div>
   <div class="hb-panel__body">
     <details class="hb-acc" data-g="light" open>
@@ -765,6 +771,7 @@ body.at-s1 #work{display:none}
     <div class="swatches" id="outSw"></div><canvas id="hist" width="360" height="80"></canvas>
     <button id="pickBtn"></button><button id="pinBtn"></button><button id="wipeBtn"></button>
   </div>
+  <div class="hb-panel__ft"><button class="tt-btn" type="button" id="resetAll">全部重設</button></div>
 </aside>
 </div>
 </div>
@@ -2066,11 +2073,25 @@ function resetGroup(g){
 }
 document.querySelectorAll('.hb-reset[data-reset]').forEach(b=>b.onclick=e=>{e.preventDefault();resetGroup(b.dataset.reset);syncUI();changed();commit();});
 $('resetAll').onclick=()=>{['light','color','hsl','wheels','fx'].forEach(resetGroup);syncUI();changed();commit();};
+let drawerAnim=null;
 function setDrawer(open){
   if(open)closeShare();
-  document.body.classList.toggle('adj',open);
-  $('drawerBtn').setAttribute('aria-pressed',open?'true':'false');$('drawerBtn').classList.toggle('on',open);
-  renderSums();renderMeta();requestAnimationFrame(()=>{fit();request();});
+  const d=$('drawer'),B=document.body,was=B.classList.contains('adj');
+  const phone=phoneMQ.matches,still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const KF=phone?[{transform:'translateY(100%)'},{transform:'none'}]
+                :[{flexBasis:'0px',marginLeft:'-24px',opacity:0,transform:'translateX(40px)'},{flexBasis:'340px',marginLeft:'0px',opacity:1,transform:'none'}];
+  const done=()=>{$('drawerBtn').setAttribute('aria-pressed',open?'true':'false');$('drawerBtn').classList.toggle('on',open);renderSums();renderMeta();requestAnimationFrame(()=>{fit();request();});};
+  // 抽屜展開或收起時，照片跟著重新排版
+  const follow=ms=>{const t0=performance.now();(function f(){fit();request();if(performance.now()-t0<ms+40)requestAnimationFrame(f);})();};
+  if(drawerAnim){drawerAnim.cancel();drawerAnim=null;}
+  if(open){
+    B.classList.add('adj');done();
+    if(!still&&!was){drawerAnim=d.animate(KF,{duration:phone?320:380,easing:'cubic-bezier(.2,.8,.2,1)'});follow(phone?0:380);}
+  }else if(!still&&was){
+    drawerAnim=d.animate(KF.slice().reverse(),{duration:phone?240:280,easing:'cubic-bezier(.4,0,.8,.4)'});
+    if(!phone)follow(280);
+    drawerAnim.onfinish=()=>{drawerAnim=null;B.classList.remove('adj');done();};
+  }else{B.classList.remove('adj');done();}
 }
 $('drawerBtn').onclick=()=>setDrawer(!document.body.classList.contains('adj'));
 /* ---- 手機版：按鈕搬到底部面板、分組分頁 ---- */
@@ -2090,6 +2111,7 @@ document.querySelectorAll('.hb-acc').forEach(d=>d.addEventListener('toggle',()=>
   syncGTabs();}));
 syncGTabs();
 $('adjDone').onclick=()=>setDrawer(false);
+$('adjCollapse').onclick=()=>setDrawer(false);
 function setStep(n){document.querySelectorAll('#prog li').forEach((li,i)=>{li.classList.toggle('done',i<n-1);li.classList.toggle('on',i===n-1);});$('prog').setAttribute('aria-label',`套用進度，目前第 ${n} 步`);}
 /* ---- S7 分享風格／下載照片 ---- */
 let shareTab='share',shareReturn=null;
