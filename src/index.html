@@ -522,7 +522,6 @@ body.at-s1 #work{display:none}
 .hb-thumb img{width:100%;height:100%;object-fit:cover;display:block}
 .hb-pickdots{display:flex;gap:4px}
 .hb-drop:focus{outline:none}
-.hb-status[hidden]{display:none}
 .hb-palrow{display:flex;flex-wrap:wrap;align-items:center;gap:14px 10px}
 .hb-modes{padding:2px;margin:-6px 0;cursor:default}.hb-modes .tt-tab{height:30px;padding:0 10px;font-size:13px;white-space:nowrap}
 .hb-pickdots i{width:18px;height:18px;border-radius:50%;box-shadow:0 0 0 1px rgba(255,255,255,.2)}
@@ -564,8 +563,6 @@ body.at-s1 #work{display:none}
 .hb-quick__in:focus{outline:none;border-color:#fff}
 .hb-quick.editing .hb-quick__top,.hb-quick.editing .hb-quick__del{display:none}
 .hb-foot{margin-top:auto;padding-left:40px;display:flex;align-items:center;justify-content:flex-end;gap:20px;flex-wrap:wrap}
-.hb-status{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:600;color:var(--text-soft)}
-.hb-status.ready{color:#fff}
 .hb-cta{min-width:260px;justify-content:center}
 .hb-cta svg{flex:none}
 .hb-cta .hb-cta__off,.hb-cta .hb-cta__busy{display:none}
@@ -600,7 +597,6 @@ body.at-s1 #work{display:none}
   .hb-drop .hb-bigdots i{width:22px;height:22px;margin-right:-7px}
   .hb-quick__act{width:40px;height:40px}.hb-quick__del{right:6px;top:10px}.hb-quick__top{top:10px;right:48px;left:16px}.hb-qcard{padding:16px}.hb-quick .tt-preset{height:128px}.hb-qadd{min-height:128px}
   .hb-foot{padding-left:0;flex-direction:column;align-items:stretch;gap:12px}
-  .hb-status{justify-content:center}
   .hb-cta{justify-content:center;min-height:52px}
 }
 /* ===== 手機版（390 寬為基準；橫放的手機在最後一段調整） ===== */
@@ -658,7 +654,6 @@ body.at-s1 #work{display:none}
   .hb-quick__top .hb-quick__act{margin-left:-6px}
   .hb-quick__in{left:10px;right:10px;top:8px;height:44px}
   .hb-foot{flex:none;margin:0;padding:10px 20px calc(16px + env(safe-area-inset-bottom,0px));gap:8px;flex-wrap:nowrap;border-top:1px solid var(--line)}
-  .hb-status{font-size:14px}
   .hb-cta{min-height:52px}
   /* S5：照片優先，其他高度盡量收緊；真的放不下時整頁捲動 */
   #work{padding:12px 0 0;gap:10px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
@@ -837,7 +832,6 @@ body.at-s1 #work{display:none}
   </div>
 <input type="file" id="fileQuick" accept=".json,application/json,image/png" multiple hidden>
   <footer class="hb-foot">
-    <span class="hb-status" id="s1Status" aria-live="polite"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C12.8 7 17 11.2 24 12C17 12.8 12.8 17 12 24C11.2 17 7 12.8 0 12C7 11.2 11.2 7 12 0Z" fill="currentColor"/></svg><span></span></span>
     <button class="tt-cta hb-cta" type="button" id="applyBtn" aria-disabled="true">
       <svg class="hb-cta__off" width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><defs><mask id="ctaOffMask" maskUnits="userSpaceOnUse"><rect width="34" height="34" fill="#fff"/><circle cx="14" cy="19" r="7" fill="#000"/></mask></defs><path d="M1 19A13 4.2 0 0 1 27 19" fill="none" stroke="#6A6A6A" stroke-width="1.4" stroke-linecap="round" transform="rotate(-20 14 19)" mask="url(#ctaOffMask)"/><circle cx="14" cy="19" r="7" fill="none" stroke="#6A6A6A" stroke-width="1.6"/><path d="M1 19A13 4.2 0 0 0 27 19" fill="none" stroke="#6A6A6A" stroke-width="1.4" stroke-linecap="round" transform="rotate(-20 14 19)"/><path d="M27 1.5C27.4 5.6 28.9 7.1 33 7.5C28.9 7.9 27.4 9.4 27 13.5C26.6 9.4 25.1 7.9 21 7.5C25.1 7.1 26.6 5.6 27 1.5Z" fill="#6A6A6A"/></svg>
       <svg class="hb-cta__on tt-glow-soft" width="34" height="34" viewBox="0 0 34 34" aria-hidden="true" style="overflow:visible"><defs><radialGradient id="applyPlanet" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#FFE3F2"/><stop offset="0.45" stop-color="#E992C5"/><stop offset="1" stop-color="#6755A0"/></radialGradient><linearGradient id="applyRing" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.4"/><stop offset="0.5" stop-color="#FFFFFF"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0.4"/></linearGradient></defs><g transform="rotate(-20 14 19)"><path d="M1 19A13 4.2 0 0 1 27 19" fill="none" stroke="url(#applyRing)" stroke-width="1.4"/></g><circle cx="14" cy="19" r="7" fill="url(#applyPlanet)"/><path d="M8.4 16.2C9.6 13.6 12 12.2 14.6 12.1" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="1.2" stroke-linecap="round"/><path d="M8.6 21.2C11.4 22.4 16.4 22 19.6 20.2" fill="none" stroke="#E992C5" stroke-opacity="0.5" stroke-width="1" stroke-linecap="round"/><g transform="rotate(-20 14 19)"><path d="M27 19A13 4.2 0 0 1 1 19" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/></g><path class="tt-twinkle" d="M27 1.5C27.4 5.6 28.9 7.1 33 7.5C28.9 7.9 27.4 9.4 27 13.5C26.6 9.4 25.1 7.9 21 7.5C25.1 7.1 26.6 5.6 27 1.5Z" fill="#FFC200"/><path class="tt-twinkle" style="animation-delay:-1.4s" d="M4.5 3.5C4.7 5.4 5.4 6.1 7.3 6.3C5.4 6.5 4.7 7.2 4.5 9.1C4.3 7.2 3.6 6.5 1.7 6.3C3.6 6.1 4.3 5.4 4.5 3.5Z" fill="#FFFFFF"/><circle cx="30.5" cy="26" r="1.2" fill="#FFFFFF"/><circle cx="24" cy="31" r="0.8" fill="#FFFFFF"/></svg>
@@ -2220,13 +2214,6 @@ function pickColors(){
   if(pick.kind==='preset')return presetCols(userPresets[pick.i]);
   return (pick.colors||[]).map(fullHex);
 }
-function s1StatusText(){
-  if(applying)return '正在摘下 5 個代表色…';
-  if(pick&&cur())return '準備好了';
-  if(pick)return '還差要調色的照片';
-  if(cur())return '還差取色照片';
-  return ''; // 兩格都空著時不顯示提示
-}
 /* 首頁不出現垂直捲動：內容超過可用高度時整體等比縮小 */
 function fitS1(){const el=$('s1');if(!el||!document.body.classList.contains('at-s1'))return;
   el.style.zoom='';el.style.width='';el.style.height='';el.style.right='';el.style.bottom='';el.style.overflowY='';
@@ -2274,7 +2261,6 @@ function renderS1(){
   });
   if(fz)((fm&&fz.querySelector(`[data-pm="${fm}"]`))||fz.querySelector('.hb-drop__btn')||fz).focus({preventScroll:true});
   $('presetGrid').querySelectorAll('.tt-preset').forEach((b,i)=>b.setAttribute('aria-pressed',pick&&pick.kind==='preset'&&pick.i===i?'true':'false'));
-  const st=$('s1Status');st.lastElementChild.textContent=s1StatusText();st.hidden=!s1StatusText();st.classList.toggle('ready',!!(pick&&cur())||applying);
   const cta=$('applyBtn');
   cta.setAttribute('aria-disabled',(applying||!(pick&&cur()))?'true':'false');
   if(applying)cta.setAttribute('aria-busy','true');else cta.removeAttribute('aria-busy');
