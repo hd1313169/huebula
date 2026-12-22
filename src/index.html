@@ -529,7 +529,16 @@ body.at-s1 #work{display:none}
 .hb-bigdots i{width:40px;height:40px;margin-right:-12px;border-radius:50%;opacity:.94;box-shadow:0 6px 16px rgba(0,0,0,.3)}
 .hb-presets{display:flex;flex-direction:column;gap:12px}
 .hb-presets__hd{display:flex;align-items:baseline;gap:12px;font-size:15px;font-weight:600}
-.hb-presets__grid{display:flex;gap:12px;overflow-x:auto;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.25) transparent}
+.hb-presets__grid{display:flex;gap:12px;overflow-x:auto;scrollbar-width:none}
+.hb-presets__grid::-webkit-scrollbar{display:none}
+.hb-presets__grid.can-drag{cursor:grab}
+.hb-presets__grid.dragging,.hb-presets__grid.dragging *{cursor:grabbing!important;user-select:none}
+.hb-presets__grid.dragging,.hb-presets__grid.gliding{scroll-snap-type:none!important}
+/* 位置指示：細線是全部的長度，粗線是現在看到的範圍 */
+.hb-qbar{position:relative;height:4px}
+.hb-qbar[hidden]{display:none}
+.hb-qbar::before{content:"";position:absolute;left:0;right:0;top:1.5px;height:1px;background:rgba(255,255,255,.28)}
+.hb-qbar i{position:absolute;top:0;height:4px;border-radius:2px;background:rgba(255,255,255,.8)}
 .hb-presets__grid>.hb-quick,.hb-presets__grid>.hb-qadd{flex:0 0 248px}
 .tt-preset{width:100%}
 .hb-quick{position:relative;display:block;min-width:0}
@@ -577,7 +586,7 @@ body.at-s1 #work{display:none}
   .hb-hero__art{height:clamp(110px,18vh,170px);width:auto}
   .hb-drop{min-height:clamp(124px,calc(100vh - 710px),200px)}
   .hb-drop .tt-drop__halo{width:clamp(84px,14vh,128px);height:clamp(84px,14vh,128px)}.hb-drop .tt-drop__halo>svg{width:clamp(68px,11.5vh,104px);height:clamp(68px,11.5vh,104px)}
-  .hb-quick .tt-preset{height:clamp(112px,15vh,132px)}.hb-qadd{min-height:clamp(112px,15vh,132px)}
+  .hb-quick .tt-preset{height:clamp(108px,13.2vh,132px)}.hb-qadd{min-height:clamp(108px,13.2vh,132px)}
   .hb-presets__grid>.hb-qadd:only-child{min-height:clamp(64px,9vh,84px)}
 }
 @media (max-width:1200px){.hb-hero__art{display:none}}
@@ -828,6 +837,7 @@ body.at-s1 #work{display:none}
     <div class="hb-presets__hd"><span>快速風格</span><span class="tt-micro" id="presetCount"></span></div>
     <p class="hb-quick__hint" id="quickHint">存過的風格會出現在這裡。</p>
     <div class="hb-presets__grid" id="presetGrid"></div>
+    <div class="hb-qbar" id="quickBar" aria-hidden="true" hidden><i></i></div>
   </div>
   </div>
 <input type="file" id="fileQuick" accept=".json,application/json,image/png" multiple hidden>
@@ -2309,7 +2319,7 @@ function renderQuick(){
   g.innerHTML=userPresets.map((p,i)=>`<span class="hb-quick${quickEdit===i?' editing':''}"><button type="button" class="tt-preset hb-qcard" aria-pressed="false" data-i="${i}" aria-label="${esc(p.name)}"><span class="hb-quick__sp"></span><span class="hb-qdots" aria-hidden="true">${presetCols(p).map(c=>`<i style="--c:${c}"><b></b></i>`).join('')}</span></button><span class="hb-quick__top"><span class="hb-quick__nm" aria-hidden="true">${esc(p.name)}</span><button type="button" class="hb-quick__act" data-edit="${i}" aria-label="修改名稱 ${esc(p.name)}" title="修改名稱">${ICON_PEN}</button></span><button type="button" class="hb-quick__act hb-quick__del" data-del="${i}" aria-label="刪除快速風格 ${esc(p.name)}" title="刪除">${ICON_X}</button>${quickEdit===i?`<input class="hb-quick__in" data-ren="${i}" value="${esc(p.name)}" maxlength="24" spellcheck="false" aria-label="快速風格名稱">`:''}</span>`).join('')
     +(full?'':`<button type="button" class="hb-qadd" id="qAdd" aria-label="上傳風格卡或風格檔">${ICON_PLUS}<span>上傳風格卡</span></button>`)
 ;
-  $('quickHint').hidden=n>0;
+  $('quickHint').hidden=n>0;updQuickBar();
   const inp=g.querySelector('.hb-quick__in');if(inp){inp.focus();inp.select();}
   if(atS1())renderS1();
   fitS1Soon();
@@ -2329,6 +2339,47 @@ async function importQuick(fs){
 }
 $('fileQuick').onchange=e=>{const fs=[...e.target.files];e.target.value='';if(fs.length)importQuick(fs);};
 dropZone($('quickSec'),fs=>importQuick(fs));
+// 快速風格左右滑動：滑鼠按住卡片拖曳、滾輪；觸控、觸控板與鍵盤用瀏覽器原生捲動
+function updQuickBar(){
+  const g=$('presetGrid'),bar=$('quickBar'),all=g.scrollWidth,see=g.clientWidth,on=see>0&&all-see>1;
+  if(bar.hidden===on){bar.hidden=!on;fitS1Soon();}
+  g.classList.toggle('can-drag',on);if(!on)return;
+  const t=bar.firstElementChild;t.style.width=see/all*100+'%';t.style.left=Math.max(0,Math.min(all-see,g.scrollLeft))/all*100+'%';
+}
+(()=>{
+  const g=$('presetGrid');let d=null,moved=false,glide=0;
+  const stop=()=>{cancelAnimationFrame(glide);glide=0;g.classList.remove('gliding');};
+  g.addEventListener('scroll',updQuickBar,{passive:true});
+  new ResizeObserver(updQuickBar).observe(g);
+  g.addEventListener('pointerdown',e=>{
+    moved=false;stop();
+    if(e.pointerType!=='mouse'||e.button!==0||e.target.closest('input')||!g.classList.contains('can-drag'))return;
+    d={id:e.pointerId,x:e.clientX,left:g.scrollLeft,z:g.currentCSSZoom||1,lx:e.clientX,lt:e.timeStamp,v:0};
+  });
+  g.addEventListener('pointermove',e=>{
+    if(!d||e.pointerId!==d.id)return;
+    if(!(e.buttons&1)){end();return;} // 在視窗外放開過
+    const dx=(e.clientX-d.x)/d.z;
+    if(!moved){if(Math.abs(dx)<6)return;moved=true;g.setPointerCapture(d.id);g.classList.add('dragging');}
+    const dt=e.timeStamp-d.lt;if(dt>0){d.v=d.v*.6+(e.clientX-d.lx)/d.z/dt*.4;d.lx=e.clientX;d.lt=e.timeStamp;}
+    g.scrollLeft=d.left-dx;
+  });
+  function end(e){
+    if(!d)return;const {v,lt}=d;d=null;g.classList.remove('dragging');
+    if(!moved)return;
+    setTimeout(()=>{moved=false;},0); // 放開時緊接著的 click 由下面攔掉
+    if(!e||e.type!=='pointerup'||e.timeStamp-lt>80||Math.abs(v)<.15||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    let sp=v*16,x=g.scrollLeft;g.classList.add('gliding'); // 放開後順著慣性滑一小段
+    glide=requestAnimationFrame(function f(){sp*=.93;x-=sp;g.scrollLeft=x;if(Math.abs(sp)>.4&&x>0&&x<g.scrollWidth-g.clientWidth)glide=requestAnimationFrame(f);else stop();});
+  }
+  g.addEventListener('pointerup',end);g.addEventListener('pointercancel',end);
+  g.addEventListener('click',e=>{if(moved){e.preventDefault();e.stopImmediatePropagation();}},true);
+  g.addEventListener('wheel',e=>{ // 一般滑鼠只有直向滾輪：電腦版首頁不會直向捲動，改成左右滑
+    if(phoneMQ.matches||e.ctrlKey||e.shiftKey||Math.abs(e.deltaX)>=Math.abs(e.deltaY))return;
+    const max=g.scrollWidth-g.clientWidth;if(max<=1||(e.deltaY<0?g.scrollLeft<=0:g.scrollLeft>=max-1))return;
+    e.preventDefault();stop();g.scrollLeft+=e.deltaMode===1?e.deltaY*32:e.deltaY;
+  },{passive:false});
+})();
 $('presetGrid').addEventListener('keydown',e=>{const t=e.target.closest('.hb-quick__in');if(!t)return;
   if(e.key==='Enter'){e.preventDefault();t.blur();}else if(e.key==='Escape'){e.stopPropagation();quickEdit=-1;renderQuick();}});
 $('presetGrid').addEventListener('focusout',e=>{const t=e.target.closest('.hb-quick__in');if(t&&quickEdit===+t.dataset.ren)renameQuick(+t.dataset.ren,t.value);});
