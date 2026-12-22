@@ -432,6 +432,8 @@ body.adj .hb-rail{display:none}body.adj .hb-mini{display:flex}
 #shell #work .topbar{position:static;height:auto;padding:0 48px 0 0;display:flex;align-items:center;gap:16px}
 .hb-top__l,.hb-top__r{flex:1 1 0;display:flex;align-items:center;min-width:0}
 .hb-top__r{justify-content:flex-end;gap:8px}
+#work .hb-top__r,#work .hb-top__l{flex:1 0 auto}
+@media (max-width:1100px){#work .topbar .brand small{display:none}}
 .hb-acts{display:flex;gap:8px}
 #work .viewseg{position:static;transform:none;flex:none}
 #work .viewseg .tt-tab[disabled]{opacity:.4;cursor:not-allowed}
@@ -595,6 +597,8 @@ body.at-s1 #work{display:none}
 }
 /* ===== 手機版（390 寬為基準；橫放的手機在最後一段調整） ===== */
 .hb-ico,.hb-tdots,.hb-mbtns,.hb-prog,.hb-mdone,.hb-gtabs,.hb-grip,.hb-showttl,.hb-hold,.hb-m{display:none}
+.hb-acts #backBtn{gap:6px;padding-left:12px}.hb-acts #backBtn .hb-ico{display:block;width:18px;height:18px}
+@media (min-width:761px) and (max-width:1200px){.hb-acts #backBtn{width:40px;padding:0;justify-content:center}.hb-acts #backBtn .hb-lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
 .hb-s1__scroll{display:contents}
 #work .topbar .tt-btn{white-space:nowrap}
 @media (min-width:961px) and (max-width:1100px),(min-width:761px) and (max-width:1100px) and (min-height:501px){#redo{display:none}#work .viewseg .tt-tab{padding:0 12px}}
@@ -1843,16 +1847,15 @@ async function playShow(st,name,cols){
   const usePhoto=!!(ref&&pick&&pick.kind==='photo'&&refPal.length);
   const hexes=usePhoto?refPal.map(p=>p.hex):cols;
   let orbs=[];
-  // 各色往不同方向飛出照片：依取色點相對中心的方位排序，平均分配五個方向，停在照片外緣再往外一點（不超出視窗）
+  // 各色往不同方向飛出照片：依取色點相對中心的方位排序，平均分配五個方向，一路飛出畫面
   const exits=(pts,W,H)=>{
     const n=pts.length,cx=W/2,cy=H/2,nat=pts.map(p=>Math.atan2(p[1]-cy,p[0]-cx));
     const ord=nat.map((a,i)=>i).sort((a,b)=>nat[a]-nat[b]),step=Math.PI*2/Math.max(1,n),out=[];
-    const fr=fx.getBoundingClientRect(),sh=$('shell').getBoundingClientRect(),bd={left:Math.max(0,sh.left),top:Math.max(0,sh.top),right:Math.min(innerWidth,sh.right),bottom:Math.min(innerHeight,sh.bottom)};
+    // 飛到視窗外 80px，完全離開畫面
+    const fr=fx.getBoundingClientRect(),L=-fr.left-80,T=-fr.top-80,R=innerWidth-fr.left+80,B=innerHeight-fr.top+80;
     ord.forEach((i,k)=>{const a=nat[ord[0]]+k*step,dx=Math.cos(a),dy=Math.sin(a);
-      const t=Math.min(dx?Math.abs((W/2)/dx):1e9,dy?Math.abs((H/2)/dy):1e9)+56;
-      let x=cx+dx*t,y=cy+dy*t;
-      x=Math.max(bd.left+34-fr.left,Math.min(bd.right-34-fr.left,x));y=Math.max(bd.top+34-fr.top,Math.min(bd.bottom-34-fr.top,y));
-      out[i]=[x,y];});
+      const t=Math.min(dx>0?(R-cx)/dx:dx<0?(L-cx)/dx:1e9,dy>0?(B-cy)/dy:dy<0?(T-cy)/dy:1e9);
+      out[i]=[cx+dx*t,cy+dy*t];});
     return out;};
   try{
     if(usePhoto){
@@ -1862,7 +1865,7 @@ async function playShow(st,name,cols){
       const stars=refPal.map((p,i)=>{const s=document.createElement('div');s.className='hb-star';s.innerHTML=STAR;fx.appendChild(s);put(s,p.u*W,(1-p.v)*H);
         s.animate([{transform:`translate(${p.u*W}px,${(1-p.v)*H}px) scale(0) rotate(-45deg)`,opacity:0},{transform:`translate(${p.u*W}px,${(1-p.v)*H}px) scale(1.25) rotate(0)`,opacity:1,offset:.45},{transform:`translate(${p.u*W}px,${(1-p.v)*H}px) scale(.8)`,opacity:.9,offset:.75},{transform:`translate(${p.u*W}px,${(1-p.v)*H}px) scale(1)`,opacity:1}],{duration:900*SL,delay:i*40*SL,easing:'ease-out',fill:'both'});return s;});
       await wait(1100*SL);if(skipShow)throw 0;
-      // ② 飛出（1.1–2.4s）：參考照片暗下，顏色化成帶環的小行星，往不同方向飛出照片
+      // ② 飛出（1.1–2.4s）：參考照片暗下，顏色化成帶環的小行星，往不同方向飛出畫面
       setStep(2);
       const dim=document.createElement('div');dim.className='hb-dim';fx.prepend(dim);
       dim.animate([{opacity:0},{opacity:.6}],{duration:600*SL,fill:'forwards'});
@@ -1870,7 +1873,7 @@ async function playShow(st,name,cols){
       const ex=exits(refPal.map(p=>[p.u*W,(1-p.v)*H]),W,H);
       orbs=refPal.map((p,i)=>{const o=document.createElement('div');o.className='hb-orb';o.innerHTML=ORB(p.hex);fx.appendChild(o);
         const x0=p.u*W,y0=(1-p.v)*H,[x1,y1]=ex[i];put(o,x1,y1);
-        o.animate([{transform:`translate(${x0}px,${y0}px) scale(.4)`,opacity:0},{transform:`translate(${x0}px,${y0}px) scale(.7)`,opacity:1,offset:.15},{transform:`translate(${x1}px,${y1}px) scale(1)`,opacity:1}],{duration:900*SL,delay:i*50*SL,easing:'cubic-bezier(.45,0,.25,1)',fill:'both'});
+        o.animate([{transform:`translate(${x0}px,${y0}px) scale(.4)`,opacity:0},{transform:`translate(${x0}px,${y0}px) scale(.7)`,opacity:1,offset:.15},{transform:`translate(${x1}px,${y1}px) scale(1)`,opacity:1}],{duration:900*SL,delay:i*50*SL,easing:'cubic-bezier(.5,0,.9,.7)',fill:'both'});
         stars[i].animate([{opacity:1},{opacity:0}],{duration:250*SL,delay:i*50*SL,fill:'forwards'});return o;});
       await wait(1300*SL);if(skipShow)throw 0;
     }else{
@@ -1882,10 +1885,10 @@ async function playShow(st,name,cols){
       const a5=hexes.slice(0,5),ex=exits(a5.map((c,i)=>[W/2+Math.cos(i/a5.length*Math.PI*2-Math.PI/2),H/2+Math.sin(i/a5.length*Math.PI*2-Math.PI/2)]),W,H);
       orbs=a5.map((c,i)=>{const o=document.createElement('div');o.className='hb-orb';o.innerHTML=ORB(c);fx.appendChild(o);
         const x0=W/2,y0=H/2,[x,y]=ex[i];put(o,x,y);
-        o.animate([{transform:`translate(${x0}px,${y0}px) scale(0)`,opacity:0},{transform:`translate(${x0}px,${y0}px) scale(.8)`,opacity:1,offset:.2},{transform:`translate(${x}px,${y}px) scale(1)`,opacity:1}],{duration:900*SL,delay:i*60*SL,easing:'cubic-bezier(.45,0,.25,1)',fill:'both'});return o;});
+        o.animate([{transform:`translate(${x0}px,${y0}px) scale(0)`,opacity:0},{transform:`translate(${x0}px,${y0}px) scale(.8)`,opacity:1,offset:.2},{transform:`translate(${x}px,${y}px) scale(1)`,opacity:1}],{duration:900*SL,delay:i*60*SL,easing:'cubic-bezier(.5,0,.9,.7)',fill:'both'});return o;});
       await wait(1300*SL);if(skipShow)throw 0;
     }
-    // ③ 飛入（2.4–3.1s）：換到你的照片，行星從飛出的位置化成流星飛進對應的色位
+    // ③ 飛入（2.4–3.1s）：換到你的照片，行星從飛出的方向回到畫面，化成流星飛進對應的色位
     setStep(3);fx.querySelectorAll('.hb-dim,.hb-star').forEach(e=>e.remove());
     state=clone(st);syncUI();setName(name);
     setMode(1);await wait(40);
@@ -1899,8 +1902,8 @@ async function playShow(st,name,cols){
       const x1=q.u*W,y1=(1-q.v)*H,ang=Math.atan2(y1-y0,x1-x0),len=Math.min(140,Math.hypot(x1-x0,y1-y0));
       const tail=document.createElement('div');tail.className='hb-tail';tail.style.width=len+'px';tail.style.background=`linear-gradient(270deg,${hexes[i]||'#fff'},transparent)`;fx.appendChild(tail);
       const tr=(x,y)=>`translate(${x-Math.cos(ang)*len}px,${y-Math.sin(ang)*len}px) rotate(${ang}rad)`;
-      tail.animate([{transform:tr(x0,y0),opacity:0},{transform:tr(x0,y0),opacity:.9,offset:.2},{transform:tr(x1,y1),opacity:.9}],{duration:700*SL,delay:i*40*SL,easing:'ease-in',fill:'forwards'});
-      return o.animate([{transform:`translate(${x0}px,${y0}px) scale(1)`},{transform:`translate(${x1}px,${y1}px) scale(.55)`}],{duration:700*SL,delay:i*40*SL,easing:'ease-in',fill:'forwards'}).finished.then(()=>{
+      tail.animate([{transform:tr(x0,y0),opacity:0},{transform:tr(x0,y0),opacity:.9,offset:.2},{transform:tr(x1,y1),opacity:.9}],{duration:1000*SL,delay:i*40*SL,easing:'cubic-bezier(.2,.6,.5,1)',fill:'forwards'});
+      return o.animate([{transform:`translate(${x0}px,${y0}px) scale(1)`},{transform:`translate(${x1}px,${y1}px) scale(.55)`}],{duration:1000*SL,delay:i*40*SL,easing:'cubic-bezier(.2,.6,.5,1)',fill:'forwards'}).finished.then(()=>{
         if(skipShow)return;
         if(!ink.pts.length){mode=4;request();}
         ink.pts.push({u:q.u,v:q.v,t:performance.now()/1000});
@@ -1908,7 +1911,7 @@ async function playShow(st,name,cols){
         o.animate([{opacity:1},{opacity:0}],{duration:260*SL,fill:'forwards'});tail.animate([{opacity:.9},{opacity:0}],{duration:200*SL,fill:'forwards'});
       });
     });
-    await Promise.race([Promise.all(falls),wait(1200*SL)]);if(skipShow)throw 0;
+    await Promise.race([Promise.all(falls),wait(1500*SL)]);if(skipShow)throw 0;
     // ④ 染開（3.1–5.7s）：落點像墨水一樣暈開成新色調
     setStep(4);await wait(2600*SL);
   }catch(e){if(e!==0)console.error(e);}
@@ -2403,7 +2406,7 @@ function placeForPhone(){
     document.querySelector('.hb-panel__ft').append($('adjDone'));
   }else{
     acts.insertBefore($('drawerBtn'),$('shareBtn'));document.querySelector('.hb-cap').append($('exportOne'));
-    document.querySelector('.hb-density__btns').append($('reshuffle2'),$('backBtn'));
+    document.querySelector('.hb-density__btns').append($('reshuffle2'));acts.prepend($('backBtn'));
     document.querySelector('.hb-panel__hd').append($('adjDone'));closeTone();
   }
   renderMeta();fitS1Soon();
