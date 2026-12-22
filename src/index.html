@@ -1548,6 +1548,9 @@ $('undo').onclick=undo;$('redo').onclick=redo;histBtns();
 const LS='colormatchlab-presets';
 let userPresets=[];try{userPresets=JSON.parse(localStorage.getItem(LS)||'[]');}catch(e){}
 function allPresets(){return userPresets.map(p=>({...p,user:true}));}
+const QUICK_MAX=10;
+// 同名會取代舊的；滿了就不加入
+function addQuick(p){const i=userPresets.findIndex(x=>x.name===p.name);if(i>=0){userPresets.splice(i,1);userPresets.push(p);return true;}if(userPresets.length>=QUICK_MAX)return false;userPresets.push(p);return true;}
 function saveQuick(){try{localStorage.setItem(LS,JSON.stringify(userPresets));}catch(e){}renderChips();renderQuick();}
 const fullHex=h=>h.length===4?'#'+[...h.slice(1)].map(c=>c+c).join(''):h;
 function chipCols(p){const c=(p.colors||[]).slice(0,5).map(fullHex);return c.length?c:['#888'];}
@@ -1584,7 +1587,7 @@ function tweenTo(next,name){
 $('saveBtn').onclick=()=>{
   let name=$('curName').value.trim();if(!name||name==='自訂')name='我的風格 '+(userPresets.length+1);
   const colors=tonePal().map(p=>p.hex);
-  userPresets=userPresets.filter(p=>p.name!==name);userPresets.push({name,colors,state:clone(state)});
+  if(!addQuick({name,colors,state:clone(state)}))return toast(`快速風格最多 ${QUICK_MAX} 份，先刪掉一份再加入`);
   saveQuick();setName(name);toast('已加入快速風格');
 };
 $('expJson').onclick=()=>{
@@ -1595,7 +1598,7 @@ $('impJson').onclick=()=>$('fileJson').click();
 $('fileJson').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
   const sd=await readStyleFromPng(f);if(sd)return applyStyleData(sd);
   try{const d=JSON.parse(await f.text());const list=Array.isArray(d)?d:[d];
-    list.forEach(p=>{userPresets=userPresets.filter(x=>x.name!==p.name);userPresets.push({name:p.name||f.name,colors:p.colors||[],state:mergeState(p.state)});});
+    let full=false;list.forEach(p=>{if(!addQuick({name:p.name||f.name,colors:p.colors||[],state:mergeState(p.state)}))full=true;});if(full)toast(`快速風格最多 ${QUICK_MAX} 份，有些沒有匯入`);
     saveQuick();const p=list[list.length-1];tweenTo(mergeState(p.state),p.name||f.name);toast('已匯入');
   }catch(err){toast('JSON 格式不正確');}};
 
