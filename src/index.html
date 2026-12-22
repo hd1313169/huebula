@@ -2237,14 +2237,12 @@ async function drawStyleCard(cv2){
   x.textBaseline='alphabetic';
   x.font='900 92px "Noto Sans TC"';let name=presetName||'新色票';while(x.measureText(name).width>W-2*M&&name.length>1)name=name.slice(0,-1);
   x.fillText(name,M,M+210);
-  x.font='400 28px "JetBrains Mono"';x.fillStyle='rgba(20,20,20,.62)';x.fillText(toneSource()||'Huebula 風格卡',M,M+262);
-  const top=M+330,bh=Math.min(150,(H-top-M-90)/Math.max(1,pal.length)-18);
+  const top=M+280,bh=Math.min(170,(H-top-M)/Math.max(1,pal.length)-18);
   pal.forEach((p,i)=>{const y=top+i*(bh+18);x.fillStyle=p.hex;x.beginPath();x.roundRect(M,y,W-2*M,bh,26);x.fill();
     x.strokeStyle='rgba(255,255,255,.35)';x.lineWidth=2;x.stroke();
     const ink=inkFor(p.hex);x.fillStyle=ink;x.font='900 40px "Noto Sans TC"';x.fillText(p.role,M+36,y+bh/2+14);
     x.font='400 30px "JetBrains Mono"';x.fillText(p.hex.toUpperCase(),M+170,y+bh/2+11);
     if(p.pct!=null){x.font='700 44px "Space Grotesk"';x.textAlign='right';x.fillText(Math.round(p.pct*100)+'%',W-M-36,y+bh/2+15);x.textAlign='left';}});
-  x.fillStyle='rgba(20,20,20,.6)';x.font='400 26px "JetBrains Mono"';x.fillText('拖回 huebula 即可套用 · 1080 × 1350',M,H-M+10);
   const lk=location.host?location.host+location.pathname.replace(/index\.html$/,''):'本機檔案（放上網站後才能分享）';
   $('linkPrev').textContent=location.host?lk+'#style=…':lk;
 }
