@@ -517,7 +517,7 @@ body.at-s1 #work{display:none}
 .hb-quick__del:hover{background:rgba(255,255,255,.1);color:var(--text)}
 .hb-quick__del svg{width:14px;height:14px;stroke:currentColor}
 .hb-quick .tt-dot{width:22px;height:22px;margin-right:-7px}
-.hb-quick__empty{margin:0;font-size:14px;line-height:1.6;color:var(--text-muted)}
+.hb-presets[hidden]{display:none}
 @media (hover:none){.hb-quick__del{opacity:1}}
 .tt-preset__top{width:100%;display:flex;align-items:center;justify-content:space-between}
 .hb-foot{padding-left:40px;display:flex;align-items:center;justify-content:flex-end;gap:20px;flex-wrap:wrap}
@@ -597,7 +597,7 @@ body.at-s1 #work{display:none}
   #shell #work .drawer{position:absolute;left:0;right:0;bottom:0;top:auto;height:min(520px,68%);flex:none;z-index:20;padding-top:10px;border-radius:24px 24px 0 0;border-bottom:0;background:linear-gradient(135deg,rgba(255,255,255,.12) 0%,rgba(255,255,255,.02) 45%),rgba(22,21,30,.94)}
   #shell #work .drawer::before{content:"";align-self:center;flex:none;width:40px;height:4px;border-radius:2px;background:rgba(255,255,255,.35)}
   .hb-panel__hd{padding:10px 16px 12px;border-bottom:0}
-  #resetAll{display:none}
+  #resetAll{margin-left:auto;margin-right:8px;padding:0 14px}
   .hb-mdone{display:inline-flex;padding:0 18px}
   .hb-gtabs{display:flex;flex:none;gap:6px;overflow-x:auto;scrollbar-width:none;padding:0 16px 6px}
   .hb-gtabs::-webkit-scrollbar{display:none}
@@ -650,7 +650,6 @@ body.at-s1 #work{display:none}
   </div>
   <div class="hb-presets">
     <div class="hb-presets__hd"><span>快速風格</span><span class="tt-micro" id="presetCount"></span></div>
-    <p class="hb-quick__empty" id="quickEmpty">還沒有快速風格。套用後在「分享風格」按「加入快速風格」，就會出現在這裡。</p>
     <div class="hb-presets__grid" id="presetGrid"></div>
   </div>
   <footer class="hb-foot">
@@ -1903,7 +1902,7 @@ function setPick(p){pick=p;if(p&&p.kind!=='photo')zoneErr.ref=false;const c=pick
 function renderQuick(){
   const g=$('presetGrid');
   $('presetCount').textContent=userPresets.length?userPresets.length+' 份':'';
-  $('quickEmpty').hidden=userPresets.length>0;g.hidden=!userPresets.length;
+  document.querySelector('.hb-presets').hidden=!userPresets.length;
   g.innerHTML=userPresets.map((p,i)=>`<span class="hb-quick"><button type="button" class="tt-preset" aria-pressed="false" data-i="${i}"><span class="tt-preset__top"><span class="tt-dots">${presetCols(p).map(c=>`<span class="tt-dot" style="--c:${c}"></span>`).join('')}</span><span class="tt-check" aria-hidden="true">${ICON_CHECK}</span></span><span class="hb-quick__nm">${esc(p.name)}</span></button><button type="button" class="hb-quick__del" data-del="${i}" aria-label="刪除快速風格 ${esc(p.name)}" title="刪除">${ICON_X}</button></span>`).join('');
   if(atS1())renderS1();
 }
