@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>huebula</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32' aria-hidden='true'%3E%3Cdefs%3E%3CradialGradient id='hbf1' cx='0.25' cy='0.3' r='0.6'%3E%3Cstop offset='0' stop-color='%23E992C5'/%3E%3Cstop offset='1' stop-color='%23E992C5' stop-opacity='0'/%3E%3C/radialGradient%3E%3CradialGradient id='hbf2' cx='0.8' cy='0.35' r='0.6'%3E%3Cstop offset='0' stop-color='%2351AAC1'/%3E%3Cstop offset='1' stop-color='%2351AAC1' stop-opacity='0'/%3E%3C/radialGradient%3E%3CradialGradient id='hbf3' cx='0.5' cy='0.9' r='0.55'%3E%3Cstop offset='0' stop-color='%23FFC200'/%3E%3Cstop offset='1' stop-color='%23FFC200' stop-opacity='0'/%3E%3C/radialGradient%3E%3CclipPath id='hbfc'%3E%3Ccircle cx='16' cy='16' r='10'/%3E%3C/clipPath%3E%3C/defs%3E%3Cg clip-path='url%28%23hbfc%29'%3E%3Crect x='6' y='6' width='20' height='20' fill='%236755A0'/%3E%3Crect x='6' y='6' width='20' height='20' fill='url%28%23hbf1%29'/%3E%3Crect x='6' y='6' width='20' height='20' fill='url%28%23hbf2%29'/%3E%3Crect x='6' y='6' width='20' height='20' fill='url%28%23hbf3%29'/%3E%3C/g%3E%3Cpath d='M1 16A15 4.6 0 0 0 31 16' transform='rotate%28-22 16 16%29' fill='none' stroke='%23FFFFFF' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E%0A">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -328,7 +328,7 @@ select{border:1px solid var(--outline);border-radius:var(--radius-pill);backgrou
 @keyframes hb-ring{to{stroke-dashoffset:0}}
 @keyframes hb-star{0%{transform:scale(0);opacity:0}60%{transform:scale(1.3);opacity:1}100%{transform:scale(1)}}
 @keyframes hb-word{to{clip-path:inset(0 0 0 0)}}
-@media (max-width:900px){
+@media (max-width:900px),(max-width:960px) and (max-height:500px){
   #shell{inset:var(--space-14) 0 0 0;border-radius:var(--radius-shell) var(--radius-shell) 0 0}
   #shell .topbar{padding:0 20px}
   .brand{font-size:20px}.brand .tt-logo{width:34px;height:26px}.brand small{display:none}
@@ -419,7 +419,7 @@ body.adj .hb-rail{display:none}body.adj .hb-mini{display:flex}
 .hb-input:focus{outline:2px solid var(--text);outline-offset:2px}
 #dlSize{font:400 13px var(--font-mono)}
 #dlGo{align-self:flex-start;margin-top:4px}
-@media (max-width:900px){
+@media (max-width:900px),(max-width:960px) and (max-height:500px){
   .hb-modal{padding:56px 0 0;align-items:flex-end}
   .hb-dialog{border-radius:var(--radius-shell) var(--radius-shell) 0 0;padding:22px 20px 28px;max-height:calc(100% - 0px)}
   .hb-dialog__hd{flex-wrap:wrap;gap:12px}.hb-dialog__hd h2{font-size:22px}
@@ -510,7 +510,7 @@ body.at-s1 #work{display:none}
 .hb-drop__body{display:flex;flex-direction:column;gap:6px;min-width:0}
 .hb-drop__no{font-size:13px;line-height:1.3;color:var(--text-muted)}
 .hb-drop__title{font-size:26px;font-weight:600;line-height:1.3}
-.hb-drop__file{font-size:24px;font-weight:600;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hb-drop__file{font-size:24px;font-weight:600;line-height:1.3;padding-bottom:.12em;margin-bottom:-.12em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .hb-drop__note{font-size:15px;color:var(--text-muted);line-height:1.5}
 .hb-drop__btn{align-self:flex-start;margin-top:8px;pointer-events:none}
 .hb-drop .hb-drop__btn{height:40px;padding:0 18px 0 14px;font-size:15px;gap:8px}
@@ -566,7 +566,7 @@ body.at-s1 #work{display:none}
 .hb-cta[aria-disabled="true"]:not([aria-busy="true"]) .hb-cta__off{display:block}
 .hb-cta[aria-busy="true"] .hb-cta__on{display:none}
 .hb-cta[aria-busy="true"] .hb-cta__busy{display:block;margin:0 4px}
-@media (min-width:761px){
+@media (min-width:961px),(min-width:761px) and (min-height:501px){
   #shell{inset:clamp(20px,6.2vh,56px) 64px}
   .hb-s1{padding:clamp(20px,4vh,36px) var(--space-13) clamp(18px,3.6vh,32px);gap:clamp(12px,2.4vh,22px)}
   .hb-hero h1{font-size:clamp(38px,6.2vh,60px)}
@@ -577,11 +577,11 @@ body.at-s1 #work{display:none}
   .hb-presets__grid>.hb-qadd:only-child{min-height:clamp(64px,9vh,84px)}
 }
 @media (max-width:1200px){.hb-hero__art{display:none}}
-@media (max-width:900px){
+@media (max-width:900px),(max-width:960px) and (max-height:500px){
   .hb-s1{padding:24px 20px;justify-content:flex-start;gap:18px}
 
   .hb-hero h1{font-size:36px}
-  .hb-drops{grid-template-columns:1fr;gap:12px}
+  .hb-drops{grid-template-columns:minmax(0,1fr);gap:12px}
   .hb-drop{min-height:0;padding:16px 18px;gap:16px}
   .hb-drop .tt-drop__halo{width:64px;height:64px}.hb-drop .tt-drop__halo svg{width:56px;height:56px}
   .hb-thumb,.hb-bigdots{width:112px;height:80px}
@@ -593,79 +593,186 @@ body.at-s1 #work{display:none}
   .hb-status{justify-content:center}
   .hb-cta{justify-content:center;min-height:52px}
 }
-/* ===== 手機版（390 寬為基準） ===== */
-.hb-ico,.hb-tdots,.hb-mbtns,.hb-prog,.hb-mdone,.hb-gtabs{display:none}
+/* ===== 手機版（390 寬為基準；橫放的手機在最後一段調整） ===== */
+.hb-ico,.hb-tdots,.hb-mbtns,.hb-prog,.hb-mdone,.hb-gtabs,.hb-grip,.hb-showttl,.hb-hold,.hb-m{display:none}
+.hb-s1__scroll{display:contents}
 #work .topbar .tt-btn{white-space:nowrap}
-@media (min-width:761px) and (max-width:1100px){#redo{display:none}#work .viewseg .tt-tab{padding:0 12px}}
-@media (max-width:760px){
-  #shell .tt-btn{min-height:44px}
-  #shell .tt-btn--icon{min-width:44px;width:44px;height:44px}
-  .hb-head .tt-btn{height:44px}
-  #work{padding:16px 0 0;gap:12px}
-  #shell #work .topbar{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"l r" "v v";row-gap:12px;padding:0 16px}
+@media (min-width:961px) and (max-width:1100px),(min-width:761px) and (max-width:1100px) and (min-height:501px){#redo{display:none}#work .viewseg .tt-tab{padding:0 12px}}
+@media (max-width:760px),(min-width:560px) and (max-width:960px) and (max-height:500px){
+  .hb-w{display:none}.hb-m{display:inline}
+  #shell{inset:calc(12px + env(safe-area-inset-top,0px)) 0 0 0}
+  #shell .tt-btn,.hb-dialog .tt-btn{min-height:44px}
+  #shell .tt-btn--icon,.hb-dialog .tt-btn--icon{min-width:44px;width:44px;height:44px}
+  .hb-grip{display:flex;flex:none;align-items:center;justify-content:center;height:24px;touch-action:none;cursor:grab}
+  .hb-grip::before{content:"";width:40px;height:4px;border-radius:2px;background:rgba(255,255,255,.35)}
+  .toast{top:calc(24px + env(safe-area-inset-top,0px));bottom:auto;transform:translateX(-50%) translateY(-16px);max-width:calc(100% - 32px);background:rgba(18,18,24,.94)}
+  .toast.show{transform:translateX(-50%)}
+  /* S1：內容捲動，狀態提示與主按鈕固定在底部 */
+  .hb-s1{padding:0;gap:0;overflow:hidden}
+  .hb-s1__scroll{display:flex;flex-direction:column;gap:16px;flex:1 1 0;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;padding:18px 20px 16px}
+  .hb-s1__scroll>*{flex:none}
+  .hb-hero__txt{flex:1 1 auto;min-width:0;gap:8px}
+  .hb-hero h1{font-size:30px;line-height:1.25}
+  .hb-hero p{font-size:min(14px,3.7vw);line-height:1.6}
+  .hb-drops{gap:10px}
+  .hb-drop{position:relative;padding:14px 16px;gap:14px;border-radius:20px}
+  .hb-drop .hb-drop__body{flex:1;padding-right:54px;gap:3px}
+  .hb-drop .hb-drop__btn{position:absolute;right:16px;top:50%;transform:translateY(-50%);margin:0;width:44px;height:44px;padding:0}
+  .hb-drop .hb-drop__btn svg{width:16px;height:16px}
+  .hb-drop__btn .hb-lbl,#backBtn .hb-lbl,#shareBtn .hb-lbl,#reshuffle2 .hb-lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .hb-drop .hb-drop__note{font-size:13px}
+  .hb-thumb{width:96px;height:68px}.hb-bigdots{width:80px;height:52px}
+  .hb-drop .tt-drop__halo{width:64px;height:64px}.hb-drop .tt-drop__halo svg{width:52px;height:52px}
+  .hb-drop__file{font-size:17px}.hb-drop__title{font-size:17px}
+  #quickSec{padding-top:14px;gap:8px}
+  #quickSec.is-none{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;row-gap:2px;column-gap:12px}
+  #quickSec.is-none .hb-presets__grid{grid-column:2;grid-row:1/3;overflow:visible}
+  #quickSec.is-none .hb-quick__hint{margin:0}
+  #quickSec.is-none .hb-qadd{flex:none;width:auto;min-height:44px;padding:0 16px 0 12px;border-color:var(--outline);border-radius:var(--radius-pill);background:none;color:var(--text)}
+  .hb-presets__grid{gap:10px;margin:0 -20px;padding:0 20px}
+  #quickSec.is-none .hb-presets__grid{margin:0;padding:0}
+  .hb-presets__grid>.hb-quick,.hb-presets__grid>.hb-qadd{flex:0 0 220px}
+  .hb-quick .tt-preset{height:112px}.hb-qadd{min-height:112px}
+  .hb-qcard{padding:10px 14px}
+  .hb-quick__top{top:4px;left:14px;right:48px}.hb-quick__del{top:4px;right:4px}
+  .hb-quick__act{width:44px;height:44px}
+  .hb-quick__in{left:8px;right:8px;top:5px;height:44px}
+  .hb-foot{flex:none;margin:0;padding:12px 20px calc(16px + env(safe-area-inset-bottom,0px));gap:10px;flex-wrap:nowrap;border-top:1px solid var(--line)}
+  .hb-status{font-size:14px}
+  .hb-cta{min-height:52px}
+  /* S5：照片優先，其他高度盡量收緊；真的放不下時整頁捲動 */
+  #work{padding:12px 0 0;gap:10px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
+  #shell #work .topbar{display:grid;flex:none;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"l r" "v v";row-gap:8px;padding:0 16px}
   .hb-top__l{grid-area:l}.hb-top__r{grid-area:r;flex:none;gap:6px}
-  #work .viewseg{grid-area:v;justify-self:center}
+  #work .viewseg{grid-area:v;justify-self:center;padding:2px}
   #work .viewseg .tt-tab{min-height:44px;padding:0 16px;font-size:14px}
   .hb-acts{gap:6px}
   #redo{display:none}
-  #shareBtn{width:44px;padding:0;justify-content:center}
-  #shareBtn .hb-ico{display:block}
-  #shareBtn .hb-lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  #shareBtn,#backBtn{width:44px;padding:0;justify-content:center}
+  #shareBtn .hb-ico,#backBtn .hb-ico,#reshuffle2 .hb-ico{display:block}
   .hb-skip{font-size:13px;padding:0 14px}
-  .hb-s5{flex-direction:column;gap:12px}
-  .hb-stage{order:1;flex:1 1 0;min-height:0;margin:0 10px;padding:10px;border-radius:18px;gap:8px}
-  .hb-cap .tt-micro{font-size:11px}
+  .hb-s5{flex:1 0 auto;flex-direction:column;gap:10px}
+  .hb-stage{order:1;flex:1 1 0;min-height:190px;margin:0 10px;padding:10px;border-radius:18px;gap:6px}
+  #shell #work .viewer{overflow:hidden}
+  #gl{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+  body.cmp .narrow .tag{display:none}
+  .hb-cap{flex-wrap:nowrap;gap:12px}
+  .hb-cap .tt-micro{font-size:12px}
+  #caption{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .hb-hold:not([hidden]){display:inline;flex:none;color:var(--text-soft)}
+  .hb-hint{padding:4px 4px 4px 14px;gap:8px;font-size:13px}
+  .hb-hint>span{padding:6px 0}
+  .hb-hint__x{width:44px;height:44px;flex:none}
   .hb-mini,body.adj .hb-mini,body.cmp .hb-mini{display:none}
-  .hb-rail,body.cmp .hb-rail,body.adj .hb-rail{order:2;display:flex;flex:none;min-width:0;padding:0;gap:12px;overflow:visible}
+  .hb-rail,body.cmp .hb-rail{order:2;display:flex;flex:none;min-width:0;padding:0;gap:10px;overflow:visible}
+  body.adj .hb-rail,body.showing .hb-rail{display:none}
   .hb-rail__head{padding:0 16px}
-  .hb-name{font-size:22px}
+  .hb-name{font-size:22px;min-height:44px}
   .hb-name-edit{width:44px;height:44px;margin-left:-6px}
   .hb-rail__id{min-width:0;flex:1}
-  #railArt,#refSw{display:none}
-  .hb-tdots{display:flex;flex:none;padding-right:8px}
+  #railArt,#refSw,#toneSrc,.hb-density__btns{display:none}
+  .hb-tdots{display:flex;flex:none;align-items:center;min-height:44px;padding:0 8px 0 0;border:0;background:none;cursor:pointer}
   .hb-tdots i{width:30px;height:30px;margin-right:-8px;border-radius:50%;box-shadow:0 0 0 1.5px rgba(255,255,255,.35)}
-  .hb-density{margin:0;border-radius:24px 24px 0 0;border-bottom:0;padding:10px 16px calc(16px + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;column-gap:12px;row-gap:12px}
-  .hb-density::before{content:"";grid-column:1/-1;grid-row:1;justify-self:center;width:40px;height:4px;border-radius:2px;background:rgba(255,255,255,.35)}
+  .hb-density{margin:0;border-radius:24px 24px 0 0;border-bottom:0;padding:0 16px calc(16px + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;column-gap:12px;row-gap:0}
+  .hb-density .hb-grip{grid-column:1/-1;grid-row:1;margin:0 -16px}
   .hb-density__row{display:contents}
   .hb-density__row label{grid-column:1;grid-row:2}
-  #blend{grid-column:2;grid-row:2;min-height:32px}
+  #blend{grid-column:2;grid-row:2;height:44px}
   .hb-density__row output{grid-column:3;grid-row:2;font-size:20px;min-width:48px;text-align:right}
-  .hb-mbtns{grid-column:1/-1;grid-row:3;display:flex;gap:8px}
-  .hb-mbtns>*{flex:1;justify-content:center;min-height:48px}
-  .hb-mbtns .hb-dl{height:48px;padding:0 16px}
-  .hb-density__btns{grid-column:1/-1;grid-row:4}
-  .hb-density__btns .tt-btn{border-color:transparent;background:none;color:var(--text-muted)}
-  body.showing .hb-rail{display:none}
+  .hb-mbtns{grid-column:1/-1;grid-row:3;display:flex;gap:8px;margin-top:4px}
+  .hb-mbtns>*{justify-content:center;height:48px}
+  .hb-mbtns #reshuffle2{flex:0 0 48px;padding:0}
+  .hb-mbtns #drawerBtn{flex:1 1 0;padding:0}
+  .hb-mbtns .hb-dl{flex:1.3 1 0;height:48px;padding:0 8px}
+  /* S4 */
+  .hb-showttl{grid-area:v;margin:0;font:900 24px/48px var(--font-sans);white-space:nowrap}
+  body.showing .hb-showttl{display:block}
+  body.showing #work .viewseg{display:none}
   body.showing .hb-prog{display:flex}
-  .hb-prog{order:2;list-style:none;margin:0;padding:4px 16px 24px;gap:10px}
+  .hb-prog{order:2;flex:none;list-style:none;margin:0;padding:4px 16px calc(24px + env(safe-area-inset-bottom,0px));gap:10px}
   .hb-prog li{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--text-muted)}
   .hb-prog i{height:3px;border-radius:2px;background:rgba(255,255,255,.15);transition:background var(--dur-ui,160ms)}
   .hb-prog li.done i{background:rgba(255,255,255,.5)}.hb-prog li.done{color:var(--text-soft)}
   .hb-prog li.on i{background:rgba(255,255,255,.9)}.hb-prog li.on{color:var(--text);font-weight:700}
-  #shell #work .drawer{position:absolute;left:0;right:0;bottom:0;top:auto;height:min(520px,68%);flex:none;z-index:20;padding-top:10px;border-radius:24px 24px 0 0;border-bottom:0;background:linear-gradient(135deg,rgba(255,255,255,.12) 0%,rgba(255,255,255,.02) 45%),rgba(22,21,30,.94)}
-  #shell #work .drawer::before{content:"";align-self:center;flex:none;width:40px;height:4px;border-radius:2px;background:rgba(255,255,255,.35)}
-  .hb-panel__hd{padding:10px 16px 12px;border-bottom:0}
-  .hb-collapse{display:none}
+  /* S6：面板接在照片下面，不蓋住照片 */
+  body.adj #work .viewseg,body.adj .hb-cap,body.adj #hints,body.adj #shareBtn,body.adj #backBtn{display:none}
+  body.adj #redo{display:inline-flex}
+  body.adj .hb-stage{min-height:150px}
+  #shell #work .drawer{order:3;flex:none;width:auto;height:min(424px,54vh);height:min(424px,54dvh);border-radius:24px 24px 0 0;border-bottom:0;background:linear-gradient(135deg,rgba(255,255,255,.12) 0%,rgba(255,255,255,.02) 45%),rgba(22,21,30,.94)}
   #shell #work .drawer>*{min-width:0}
-  .hb-panel__ft{padding:10px 16px calc(12px + env(safe-area-inset-bottom,0px))}
-  .hb-mdone{display:inline-flex;padding:0 18px}
+  .hb-panel__hd{display:none}
+  .hb-panel__ft{display:flex;gap:8px;padding:8px 16px calc(12px + env(safe-area-inset-bottom,0px))}
+  .hb-panel__ft .tt-btn{flex:1}
+  .hb-panel__ft #resetAll{border-color:transparent;color:var(--text-soft)}
+  .hb-mdone{display:inline-flex}
   .hb-gtabs{display:flex;flex:none;gap:6px;overflow-x:auto;scrollbar-width:none;padding:0 16px 6px}
-  .hb-gtabs::-webkit-scrollbar{display:none}
+  .hb-gtabs::-webkit-scrollbar,.hb-s1__scroll::-webkit-scrollbar,#work::-webkit-scrollbar{display:none}
   .hb-gtabs .tt-tab{flex:none;min-height:44px;padding:0 14px;font-size:13px;border:1px solid rgba(255,255,255,.18)}
-  .hb-panel__body{padding:4px 16px calc(16px + env(safe-area-inset-bottom,0px))}
+  .hb-panel__body{padding:0 16px 8px;overscroll-behavior:contain}
   .hb-acc{border-bottom:0}
   .hb-acc>summary{display:none}
   .hb-acc:not([open]){display:none}
-  .hb-acc input[type=range]{min-height:32px}
-  .hb-acc .hb-reset{margin-top:8px}
-  .hb-drop{position:relative;padding:20px 16px;gap:14px}
-  .hb-drop .hb-drop__body{padding-right:118px}
-  .hb-drop .hb-drop__btn{position:absolute;right:16px;top:50%;transform:translateY(-50%);margin:0}
-  .hb-drop .hb-drop__note{font-size:13px}
-  .hb-thumb{width:96px;height:68px}.hb-bigdots{width:64px;height:48px}
-  .hb-drop .tt-drop__halo{width:64px;height:64px}.hb-drop .tt-drop__halo svg{width:58px;height:58px}
-  .hb-drop__file{font-size:18px}.hb-drop__title{font-size:19px}
-  .hb-drop .hb-drop__btn{height:44px;padding:0 14px 0 10px;font-size:14px}
+  .hb-acc .sl{margin:0;transition:opacity var(--dur-ui,160ms) ease-out}
+  .hb-acc input[type=range]{height:44px}
+  .hb-acc .hb-reset{margin:6px 0 8px}
+  .hb-hsltabs{margin:0 0 4px}.hb-hsltabs .tt-tab{height:44px}
+  .hb-acc .wval{font-size:12px}
+  .hb-acc .opts{gap:0 20px}.hb-acc .opts label{min-height:44px;font-size:14px}
+  .hb-acc select{min-height:44px;font-size:16px}
+  .drawer.sliding .sl:not(.now){opacity:.25}
+  .drawer.sliding .now .sl{opacity:1}
+  /* S7 與代表色面板 */
+  .hb-modal{padding:calc(12px + env(safe-area-inset-top,0px)) 0 0}
+  .hb-dialog{padding:0 20px calc(20px + env(safe-area-inset-bottom,0px));gap:12px;border-bottom:0}
+  .hb-dialog>*{flex:none}
+  .hb-dialog .hb-grip{margin:0 -20px -12px}
+  .hb-dialog__hd{gap:8px 12px}
+  .hb-dialog__hd .tt-tab{height:44px}.hb-dialog__hd .tt-tabs{padding:2px}
+  .hb-dialog__body{gap:12px}
+  .hb-side{gap:8px;flex:none}
+  .hb-lead{margin:0;font-size:13px;line-height:1.6;text-align:center}
+  .hb-prev--card{padding:0;background:none}
+  .hb-prev--card canvas{width:auto;aspect-ratio:4/5;height:clamp(150px,calc(100vh - 480px),290px);height:clamp(150px,calc(100dvh - 480px),290px)}
+  .hb-opt{padding:8px 16px;min-height:56px;border-radius:16px}
+  .hb-opt>span{gap:2px}
+  .hb-prev--photo{padding:10px;border-radius:18px}
+  .hb-prev--photo img{max-height:clamp(120px,calc(100vh - 450px),420px);max-height:clamp(120px,calc(100dvh - 450px),420px)}
+  .hb-radio{min-height:44px;box-sizing:border-box;padding:6px 14px}.hb-radio small{font-size:12px}
+  .hb-input{height:44px;font-size:16px}
+  .hb-dialog #dlGo{align-self:stretch;justify-content:center;height:52px;margin:0;position:sticky;bottom:0}
+  .hb-sheet__id{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+  .hb-sheet h2{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .hb-sheet .hb-swatches .tt-swatch{flex:none;height:52px}
+}
+/* 橫放的手機：照片在左、控制在右 */
+@media (min-width:560px) and (max-width:960px) and (max-height:500px){
+  #shell{inset:8px env(safe-area-inset-right,0px) 0 env(safe-area-inset-left,0px)}
+  .hb-s1__scroll{padding-top:12px;gap:12px}
+  .hb-hero h1{font-size:26px}.hb-hero h1 br{display:none}
+  .hb-hero p{font-size:14px}
+  .hb-drops{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hb-foot{flex-direction:row;align-items:center;justify-content:flex-end;padding-top:8px;padding-bottom:calc(8px + env(safe-area-inset-bottom,0px))}
+  .hb-cta{min-height:48px;height:48px}
+  #work{display:grid;grid-template-columns:minmax(0,1fr) 320px;grid-template-rows:auto minmax(0,1fr);gap:8px 0;padding-top:10px}
+  #shell #work .topbar{grid-column:2;grid-row:1}
+  .hb-s5{display:contents}
+  .hb-stage,body.adj .hb-stage{grid-column:1;grid-row:1/3;min-height:0;margin:0 0 10px 10px}
+  .hb-rail,body.cmp .hb-rail,.hb-prog,#shell #work .drawer{grid-column:2;grid-row:2;min-height:0}
+  .hb-rail{justify-content:flex-end}
+  .hb-prog{align-self:end}
+  .hb-showttl{font-size:22px}
+  #shell #work .drawer{height:auto}
+  .hb-prev--photo img{max-height:calc(100vh - 180px)}
+  .hb-prev--card canvas{height:190px}
+  .hb-dialog__body{flex-direction:row}
+  .hb-prev{flex:0 0 auto;align-self:flex-start}.hb-prev--photo{flex:0 1 42%}
+  .hb-side{flex:1 1 0}
+  .hb-lead{text-align:left}
+  #paneShare .hb-side{display:grid;grid-template-columns:1fr 1fr;align-content:start}
+  #paneShare .hb-side .hb-lead{grid-column:1/-1}
+  .hb-sheet .hb-swatches{flex-direction:row}
+  .hb-sheet .hb-swatches .tt-swatch{flex:1 1 0;height:64px;padding:0 10px}
+  .hb-sheet .hb-swatches .tt-swatch>span:first-child{flex-direction:column;gap:4px}.hb-sheet .tt-swatch__hex{margin:0}
 }
 </style>
 </head>
@@ -674,6 +781,7 @@ body.at-s1 #work{display:none}
 <div class="tt tt-mesh" id="bg"><div class="tt-mesh__blobs" id="blobs"></div></div>
 <div class="tt tt-glass" id="shell">
 <section class="hb-s1" id="s1" aria-label="選擇照片">
+  <div class="hb-s1__scroll">
   <header class="hb-head">
     <div class="brand"><span id="s1Logo"></span>huebula<small>COLOR PICKUP</small></div>
   </header>
@@ -700,6 +808,7 @@ body.at-s1 #work{display:none}
     <p class="hb-quick__hint" id="quickHint">存過的風格會出現在這裡。</p>
     <div class="hb-presets__grid" id="presetGrid"></div>
   </div>
+  </div>
 <input type="file" id="fileQuick" accept=".json,application/json,image/png" multiple hidden>
   <footer class="hb-foot">
     <span class="hb-status" id="s1Status" aria-live="polite"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C12.8 7 17 11.2 24 12C17 12.8 12.8 17 12 24C11.2 17 7 12.8 0 12C7 11.2 11.2 7 12 0Z" fill="currentColor"/></svg><span></span></span>
@@ -719,6 +828,7 @@ body.at-s1 #work{display:none}
     <button type="button" class="tt-tab" data-mode="2" aria-pressed="false">前後比較</button>
     <button type="button" class="tt-tab" data-mode="3" aria-pressed="false" id="tabRef">參考照片</button>
   </div>
+  <h2 class="hb-showttl" aria-live="polite">顏色正在落進你的照片</h2>
   <div class="hb-top__r">
     <span class="hb-acts">
       <button class="tt-btn tt-btn--icon" type="button" id="undo" title="復原（Ctrl+Z）" aria-label="復原"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
@@ -736,13 +846,13 @@ body.at-s1 #work{display:none}
         <span class="hb-name-row"><input id="curName" class="hb-name" aria-label="色調名稱（可以修改）" maxlength="24" spellcheck="false"><button type="button" class="hb-name-edit" id="nameEdit" aria-label="修改色調名稱" title="修改名稱"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4Z"/><path d="M13.5 6.5l4 4"/></svg></button></span>
         <div class="tt-micro hb-src" id="toneSrc"></div>
       </div>
-      <span id="railArt" aria-hidden="true"></span><span class="hb-tdots" id="toneDots"></span>
+      <span id="railArt" aria-hidden="true"></span><button type="button" class="hb-tdots" id="toneDots" aria-label="查看 5 個代表色的色碼" aria-haspopup="dialog"></button>
     </div>
     <div class="hb-swatches" id="refSw"></div>
-    <div class="tt-glass-sub hb-density">
+    <div class="tt-glass-sub hb-density" id="densityPanel"><span class="hb-grip" aria-hidden="true"></span>
       <div class="hb-density__row"><label for="blend">濃度</label><output id="blendO" for="blend">100%</output></div>
       <input type="range" id="blend" min="0" max="100" step="1" aria-label="濃度">
-      <div class="hb-mbtns" id="mBtns"></div><div class="hb-density__btns"><button class="tt-btn" type="button" id="reshuffle2">重新混色</button><button class="tt-btn" type="button" id="backBtn">換照片</button></div>
+      <div class="hb-mbtns" id="mBtns"></div><div class="hb-density__btns"><button class="tt-btn" type="button" id="reshuffle2" aria-label="重新混色"><svg class="hb-ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h3c5 0 5 10 10 10h3M17 14l3 3-3 3M4 17h3c1.6 0 2.7-1 3.5-2.3M13.5 9.3C14.3 8 15.4 7 17 7h3M17 4l3 3-3 3"/></svg><span class="hb-lbl">重新混色</span></button><button class="tt-btn" type="button" id="backBtn" aria-label="換照片"><svg class="hb-ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="14" height="12" rx="2"/><path d="M3 15l4-4 4 4 2-2 4 4"/><path d="M20 9v9a3 3 0 0 1-3 3H8"/></svg><span class="hb-lbl">換照片</span></button></div>
     </div>
   </aside>
   <ol class="hb-prog" id="prog" aria-label="套用進度"><li><i></i><span>1 摘星</span></li><li><i></i><span>2 收集</span></li><li><i></i><span>3 墜落</span></li><li><i></i><span>4 染開</span></li></ol>
@@ -759,11 +869,12 @@ body.at-s1 #work{display:none}
       </div>
     </main>
     <div class="hb-hints" id="hints"></div>
-    <div class="hb-cap"><span class="tt-micro" id="caption"></span>
+    <div class="hb-cap"><span class="tt-micro" id="caption"></span><span class="tt-micro hb-hold" id="holdHint">按住看原圖</span>
       <button class="tt-cta hb-dl" type="button" id="exportOne"><svg class="tt-glow-soft" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" style="overflow:visible"><path d="M12 3v12M7 10l5 5 5-5" fill="none" stroke="#111111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 19h16" stroke="#111111" stroke-width="2" stroke-linecap="round"/><path class="tt-twinkle" d="M21 0.5C21.3 3 22.3 4 24.5 4.2C22.3 4.4 21.3 5.4 21 7.9C20.7 5.4 19.7 4.4 17.5 4.2C19.7 4 20.7 3 21 0.5Z" fill="#FFFFFF"/></svg>下載照片</button>
     </div>
   </div>
 <aside class="drawer hb-panel tt-glass-sub" id="drawer" aria-label="細部調整">
+  <span class="hb-grip" aria-hidden="true"></span>
   <div class="hb-panel__hd"><h2>細部調整</h2><button class="tt-btn tt-btn--icon hb-collapse" type="button" id="adjCollapse" aria-label="收起細部調整" title="收起"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l6 6-6 6"/><path d="M13 6l6 6-6 6"/></svg></button><button class="tt-btn hb-mdone" type="button" id="adjDone">完成</button></div>
   <div class="hb-gtabs" id="gTabs" role="group" aria-label="調整分組"><button type="button" class="tt-tab" data-g="light">光線</button><button type="button" class="tt-tab" data-g="color">色彩</button><button type="button" class="tt-tab" data-g="hsl">個別顏色</button><button type="button" class="tt-tab" data-g="wheels">明暗色偏</button><button type="button" class="tt-tab" data-g="fx">效果</button><button type="button" class="tt-tab" data-g="match">比對方式</button></div>
   <div class="hb-panel__body">
@@ -815,6 +926,7 @@ body.at-s1 #work{display:none}
 </div>
 <div class="hb-modal" id="shareModal" hidden>
   <div class="hb-dialog tt-glass" role="dialog" aria-modal="true" aria-labelledby="shareTitle">
+    <span class="hb-grip" aria-hidden="true"></span>
     <div class="hb-dialog__hd">
       <h2 id="shareTitle">帶走這個風格</h2>
       <div class="tt-tabs" role="tablist" aria-label="帶走方式"><button type="button" role="tab" class="tt-tab" id="tabShare" aria-selected="true" aria-controls="paneShare" data-tab="share">分享風格</button><button type="button" role="tab" class="tt-tab" id="tabDl" aria-selected="false" aria-controls="paneDl" data-tab="dl">下載照片</button></div>
@@ -823,7 +935,7 @@ body.at-s1 #work{display:none}
     <div class="hb-dialog__body" id="paneShare" role="tabpanel" aria-labelledby="tabShare">
       <div class="hb-prev hb-prev--card"><canvas id="cardPrev" width="1080" height="1350" role="img" aria-label="風格卡預覽"></canvas></div>
       <div class="hb-side">
-        <p class="hb-lead">把風格卡傳給朋友，拖回 Huebula 就能套用同樣的色調。</p>
+        <p class="hb-lead"><span class="hb-w">把風格卡傳給朋友，拖回 Huebula 就能套用同樣的色調。</span><span class="hb-m">把風格卡傳給朋友，放進 Huebula 就能套用同樣的色調。</span></p>
         <button class="hb-opt tt-glass-sub" type="button" id="cardBtn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><span><b>存成風格卡</b><small>1080 × 1350 PNG</small></span></button>
         <button class="hb-opt tt-glass-sub" type="button" id="linkBtn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg><span><b>複製分享連結</b><small id="linkPrev"></small></span></button>
         <button class="hb-opt tt-glass-sub" type="button" id="saveBtn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span><b>加入快速風格</b><small>存在這台裝置</small></span></button>
@@ -847,11 +959,24 @@ body.at-s1 #work{display:none}
     </div>
   </div>
 </div>
+<div class="hb-modal hb-sheet" id="toneSheet" hidden>
+  <div class="hb-dialog tt-glass" role="dialog" aria-modal="true" aria-labelledby="toneTitle">
+    <span class="hb-grip" aria-hidden="true"></span>
+    <div class="hb-dialog__hd">
+      <div class="hb-sheet__id"><h2 id="toneTitle"></h2><span class="tt-micro hb-src" id="toneSheetSrc"></span></div>
+      <button class="tt-btn tt-btn--icon hb-close" type="button" id="toneClose" aria-label="關閉"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="hb-swatches" id="toneSw"></div>
+    <p class="hb-lead">點一下色票就能複製色碼。</p>
+  </div>
+</div>
 <input type="file" id="fileRef" accept="image/*" hidden>
 <input type="file" id="fileTgt" accept="image/*" hidden>
 <div class="toast" id="toast"></div>
 <script>
 "use strict";
+// 手機版：窄螢幕，或橫放的手機（要和 CSS 的手機版條件一致）
+const phoneMQ=matchMedia('(max-width:760px),(min-width:560px) and (max-width:960px) and (max-height:500px)');
 /* ====================================================================
    定義
    ==================================================================== */
@@ -1391,7 +1516,7 @@ function fit(){
   if(!img){cv.width=cv.height=1;cv.style.width=Math.min(vw,640)+'px';cv.style.height='360px';return;}
   const sc=Math.min(vw/img.w,vh/img.h);
   const cw=Math.max(50,Math.floor(img.w*sc)),ch=Math.max(50,Math.floor(img.h*sc));
-  cv.style.width=cw+'px';cv.style.height=ch+'px';
+  cv.style.width=cw+'px';cv.style.height=ch+'px';$('frame').classList.toggle('narrow',cw<170);
   const dpr=Math.min(window.devicePixelRatio||1,2);
   cv.width=Math.min(img.w,Math.round(cw*dpr));cv.height=Math.min(img.h,Math.round(ch*dpr));
   updatePins();
@@ -1930,6 +2055,7 @@ function s1StatusText(){
 /* 首頁不出現垂直捲動：內容超過可用高度時整體等比縮小 */
 function fitS1(){const el=$('s1');if(!el||!document.body.classList.contains('at-s1'))return;
   el.style.zoom='';el.style.width='';el.style.height='';el.style.right='';el.style.bottom='';el.style.overflowY='';
+  if(phoneMQ.matches)return; // 手機版：內容自己捲動，套用按鈕固定在底部
   const W=el.clientWidth,H=el.clientHeight,need=el.scrollHeight;if(need<=H)return;
   const lo=innerWidth<=760?.82:.6,z=Math.max(lo,(H-2)/need);if(z>lo)el.style.overflowY='hidden';
   el.style.right='auto';el.style.bottom='auto';el.style.width=W/z+'px';el.style.height=H/z+'px';el.style.zoom=z;}
@@ -1937,9 +2063,9 @@ const fitS1Soon=(()=>{let r=0;return()=>{cancelAnimationFrame(r);r=requestAnimat
 window.addEventListener('resize',fitS1Soon);
 function renderS1(){
   const R=$('dropRef'),M=$('dropMine');
-  const btn=(icon,t)=>`<span class="tt-btn tt-btn--sm hb-drop__btn">${icon}${t}</span>`;
+  const btn=(icon,t)=>`<span class="tt-btn tt-btn--sm hb-drop__btn">${icon}<span class="hb-lbl">${t}</span></span>`;
   if(!pick){
-    R.innerHTML=ART_PLANET+`<span class="hb-drop__body"><span class="hb-drop__title">喜歡的照片</span><span class="hb-drop__note">拖進照片或風格卡，或點擊選擇。</span>${btn(ICON_PLUS,'選擇照片')}</span>`;
+    R.innerHTML=ART_PLANET+`<span class="hb-drop__body"><span class="hb-drop__title">喜歡的照片</span><span class="hb-drop__note"><span class="hb-w">拖進照片或風格卡，或點擊選擇。</span><span class="hb-m">從相簿選照片或風格卡</span></span>${btn(ICON_PLUS,'選擇照片')}</span>`;
     R.setAttribute('aria-label','喜歡的照片：選擇照片或風格卡');
   }else if(pick.kind==='photo'){
     R.innerHTML=`<span class="hb-thumb"><img src="${ref.thumb}" alt=""></span><span class="hb-drop__body"><span class="hb-drop__no">喜歡的照片</span><span class="hb-drop__file">${esc(ref.file||ref.name)}</span><span class="hb-pickdots">${refPal.map(p=>`<i style="background:${p.hex}"></i>`).join('')}</span>${btn(ICON_SWAP,'更換')}</span>`;
@@ -1956,7 +2082,7 @@ function renderS1(){
   R.dataset.filled=pick?'true':'false';
   const t=cur();
   if(!t){
-    M.innerHTML=ART_MOON+`<span class="hb-drop__body"><span class="hb-drop__title">你的照片</span><span class="hb-drop__note">拖進要調色的照片，或點擊選擇。</span>${btn(ICON_PLUS,'選擇照片')}</span>`;
+    M.innerHTML=ART_MOON+`<span class="hb-drop__body"><span class="hb-drop__title">你的照片</span><span class="hb-drop__note"><span class="hb-w">拖進要調色的照片，或點擊選擇。</span><span class="hb-m">從相簿選擇或拍一張</span></span>${btn(ICON_PLUS,'選擇照片')}</span>`;
     M.setAttribute('aria-label','你的照片：選擇照片');
   }else{
     M.innerHTML=`<span class="hb-thumb"><img src="${t.thumb}" alt=""></span><span class="hb-drop__body"><span class="hb-drop__no">你的照片</span><span class="hb-drop__file">${esc(t.file||t.name)}</span><span class="hb-drop__note">${t.ow} × ${t.oh}</span>${btn(ICON_SWAP,'更換')}</span>`;
@@ -1983,6 +2109,7 @@ function renameQuick(i,v){
 }
 function renderQuick(){
   const g=$('presetGrid'),n=userPresets.length,full=n>=QUICK_MAX;
+  $('quickSec').classList.toggle('is-none',!n);
   $('presetCount').textContent=full?`${n} / ${QUICK_MAX} 已滿`:`${n} / ${QUICK_MAX}`;
   g.innerHTML=userPresets.map((p,i)=>`<span class="hb-quick${quickEdit===i?' editing':''}"><button type="button" class="tt-preset hb-qcard" aria-pressed="false" data-i="${i}" aria-label="${esc(p.name)}"><span class="hb-quick__sp"></span><span class="hb-qdots" aria-hidden="true">${presetCols(p).map(c=>`<i style="--c:${c}"><b></b></i>`).join('')}</span></button><span class="hb-quick__top"><span class="hb-quick__nm" aria-hidden="true">${esc(p.name)}</span><button type="button" class="hb-quick__act" data-edit="${i}" aria-label="修改名稱 ${esc(p.name)}" title="修改名稱">${ICON_PEN}</button></span><button type="button" class="hb-quick__act hb-quick__del" data-del="${i}" aria-label="刪除快速風格 ${esc(p.name)}" title="刪除">${ICON_X}</button>${quickEdit===i?`<input class="hb-quick__in" data-ren="${i}" value="${esc(p.name)}" maxlength="24" spellcheck="false" aria-label="快速風格名稱">`:''}</span>`).join('')
     +(full?'':`<button type="button" class="hb-qadd" id="qAdd" aria-label="上傳風格卡或風格檔">${ICON_PLUS}<span>上傳風格卡</span></button>`)
@@ -2046,7 +2173,7 @@ const nextPaint=()=>new Promise(r=>requestAnimationFrame(()=>setTimeout(r,30)));
 const ICON_X='<svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#F2A7A7" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg>';
 const SPIN_STAR='<svg class="tt-spin" width="40" height="40" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C12.8 7 17 11.2 24 12C17 12.8 12.8 17 12 24C11.2 17 7 12.8 0 12C7 11.2 11.2 7 12 0Z" fill="#EDEDED"/></svg>';
 function zoneSpecial(which,el){
-  const btn=(icon,t)=>`<span class="tt-btn tt-btn--sm hb-drop__btn">${icon}${t}</span>`;
+  const btn=(icon,t)=>`<span class="tt-btn tt-btn--sm hb-drop__btn">${icon}<span class="hb-lbl">${t}</span></span>`;
   const no=which==='ref'?'喜歡的照片':'你的照片';
   if(zoneBusy[which]){
     el.innerHTML=`<span class="hb-thumb hb-thumb--busy">${SPIN_STAR}</span><span class="hb-drop__body"><span class="hb-drop__no">${no}</span><span class="hb-drop__title">${which==='ref'?'正在摘下 5 個代表色…':'正在讀取照片…'}</span>${which==='ref'?'<span class="hb-pickdots hb-pickdots--wait"><i></i><i></i><i></i><i></i><i></i></span>':''}</span>`;
@@ -2121,7 +2248,8 @@ function toneSource(){
 function railArt(c){return `<svg class="tt-glow" width="78" height="64" viewBox="0 0 78 64"><defs><linearGradient id="rsPlanet" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c[1]||c[0]}"/><stop offset="1" stop-color="${c[0]}"/></linearGradient></defs><ellipse cx="32" cy="36" rx="28" ry="9" fill="none" stroke="${c[2]||'#EDEDED'}" stroke-width="2" transform="rotate(-22 32 36)"/><circle cx="32" cy="36" r="13" fill="url(#rsPlanet)"/><path class="tt-twinkle" d="M66 4C66.6 10 69 12.4 75 13C69 13.6 66.6 16 66 22C65.4 16 63 13.6 57 13C63 12.4 65.4 10 66 4Z" fill="${c[2]||'#EDEDED'}"/><circle cx="8" cy="58" r="2" fill="${c[1]||c[0]}"/></svg>`;}
 function renderTone(){
   const pal=tonePal();if(!pal.length)return;
-  $('refSw').innerHTML=pal.map(p=>`<button type="button" class="tt-swatch" style="--sw:${p.hex};--sw-ink:${inkFor(p.hex)}" data-hex="${p.hex}" title="複製色碼 ${p.hex.toUpperCase()}"><span><span class="tt-swatch__role">${p.role}</span><span class="tt-swatch__hex">${p.hex.toUpperCase()}</span></span>${p.pct!=null?`<span class="tt-swatch__pct">${Math.round(p.pct*100)}%</span>`:''}</button>`).join('');
+  $('toneTitle').textContent=presetName;$('toneSheetSrc').textContent=toneSource();
+  $('toneSw').innerHTML=$('refSw').innerHTML=pal.map(p=>`<button type="button" class="tt-swatch" style="--sw:${p.hex};--sw-ink:${inkFor(p.hex)}" data-hex="${p.hex}" title="複製色碼 ${p.hex.toUpperCase()}"><span><span class="tt-swatch__role">${p.role}</span><span class="tt-swatch__hex">${p.hex.toUpperCase()}</span></span>${p.pct!=null?`<span class="tt-swatch__pct">${Math.round(p.pct*100)}%</span>`:''}</button>`).join('');
   $('miniDots').innerHTML=pal.map(p=>`<i style="background:${p.hex}" title="${p.role} ${p.hex.toUpperCase()}"></i>`).join('');
   $('toneDots').innerHTML=pal.map(p=>`<i style="background:${p.hex}" title="${p.role} ${p.hex.toUpperCase()}"></i>`).join('');
   $('toneSrc').textContent=toneSource();
@@ -2130,7 +2258,7 @@ function renderTone(){
   $('tabRef').disabled=!(pick&&pick.kind==='photo');
   renderMeta();renderHints();
 }
-$('refSw').onclick=e=>{const b=e.target.closest('[data-hex]');if(b)copy(b.dataset.hex);};
+$('refSw').onclick=$('toneSw').onclick=e=>{const b=e.target.closest('[data-hex]');if(b)copy(b.dataset.hex);};
 function renderMeta(){
   sizeName();
   const d=Math.round(state.blend);$('miniPct').textContent=d+'%';$('miniName').textContent=presetName;
@@ -2138,8 +2266,9 @@ function renderMeta(){
   if(document.body.classList.contains('adj')&&mode!==2)c='調整會即時顯示在照片上';
   else if(mode===2)c='拖曳中間的分界線比較 · 左：套用後　右：原圖';
   else if(mode===3&&ref)c=(ref.file||ref.name)+' · 參考照片';
-  else if(t)c=`${t.file||t.name} · ${t.ow} × ${t.oh} · AFTER · ${d}%`;
-  $('caption').textContent=c;
+  else if(t)c=phoneMQ.matches?`${t.file||t.name} · ${d}%`:`${t.file||t.name} · ${t.ow} × ${t.oh} · AFTER · ${d}%`;
+  if(mode===2&&phoneMQ.matches)c='拖曳分界線比較，左：套用後，右：原圖';
+  $('caption').textContent=c;$('holdHint').hidden=mode!==0;
   const g=document.querySelector('#brandLogo .hb-star-g');
   if(g){const k=d/100;g.style.transform=`scale(${.55+.45*k})`;g.style.opacity=.35+.65*k;}
 }
@@ -2182,9 +2311,10 @@ document.querySelectorAll('.hb-reset[data-reset]').forEach(b=>b.onclick=e=>{e.pr
 $('resetAll').onclick=()=>{['light','color','hsl','wheels','fx'].forEach(resetGroup);syncUI();changed();commit();};
 let drawerAnim=null;
 function setDrawer(open){
-  if(open)closeShare();
+  if(open){closeShare();closeTone();}
   const d=$('drawer'),B=document.body,was=B.classList.contains('adj');
-  const phone=phoneMQ.matches,still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const phone=phoneMQ.matches;if(open&&phone&&mode!==0&&!showing)setMode(0);
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const KF=phone?[{transform:'translateY(100%)'},{transform:'none'}]
                 :[{flexBasis:'0px',marginLeft:'-24px',opacity:0,transform:'translateX(40px)'},{flexBasis:'340px',marginLeft:'0px',opacity:1,transform:'none'}];
   const done=()=>{$('drawerBtn').setAttribute('aria-pressed',open?'true':'false');$('drawerBtn').classList.toggle('on',open);renderSums();renderMeta();requestAnimationFrame(()=>{fit();request();});};
@@ -2202,10 +2332,18 @@ function setDrawer(open){
 }
 $('drawerBtn').onclick=()=>setDrawer(!document.body.classList.contains('adj'));
 /* ---- 手機版：按鈕搬到底部面板、分組分頁 ---- */
-const phoneMQ=matchMedia('(max-width:760px)');
 function placeForPhone(){
-  if(phoneMQ.matches){$('mBtns').append($('drawerBtn'),$('exportOne'));}
-  else{document.querySelector('.hb-acts').insertBefore($('drawerBtn'),$('shareBtn'));document.querySelector('.hb-cap').append($('exportOne'));}
+  const acts=document.querySelector('.hb-acts');
+  if(phoneMQ.matches){
+    $('mBtns').append($('reshuffle2'),$('drawerBtn'),$('exportOne'));
+    acts.prepend($('backBtn'));
+    document.querySelector('.hb-panel__ft').append($('adjDone'));
+  }else{
+    acts.insertBefore($('drawerBtn'),$('shareBtn'));document.querySelector('.hb-cap').append($('exportOne'));
+    document.querySelector('.hb-density__btns').append($('reshuffle2'),$('backBtn'));
+    document.querySelector('.hb-panel__hd').append($('adjDone'));closeTone();
+  }
+  renderMeta();fitS1Soon();
   requestAnimationFrame(()=>{fit();request();});
 }
 phoneMQ.addEventListener('change',placeForPhone);placeForPhone();
@@ -2227,6 +2365,42 @@ function openShare(tab){
   shareReturn=document.activeElement;$('shareModal').hidden=false;setShareTab(tab||'share');
   $(tab==='dl'?'tabDl':'tabShare').focus();
 }
+/* ---- 手機版：代表色面板、面板手勢、按住看原圖 ---- */
+let toneReturn=null;
+function openTone(){if(showing||!cur())return;renderTone();toneReturn=document.activeElement;$('toneSheet').hidden=false;$('toneClose').focus();}
+function closeTone(){if($('toneSheet').hidden)return;$('toneSheet').hidden=true;if(toneReturn&&toneReturn.focus)toneReturn.focus();}
+$('toneDots').onclick=openTone;$('toneClose').onclick=closeTone;
+$('toneSheet').addEventListener('click',e=>{if(e.target===$('toneSheet'))closeTone();});
+$('toneSheet').addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();closeTone();}trapTab($('toneSheet'),e);});
+// 拉動面板上緣的把手：往下拉關閉、往上拉打開
+function gripDrag(panel,{down,up}){
+  const g=panel.querySelector('.hb-grip');let id=null,y0=0,t0=0,dy=0;
+  const end=ok=>{if(id===null)return;id=null;const v=dy/Math.max(1,performance.now()-t0);panel.style.transform='';
+    if(!ok)return;if(down&&(dy>70||(dy>16&&v>.5)))down();else if(up&&(dy<-40||(dy<-16&&v<-.5)))up();};
+  g.addEventListener('pointerdown',e=>{if(id!==null||!phoneMQ.matches)return;id=e.pointerId;y0=e.clientY;t0=performance.now();dy=0;g.setPointerCapture(id);});
+  g.addEventListener('pointermove',e=>{if(e.pointerId!==id)return;dy=e.clientY-y0;panel.style.transform=`translateY(${down&&dy>0?dy:dy*.15}px)`;});
+  g.addEventListener('pointerup',e=>{if(e.pointerId===id)end(true);});
+  g.addEventListener('pointercancel',e=>{if(e.pointerId===id)end(false);});
+}
+gripDrag($('densityPanel'),{up:()=>setDrawer(true)});
+gripDrag($('drawer'),{down:()=>setDrawer(false)});
+gripDrag($('shareModal').querySelector('.hb-dialog'),{down:closeShare});
+gripDrag($('toneSheet').querySelector('.hb-dialog'),{down:closeTone});
+// 觸控按住照片：顯示原圖，放開回到結果
+{let hold=0;
+  const off=()=>{clearTimeout(hold);hold=0;if(holdB){holdB=false;request();}};
+  cv.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'||mode!==0||showing||picking||!cur())return;clearTimeout(hold);hold=setTimeout(()=>{holdB=true;request();},140);});
+  ['pointerup','pointercancel','lostpointercapture','pointerleave'].forEach(t=>cv.addEventListener(t,off));
+  addEventListener('blur',off);
+  cv.addEventListener('contextmenu',e=>{if(phoneMQ.matches)e.preventDefault();});}
+// 拖滑桿時，其他項目變淡
+{const D=$('drawer'),stop=()=>{D.classList.remove('sliding');D.querySelectorAll('.now').forEach(x=>x.classList.remove('now'));};
+  D.addEventListener('pointerdown',e=>{if(e.target.type!=='range')return;stop();const row=e.target.closest('.wheels>div,.sl');if(row)row.classList.add('now');D.classList.add('sliding');});
+  ['pointerup','pointercancel'].forEach(t=>addEventListener(t,stop));}
+function trapTab(m,e){
+  if(e.key!=='Tab')return;const f=[...m.querySelectorAll('button,input,[tabindex]')].filter(x=>!x.closest('[hidden]')&&x.tabIndex>=0);const a=f[0],z=f[f.length-1];
+  if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus();}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus();}
+}
 function closeShare(){if($('shareModal').hidden)return;$('shareModal').hidden=true;if(shareReturn&&shareReturn.focus)shareReturn.focus();}
 function setShareTab(t){
   shareTab=t;
@@ -2238,8 +2412,7 @@ $('shareClose').onclick=closeShare;
 $('shareModal').addEventListener('keydown',e=>{
   if(e.key==='Escape'){e.stopPropagation();closeShare();}
   if((e.key==='ArrowRight'||e.key==='ArrowLeft')&&e.target.matches('[role=tab]')){const t=shareTab==='share'?'dl':'share';setShareTab(t);$(t==='dl'?'tabDl':'tabShare').focus();}
-  if(e.key==='Tab'){const f=[...$('shareModal').querySelectorAll('button,input,[tabindex]')].filter(x=>!x.closest('[hidden]')&&x.tabIndex>=0);const a=f[0],z=f[f.length-1];
-    if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus();}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus();}}
+  trapTab($('shareModal'),e);
 });
 $('shareBtn').onclick=()=>openShare('share');
 $('exportOne').onclick=()=>openShare('dl');
@@ -2252,13 +2425,31 @@ function prepDownload(){
   $('dlName').value=`${safeName(t.name)}_${safeName(presetName)}.${dlFmt()==='jpeg'?'jpg':'png'}`;
 }
 document.querySelectorAll('input[name=dlFmt]').forEach(r=>r.onchange=()=>{$('dlName').value=$('dlName').value.replace(/\.(jpe?g|png)$/i,'')+(dlFmt()==='jpeg'?'.jpg':'.png');});
-async function exportImg(img){
-  const fmt=dlFmt();const c=renderFull(img);
-  const blob=await new Promise(r=>c.toBlob(r,'image/'+fmt,.92));
-  let name=safeName($('dlName').value);if(!/\.(jpe?g|png)$/i.test(name))name+=fmt==='jpeg'?'.jpg':'.png';
-  download(blob,name);request();
-}
-$('dlGo').onclick=async()=>{const t=cur();if(!t)return;await exportImg(t);toast(`已下載 ${t.w} × ${t.h}`);};
+// iPhone／iPad 的一般下載只會存進「檔案」，改用系統的分享選單才能存進相簿
+const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(/Mac/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
+let dlReady=null; // 已經算好、等使用者再按一次的照片
+if(IOS)$('dlNote').textContent='在選單裡選「儲存影像」，就會存進相簿。';
+$('dlGo').onclick=async()=>{
+  const t=cur(),b=$('dlGo');if(!t||b.getAttribute('aria-busy'))return;
+  const fmt=dlFmt();let name=safeName($('dlName').value);if(!/\.(jpe?g|png)$/i.test(name))name+=fmt==='jpeg'?'.jpg':'.png';
+  const key=JSON.stringify([fmt,name,state,t.ow,t.oh,t.name]);
+  b.setAttribute('aria-busy','true');
+  try{
+    let file=dlReady&&dlReady.key===key&&dlReady.img===t?dlReady.file:null;
+    if(!file){
+      const blob=await new Promise(r=>renderFull(t).toBlob(r,'image/'+fmt,.92));request();
+      if(!blob){toast('照片太大，這台裝置沒辦法輸出');return;}
+      file=new File([blob],name,{type:'image/'+fmt});
+    }
+    if(IOS&&navigator.canShare&&navigator.canShare({files:[file]})){
+      try{await navigator.share({files:[file]});dlReady=null;}
+      catch(e){
+        if(e.name==='NotAllowedError'){dlReady={key,img:t,file};toast('照片準備好了，再按一次就能儲存');}
+        else if(e.name!=='AbortError'){download(file,name);}
+      }
+    }else{download(file,name);toast(`已下載 ${t.w} × ${t.h}`);}
+  }finally{b.removeAttribute('aria-busy');}
+};
 /* 風格卡：1080 × 1350 */
 async function drawStyleCard(cv2){
   try{await Promise.all(['900 96px "Noto Sans TC"','700 40px "Space Grotesk"','400 28px "JetBrains Mono"'].map(f=>document.fonts.load(f)));}catch(e){}
