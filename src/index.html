@@ -185,9 +185,6 @@ select option{background:#222;color:#fff}
 /* #23 檢視切換的墨水轉場 */
 .inkcover{position:fixed;z-index:2;pointer-events:none;border-radius:16px}
 /* #04 開場快切 */
-#intro{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;background:#0d0d0f;transition:opacity .35s}
-#intro .word{font:800 clamp(40px,8vw,92px)/1 var(--round);letter-spacing:-.05em;padding:.12em .42em .2em;border-radius:999px}
-#intro.out{opacity:0}
 
 /* ===== v3.1：中性背景、放寬間距、收斂圓角 ===== */
 :root{--bg:#1c1c1e;--panel:#141416;--panel2:#202023;--line:rgba(255,255,255,.09);--r:6px}
@@ -251,7 +248,6 @@ select{border-radius:var(--r);padding:6px 10px;background:var(--panel2)}
 .chip.cur .dots{box-shadow:0 0 0 2px var(--panel),0 0 0 4px var(--acc)}
 .chip.cur .nm{color:var(--txt);font-weight:700}
 .chip .del{top:-6px;right:-6px;border-radius:50%}
-#intro .word{border-radius:8px}
 
 /* v3.2 抽屜分組 */
 .grp{border-top:1px solid var(--line)}
@@ -318,16 +314,7 @@ select{border:1px solid var(--outline);border-radius:var(--radius-pill);backgrou
 .toast{border-radius:var(--radius-pill);background:var(--glass);border:1px solid var(--glass-edge)}
 .inkcover{z-index:5}
 /* 開場：標誌星球淡入、光環劃過、小星閃一下，再展開字樣（1.2s） */
-#intro{background:var(--canvas);gap:18px}
-#intro .tt-logo{width:104px;height:80px;animation:hb-in .5s ease-out both}
-#intro .tt-logo .hb-ring{stroke-dasharray:40;stroke-dashoffset:40;animation:hb-ring .45s .3s ease-out forwards}
-#intro .tt-logo .hb-star-g{transform-box:fill-box;transform-origin:center;animation:hb-star .4s .7s ease-out both}
 .hb-star-g{transform-box:fill-box;transform-origin:center;transition:transform 150ms ease-out,opacity 150ms ease-out}
-#intro .word{font:700 clamp(40px,7vw,80px)/1 var(--font-display);letter-spacing:-.04em;padding:0;color:var(--text);clip-path:inset(0 100% 0 0);animation:hb-word .5s .7s ease-out forwards}
-@keyframes hb-in{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}
-@keyframes hb-ring{to{stroke-dashoffset:0}}
-@keyframes hb-star{0%{transform:scale(0);opacity:0}60%{transform:scale(1.3);opacity:1}100%{transform:scale(1)}}
-@keyframes hb-word{to{clip-path:inset(0 0 0 0)}}
 @media (max-width:900px),(max-width:960px) and (max-height:500px){
   #shell{inset:var(--space-14) 0 0 0;border-radius:var(--radius-shell) var(--radius-shell) 0 0}
   #shell .topbar{padding:0 20px}
@@ -337,6 +324,52 @@ select{border:1px solid var(--outline);border-radius:var(--radius-pill);backgrou
   .go{padding:0 18px;font-size:15px}
   #shell .drawer{left:12px;right:12px;width:auto;top:auto;height:55vh}
 }
+/* 開場字母動畫：nebula 的 n 向左複製，左邊拉成 h、右邊轉成 u，組成 huebula；星球出現後換四組配色，結束淡出到首頁 */
+@property --ip0{syntax:'<color>';inherits:true;initial-value:#6755A0}
+@property --ip1{syntax:'<color>';inherits:true;initial-value:#E992C5}
+@property --ip2{syntax:'<color>';inherits:true;initial-value:#51AAC1}
+@property --ip3{syntax:'<color>';inherits:true;initial-value:#FFC200}
+@property --it1{syntax:'<color>';inherits:true;initial-value:#EDEDED}
+@property --it2{syntax:'<color>';inherits:true;initial-value:#EDEDED}
+@property --it3{syntax:'<color>';inherits:true;initial-value:#EDEDED}
+@property --ib1{syntax:'<color>';inherits:true;initial-value:#2B5284}
+@property --ib2{syntax:'<color>';inherits:true;initial-value:#6755A0}
+@property --ib3{syntax:'<color>';inherits:true;initial-value:#E992C5}
+@property --ib4{syntax:'<color>';inherits:true;initial-value:#51AAC1}
+@property --ib5{syntax:'<color>';inherits:true;initial-value:#1C1DAB}
+@property --ib6{syntax:'<color>';inherits:true;initial-value:#FFC200}
+#intro{position:fixed;inset:0;z-index:90;overflow:hidden;background:#1E2328;color:#EDEDED;cursor:pointer;--ct:260ms;
+  transition-timing-function:ease-in-out;
+  transition-property:--ip0,--ip1,--ip2,--ip3,--it1,--it2,--it3,--ib1,--ib2,--ib3,--ib4,--ib5,--ib6,opacity;
+  transition-duration:var(--ct),var(--ct),var(--ct),var(--ct),var(--ct),var(--ct),var(--ct),
+    calc(var(--ct)*1.5),calc(var(--ct)*1.5),calc(var(--ct)*1.5),calc(var(--ct)*1.5),calc(var(--ct)*1.5),calc(var(--ct)*1.5),var(--fade,450ms)}
+#intro.ix-out{opacity:0;pointer-events:none}
+.ix-hero{transition:transform var(--fade,450ms) cubic-bezier(.4,0,1,1)}#intro.ix-out .ix-hero{transform:scale(.94)}
+.ix-mesh{position:absolute;inset:0;overflow:hidden}
+.ix-mesh i{position:absolute;width:52vmax;height:52vmax;border-radius:50%;filter:blur(90px);opacity:.7;animation:ix-drift var(--d) ease-in-out infinite alternate}
+.ix-mesh i:nth-child(1){background:var(--ib1);left:-14vmax;top:-18vmax;--d:13s}
+.ix-mesh i:nth-child(2){background:var(--ib2);right:-16vmax;top:-10vmax;--d:11s}
+.ix-mesh i:nth-child(3){background:var(--ib3);left:30%;bottom:-34vmax;--d:15s;opacity:.4}
+.ix-mesh i:nth-child(4){background:var(--ib4);right:-20vmax;bottom:-20vmax;--d:9s;opacity:.45}
+.ix-mesh i:nth-child(5){background:var(--ib5);left:-18vmax;bottom:-26vmax;--d:12s}
+.ix-mesh i:nth-child(6){background:var(--ib6);left:46%;top:-38vmax;--d:14s;opacity:.18}
+.ix-mesh::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 55% at 50% 48%,rgba(18,18,24,.6),rgba(18,18,24,.2) 70%,transparent)}
+@keyframes ix-drift{to{transform:translate(6vmax,4vmax) scale(1.08)}}
+.ix-hero{position:absolute;inset:0;display:grid;place-items:center;padding:24px 16px}
+#ixStage{position:relative;margin:0;width:100%;height:1.3em;font:700 clamp(60px,15vw,190px)/1.3 "Space Grotesk",sans-serif;letter-spacing:-.04em;visibility:hidden}
+#intro.ix-go #ixStage{visibility:visible}
+.ix-row{position:absolute;inset:0;text-align:center;white-space:nowrap;line-height:inherit}
+.ix-measure{visibility:hidden!important}
+.ix-probe{display:inline-block;width:0;height:0;vertical-align:baseline}
+.ix-mark{display:inline-block;width:.86em;height:.86em;margin-right:.18em;vertical-align:-.1em}
+.ix-mark svg{display:block;width:100%;height:100%;overflow:visible}
+.ix-hue{background:linear-gradient(100deg,var(--it1),var(--it2) 50%,var(--it3));-webkit-background-clip:text;background-clip:text;color:transparent}
+.ix-L{position:absolute;top:0;left:0;line-height:inherit;will-change:transform,opacity}
+.ix-L>b{display:block;font-weight:inherit;transform-origin:var(--ox) var(--oy)}
+.ix-ext{position:absolute;background:#EDEDED;transform-origin:50% 100%;transform:scaleY(0)}
+#ixSkip{position:absolute;right:24px;bottom:max(24px,env(safe-area-inset-bottom));font:600 14px/1 var(--font-sans,"Noto Sans TC",sans-serif);color:#EDEDED;background:rgba(18,18,24,.5);border:1px solid rgba(255,255,255,.55);border-radius:999px;min-height:44px;padding:0 20px;cursor:pointer}
+#ixSkip:hover{background:rgba(255,255,255,.1)}
+#ixSkip:focus-visible{outline:2px solid #EDEDED;outline-offset:3px}
 @media (prefers-reduced-motion: reduce){.go{animation:none}#intro{display:none}}
 /* ===== 例外狀態 ===== */
 body.dragging .hb-drop{border-color:rgba(255,255,255,.5)}
@@ -833,7 +866,16 @@ body.at-s1 #work{display:none}
 </style>
 </head>
 <body class="at-s1">
-<div id="intro"><span id="introLogo"></span><div class="word">huebula</div></div>
+<div id="intro" aria-hidden="true">
+  <div class="ix-mesh"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="ix-hero"><div id="ixStage">
+    <span class="ix-row ix-measure" id="ixA"><span class="ix-probe"></span>nebula</span>
+    <span class="ix-row ix-measure" id="ixB"><span class="ix-probe"></span>huebula</span>
+    <span class="ix-row" id="ixFinal"><span class="ix-mark" id="ixMark"><svg viewBox="0 0 32 32"><defs><radialGradient id="ixg1" cx=".25" cy=".3" r=".6"><stop offset="0" style="stop-color:var(--ip1)"/><stop offset="1" style="stop-color:var(--ip1);stop-opacity:0"/></radialGradient><radialGradient id="ixg2" cx=".8" cy=".35" r=".6"><stop offset="0" style="stop-color:var(--ip2)"/><stop offset="1" style="stop-color:var(--ip2);stop-opacity:0"/></radialGradient><radialGradient id="ixg3" cx=".5" cy=".9" r=".55"><stop offset="0" style="stop-color:var(--ip3)"/><stop offset="1" style="stop-color:var(--ip3);stop-opacity:0"/></radialGradient><clipPath id="ixgc"><circle cx="16" cy="16" r="10"/></clipPath></defs><g clip-path="url(#ixgc)"><rect x="6" y="6" width="20" height="20" style="fill:var(--ip0)"/><rect x="6" y="6" width="20" height="20" fill="url(#ixg1)"/><rect x="6" y="6" width="20" height="20" fill="url(#ixg2)"/><rect x="6" y="6" width="20" height="20" fill="url(#ixg3)"/></g><path d="M1 16A15 4.6 0 0 0 31 16" transform="rotate(-22 16 16)" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><path d="M12 0C12.8 7 17 11.2 24 12C17 12.8 12.8 17 12 24C11.2 17 7 12.8 0 12C7 11.2 11.2 7 12 0Z" transform="translate(23.5 -.5) scale(.36)" fill="#fff"/></svg></span><span class="ix-hue">hue</span>bula</span>
+    <span id="ixAnim"></span>
+  </div></div>
+  <button type="button" id="ixSkip">略過</button>
+</div>
 <div class="tt tt-mesh" id="bg"><div class="tt-mesh__blobs" id="blobs"></div></div>
 <div class="tt tt-glass" id="shell">
 <section class="hb-s1" id="s1" aria-label="選擇圖片">
@@ -2876,10 +2918,208 @@ renderS1();
 commit();
 fit();request();
 (function intro(){
+  // 開場字母動畫（原型：project-files/intro-animation/huebula-intro.html，動態、時間、配色照原型）
+  // 略過：按鈕、點擊或 Esc；減少動態、#nointro 或字體載不到時直接進首頁
   const el=$('intro');
   if(matchMedia('(prefers-reduced-motion: reduce)').matches||location.hash.includes('nointro')){el.remove();return;}
-  $('introLogo').innerHTML=logoSVG(LOGO_DEFAULT);
-  setTimeout(()=>{el.classList.add('out');setTimeout(()=>el.remove(),380);},1500);
+  const $i=id=>document.getElementById(id);
+  const stage=$i('ixStage'),anim=$i('ixAnim'),fin=$i('ixFinal'),mark=$i('ixMark');
+  // 色票順序：主色、輔色、亮部、暗部、點綴
+  const PALETTES = [
+    {name: '咖啡館', c: ['#8A5A3C', '#C89B6D', '#F1E3CF', '#2E1F18', '#D9A441']},
+    {name: '海邊晴天', c: ['#1F7FA6', '#63C1D6', '#EAF6F4', '#0E3047', '#F2A65A']},
+    {name: '城市夜景', c: ['#3B2F8F', '#E0559A', '#F7D9F0', '#120F2A', '#3FD6D9']},
+    {name: '森林步道', c: ['#3E7A4C', '#8DB860', '#DCE9B5', '#18291E', '#E3B23C']},
+    {name: '櫻花季', c: ['#E58FA6', '#B95C7A', '#FBE6EB', '#4A2633', '#8FB8A3']},
+    {name: '沙漠黃昏', c: ['#D9834F', '#B5483A', '#F5D7A8', '#3F231C', '#7FA7C2']},
+    {name: '薰衣草田', c: ['#8C7FD6', '#C2B1F0', '#F1ECFB', '#2F2752', '#E9A97C']},
+    {name: '雪地早晨', c: ['#7FB3D9', '#4D78A8', '#F0F6FA', '#1C2C42', '#E7B8D4']},
+    {name: '老照片', c: ['#A8895E', '#D3BC8E', '#F3E8D2', '#3A3025', '#8E5B45']},
+    {name: '檸檬汽水', c: ['#E8CB2E', '#8CC152', '#FFF5C2', '#2C3A1B', '#F0703A']}
+  ];
+  const DEFAULT = {planet: ['#6755A0', '#E992C5', '#51AAC1', '#FFC200'], text: ['#EDEDED', '#EDEDED', '#EDEDED'], mesh: ['#2B5284', '#6755A0', '#E992C5', '#51AAC1', '#1C1DAB', '#FFC200']};
+
+  const lum = hex => { const n = parseInt(hex.slice(1), 16); return .2126 * (n >> 16) + .7152 * (n >> 8 & 255) + .0722 * (n & 255); };
+  const hsl = hex => {
+    const n = parseInt(hex.slice(1), 16), r = (n >> 16) / 255, g = (n >> 8 & 255) / 255, b = (n & 255) / 255;
+    const mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn, l = (mx + mn) / 2;
+    const s = d ? d / (1 - Math.abs(2 * l - 1)) : 0;
+    let h = 0;
+    if (d) h = mx === r ? ((g - b) / d + 6) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4;
+    return {h: h * 60, s, l};
+  };
+  function themeOf(p){
+    const [main, sub, light, dark, acc] = p.c;
+    // hue 用夠亮的顏色裡最鮮豔的三色：深色背景上讀得到，換色也看得出來
+    const ok = p.c.filter(c => lum(c) > 140).sort((a, b) => hsl(b).s - hsl(a).s);
+    const pick = [...ok, ...[...p.c].sort((a, b) => lum(b) - lum(a))].slice(0, 3);
+    return {planet: [main, sub, light, acc], text: [pick[0], pick[1], pick[2]], mesh: [main, sub, light, acc, dark, acc]};
+  }
+  // 挑色票時讓相鄰兩組的主色色相差得夠遠，換色才明顯
+  function pickSets(n){
+    const pool = shuffle(PALETTES), out = [pool.shift()];
+    const dist = (a, b) => { const d = Math.abs(hsl(a.c[0]).h - hsl(b.c[0]).h) % 360; return Math.min(d, 360 - d); };
+    while (out.length < n && pool.length){
+      const i = pool.findIndex(p => dist(p, out[out.length - 1]) >= 70);
+      out.push(pool.splice(i < 0 ? 0 : i, 1)[0]);
+    }
+    return out;
+  }
+  function setTheme(t){
+    t.planet.forEach((c, i) => el.style.setProperty('--ip' + i, c));
+    t.text.forEach((c, i) => el.style.setProperty('--it' + (i + 1), c));
+    t.mesh.forEach((c, i) => el.style.setProperty('--ib' + (i + 1), c));
+  }
+  const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+  // 每個字元在排版中的起點（保留字距調整）
+  function origins(row){
+    const sr = stage.getBoundingClientRect(), out = [];
+    for (const node of row.childNodes){
+      if (node.nodeType !== 3) continue;
+      const r = document.createRange();
+      for (let i = 0; i < node.length; i++){
+        r.setStart(node, i); r.setEnd(node, i + 1);
+        out.push({ch: node.data[i], x: r.getBoundingClientRect().left - sr.left});
+      }
+    }
+    return out;
+  }
+
+  // 用 canvas 量字形的墨跡範圍與 n 的豎線寬度
+  function glyphs(fs){
+    const c = document.createElement('canvas'), g = c.getContext('2d');
+    const font = `700 ${fs}px "Space Grotesk"`;
+    g.font = font;
+    const m = ch => { const t = g.measureText(ch); return {l: -t.actualBoundingBoxLeft, r: t.actualBoundingBoxRight, a: t.actualBoundingBoxAscent}; };
+    const n = m('n'), h = m('h'), u = m('u');
+    const pad = Math.ceil(fs * .2), base = Math.ceil(fs * 1.1);
+    c.width = Math.ceil(fs * 1.2); c.height = Math.ceil(fs * 1.3);
+    g.font = font; g.fillStyle = '#000'; g.fillText('n', pad, base);
+    const y = Math.round(base - n.a * .3), row = g.getImageData(0, y, c.width, 1).data;
+    let s = -1, e = -1;
+    for (let x = 0; x < c.width; x++){
+      const on = row[x * 4 + 3] > 127;
+      if (on && s < 0) s = x;
+      if (!on && s >= 0){ e = x; break; }
+    }
+    return {n, h, u, stemL: s - pad, stemW: e - s};
+  }
+
+
+  // 時間軸（毫秒）
+  // 複製、拉成 h、轉成 u 同時開始，中間不停頓
+  const T = {copy: 250, copyDur: 700, morph: 250, rotDur: 760, extDur: 700, swap: 1080, planet: 1120, step: 700, sets: 4};
+  T.colors = T.planet;  // 星球一出現就開始換色
+  T.settle = T.colors + T.step * T.sets; T.total = T.settle + 800;
+  const PHASES = [0, T.planet, T.settle];
+  const OUT = 'cubic-bezier(.16,1,.3,1)', BACK = 'cubic-bezier(.34,1.56,.64,1)', STRETCH = 'cubic-bezier(.3,1.45,.5,1)';
+
+
+  let anims=[],raf=0,clock=null,picks=[],shown=-2,ended=false;
+  const add=(t,kf,o)=>{const a=t.animate(kf,Object.assign({fill:'both'},o));anims.push(a);return a;};
+  function build(){
+    const fs = parseFloat(getComputedStyle(stage).fontSize);
+    const sr = stage.getBoundingClientRect();
+    const base = $i('ixA').querySelector('.ix-probe').getBoundingClientRect().top - sr.top;
+    const A = origins($i('ixA')), B = origins($i('ixB')), G = glyphs(fs);
+    const mk = ch => {
+      const el = document.createElement('span');
+      el.className = 'ix-L'; el.style.left = A[0].x + 'px';
+      el.innerHTML = '<b>' + ch + '</b>';
+      anim.appendChild(el);
+      return el;
+    };
+    // 原本的 n 會轉成 u；向左複製出的 n 會拉成 h
+    const nx = A[0].x, cx = (G.n.l + G.n.r) / 2, cy = base - G.n.a / 2;
+    const nh = mk('n'), nu = mk('n');
+    nu.firstChild.style.setProperty('--ox', cx + 'px'); nu.firstChild.style.setProperty('--oy', cy + 'px');
+    const ext = document.createElement('i');
+    ext.className = 'ix-ext';
+    const top = base - G.h.a, bottom = base - G.n.a * .7;
+    Object.assign(ext.style, {left: G.stemL + 'px', width: G.stemW + 'px', top: top + 'px', height: (bottom - top) + 'px'});
+    nh.appendChild(ext);
+    const rest = A.slice(1).map((o, i) => { const el = mk(o.ch); el.style.left = o.x + 'px'; return {el, dx: B[i + 2].x - o.x}; });
+    // 終點
+    const dxH = (B[0].x + G.h.l) - (nx + G.stemL);
+    const dxU = (B[1].x + (G.u.l + G.u.r) / 2) - (nx + cx);
+    const dyU = (base - G.u.a / 2) - cy;
+    // 換成真文字後，整列先對齊沒有星球時的位置，星球出現時再滑回
+    const hueLeft = fin.querySelector('.ix-hue').getBoundingClientRect().left - sr.left;
+    const offB = B[0].x - hueLeft;
+    return {nh, nu, ext, rest, dxH, dxU, dyU, offB};
+  }
+
+
+  function play(){
+    el.style.setProperty('--ct', '0ms'); setTheme(DEFAULT);
+    requestAnimationFrame(() => el.style.setProperty('--ct', '260ms'));
+    picks = pickSets(T.sets); shown = -2;
+    const s = build();
+
+    // nebula 一開始就在畫面上；複製出來的 n 先藏在原本的 n 底下
+    add(s.nh, [{opacity: 0}, {opacity: 0, offset: .999}, {opacity: 1}], {duration: T.copy});
+
+    // 1 n 向左複製：複製的往左滑到 h 的位置，原本的 n 和 ebula 一起往右挪到定位
+    add(s.nh, [{transform: 'translateX(0)'}, {transform: `translateX(${s.dxH}px)`}], {duration: T.copyDur, delay: T.copy, easing: OUT, composite: 'add'});
+    add(s.nu, [{transform: 'translate(0,0)'}, {transform: `translate(${s.dxU}px,${s.dyU}px)`}], {duration: T.copyDur, delay: T.copy, easing: OUT, composite: 'add'});
+    s.rest.forEach(r => add(r.el, [{transform: 'translateX(0)'}, {transform: `translateX(${r.dx}px)`}], {duration: T.copyDur, delay: T.copy, easing: OUT, composite: 'add'}));
+
+    // 2 同時：左邊拉成 h、右邊轉成 u
+    add(s.nu.firstChild, [{transform: 'rotate(0deg)'}, {transform: 'rotate(180deg)'}], {duration: T.rotDur, delay: T.morph, easing: BACK});
+    add(s.ext, [{transform: 'scaleY(0)'}, {transform: 'scaleY(1)'}], {duration: T.extDur, delay: T.morph, easing: STRETCH});
+
+    // 換成真正的文字（位置完全重合，看不出切換）
+    add(anim, [{opacity: 1}, {opacity: 0}], {duration: 1, delay: T.swap});
+    add(fin, [{opacity: 0}, {opacity: 1}], {duration: 1, delay: T.swap});
+
+    // 3 星球出現，字樣往右讓位，同時開始換色
+    add(fin, [{transform: `translateX(${s.offB}px)`}, {transform: 'translateX(0)'}], {duration: 700, delay: T.planet, easing: OUT});
+    add(mark, [
+      {opacity: 0, transform: 'scale(.2) rotate(-120deg)'},
+      {opacity: 1, transform: 'scale(1) rotate(0deg)'}
+    ], {duration: 800, delay: T.planet + 60, easing: BACK});
+
+    clock = add(el, [{}, {}], {duration: T.total, fill: 'none'});
+    clock.onfinish = done;
+    tick();
+  }
+
+
+  function tick(){
+    if (!clock) return;
+    const t = clock.currentTime ?? T.total;
+    // 換色：第幾組色票（-1 表示預設配色）
+    const idx = t >= T.colors && t < T.settle ? Math.floor((t - T.colors) / T.step) : -1;
+    if (idx !== shown){
+      shown = idx;
+      setTheme(idx >= 0 ? themeOf(picks[idx]) : DEFAULT);
+    }
+    raf = requestAnimationFrame(tick);
+  }
+
+  // 結束：整個開場淡出，首頁已經在底下排好，不會跳動
+  function finish(fade){
+    if(ended)return;ended=true;
+    cancelAnimationFrame(raf);clock=null;
+    removeEventListener('keydown',onKey,true);removeEventListener('resize',onResize);
+    el.style.setProperty('--fade',fade+'ms');el.classList.add('ix-out');
+    setTimeout(()=>{anims.forEach(a=>a.cancel());el.remove();},fade+60);
+  }
+  function done(){finish(450);}
+  const onKey=e=>{if(e.key==='Escape'){e.stopPropagation();finish(220);}};
+  const onResize=()=>finish(220);
+  addEventListener('keydown',onKey,true);
+  el.addEventListener('click',()=>finish(220));
+  // 字體還沒好就量會跑掉：最多等 1.5 秒，還是沒有 Space Grotesk 就直接進首頁
+  const font='700 100px "Space Grotesk"';
+  Promise.race([document.fonts.load(font,'nebula'),new Promise(r=>setTimeout(r,1500))]).catch(()=>{}).then(()=>{
+    if(ended)return;
+    // 沒有任何 Space Grotesk 字型載入成功（離線或被擋）時，check() 會把系統字型當成可用，所以直接看字型清單
+    const ok=[...document.fonts].some(f=>f.family.replace(/["']/g,'')==='Space Grotesk'&&f.status==='loaded');
+    if(!ok||!document.fonts.check(font,'nebula')){finish(220);return;}
+    requestAnimationFrame(()=>{if(ended)return;el.classList.add('ix-go');addEventListener('resize',onResize);play();});
+  });
 })();
 // 網址 #match 會自動配對（測試用）
 if(location.hash.startsWith('#style=')){try{applyStyleData(JSON.parse(unb64(location.hash.slice(7))));}catch(e){toast('分享連結無法讀取');}}
