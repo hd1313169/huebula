@@ -616,13 +616,13 @@ body.at-s1 #work{display:none}
   .toast.show{transform:translateX(-50%)}
   /* S1：內容捲動，狀態提示與主按鈕固定在底部 */
   .hb-s1{padding:0;gap:0;overflow:hidden}
-  .hb-s1__scroll{display:flex;flex-direction:column;gap:16px;flex:1 1 0;min-height:0;overflow-y:auto;scrollbar-width:none;padding:18px 20px 16px}
+  .hb-s1__scroll{display:flex;flex-direction:column;gap:14px;flex:1 1 0;min-height:0;overflow-y:auto;scrollbar-width:none;padding:16px 20px 14px}
   .hb-s1__scroll>*{flex:none}
   .hb-hero__txt{flex:1 1 auto;min-width:0;gap:8px}
   .hb-hero h1{font-size:30px;line-height:1.25}
   .hb-hero p{font-size:min(14px,3.7vw);line-height:1.6}
   .hb-drops{gap:10px}
-  .hb-drop{position:relative;padding:14px 16px;gap:14px;border-radius:20px}
+  .hb-drop{position:relative;padding:12px 16px;gap:14px;border-radius:20px}
   .hb-drop .hb-drop__body{flex:1;padding-right:54px;gap:3px}
   .hb-drop .hb-drop__btn{position:absolute;right:16px;top:50%;transform:translateY(-50%);margin:0;width:44px;height:44px;padding:0}
   .hb-drop .hb-drop__btn svg{width:16px;height:16px}
@@ -631,20 +631,19 @@ body.at-s1 #work{display:none}
   .hb-thumb{width:96px;height:68px}.hb-bigdots{width:80px;height:52px}
   .hb-drop .tt-drop__halo{width:64px;height:64px}.hb-drop .tt-drop__halo svg{width:52px;height:52px}
   .hb-drop__file{font-size:17px}.hb-drop__title{font-size:17px}
-  #quickSec{padding-top:14px;gap:8px}
-  #quickSec.is-none{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;row-gap:2px;column-gap:12px}
-  #quickSec.is-none .hb-presets__grid{grid-column:2;grid-row:1/3;overflow:visible}
-  #quickSec.is-none .hb-quick__hint{margin:0}
-  #quickSec.is-none .hb-qadd{flex:none;width:auto;min-height:44px;padding:0 16px 0 12px;border-color:var(--outline);border-radius:var(--radius-pill);background:none;color:var(--text)}
-  .hb-presets__grid{gap:10px;margin:0 -20px;padding:0 20px}
-  #quickSec.is-none .hb-presets__grid{margin:0;padding:0}
-  .hb-presets__grid>.hb-quick,.hb-presets__grid>.hb-qadd{flex:0 0 220px}
-  .hb-quick .tt-preset{height:112px}.hb-qadd{min-height:112px}
-  .hb-qcard{padding:10px 14px}
-  .hb-quick__top{top:4px;left:14px;right:48px}.hb-quick__del{top:4px;right:4px}
-  .hb-quick__act{width:44px;height:44px}
-  .hb-quick__in{left:8px;right:8px;top:5px;height:44px}
-  .hb-foot{flex:none;margin:0;padding:12px 20px calc(16px + env(safe-area-inset-bottom,0px));gap:10px;flex-wrap:nowrap;border-top:1px solid var(--line)}
+  /* 快速風格：和電腦版同一張卡，寬度讓下一張露出一角；鉛筆和 × 看起來小，點擊範圍 44px */
+  #quickSec{padding-top:16px;gap:10px}
+  .hb-presets__grid{gap:12px;margin:0 -20px;padding:0 20px;scroll-padding:0 20px;scroll-snap-type:x proximity}
+  .hb-presets__grid>.hb-quick,.hb-presets__grid>.hb-qadd{flex:0 0 244px;scroll-snap-align:start}
+  .hb-quick .tt-preset{height:124px}.hb-qadd{min-height:124px}
+  .hb-presets__grid>.hb-qadd:only-child{min-height:72px}
+  .hb-qcard{padding:16px 18px}
+  .hb-quick__top{top:8px;left:18px;right:46px;gap:0}.hb-quick__del{top:8px;right:4px}
+  .hb-quick__act{width:44px;height:44px;opacity:.8}
+  .hb-quick__act svg{width:16px;height:16px}
+  .hb-quick__top .hb-quick__act{margin-left:-6px}
+  .hb-quick__in{left:10px;right:10px;top:8px;height:44px}
+  .hb-foot{flex:none;margin:0;padding:10px 20px calc(16px + env(safe-area-inset-bottom,0px));gap:8px;flex-wrap:nowrap;border-top:1px solid var(--line)}
   .hb-status{font-size:14px}
   .hb-cta{min-height:52px}
   /* S5：照片優先，其他高度盡量收緊；真的放不下時整頁捲動 */
@@ -2182,7 +2181,6 @@ function renameQuick(i,v){
 }
 function renderQuick(){
   const g=$('presetGrid'),n=userPresets.length,full=n>=QUICK_MAX;
-  $('quickSec').classList.toggle('is-none',!n);
   $('presetCount').textContent=full?`${n} / ${QUICK_MAX} 已滿`:`${n} / ${QUICK_MAX}`;
   g.innerHTML=userPresets.map((p,i)=>`<span class="hb-quick${quickEdit===i?' editing':''}"><button type="button" class="tt-preset hb-qcard" aria-pressed="false" data-i="${i}" aria-label="${esc(p.name)}"><span class="hb-quick__sp"></span><span class="hb-qdots" aria-hidden="true">${presetCols(p).map(c=>`<i style="--c:${c}"><b></b></i>`).join('')}</span></button><span class="hb-quick__top"><span class="hb-quick__nm" aria-hidden="true">${esc(p.name)}</span><button type="button" class="hb-quick__act" data-edit="${i}" aria-label="修改名稱 ${esc(p.name)}" title="修改名稱">${ICON_PEN}</button></span><button type="button" class="hb-quick__act hb-quick__del" data-del="${i}" aria-label="刪除快速風格 ${esc(p.name)}" title="刪除">${ICON_X}</button>${quickEdit===i?`<input class="hb-quick__in" data-ren="${i}" value="${esc(p.name)}" maxlength="24" spellcheck="false" aria-label="快速風格名稱">`:''}</span>`).join('')
     +(full?'':`<button type="button" class="hb-qadd" id="qAdd" aria-label="上傳風格卡或風格檔">${ICON_PLUS}<span>上傳風格卡</span></button>`)
