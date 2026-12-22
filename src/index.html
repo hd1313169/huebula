@@ -522,6 +522,7 @@ body.at-s1 #work{display:none}
 .hb-thumb img{width:100%;height:100%;object-fit:cover;display:block}
 .hb-pickdots{display:flex;gap:4px}
 .hb-drop:focus{outline:none}
+.hb-status[hidden]{display:none}
 .hb-palrow{display:flex;flex-wrap:wrap;align-items:center;gap:14px 10px}
 .hb-modes{padding:2px;margin:-6px 0;cursor:default}.hb-modes .tt-tab{height:30px;padding:0 10px;font-size:13px;white-space:nowrap}
 .hb-pickdots i{width:18px;height:18px;border-radius:50%;box-shadow:0 0 0 1px rgba(255,255,255,.2)}
@@ -2224,7 +2225,7 @@ function s1StatusText(){
   if(pick&&cur())return '準備好了';
   if(pick)return '還差要調色的照片';
   if(cur())return '還差取色照片';
-  return userPresets.length?'先放入取色照片，或選一份快速風格':'先放入取色照片';
+  return ''; // 兩格都空著時不顯示提示
 }
 /* 首頁不出現垂直捲動：內容超過可用高度時整體等比縮小 */
 function fitS1(){const el=$('s1');if(!el||!document.body.classList.contains('at-s1'))return;
@@ -2273,7 +2274,7 @@ function renderS1(){
   });
   if(fz)((fm&&fz.querySelector(`[data-pm="${fm}"]`))||fz.querySelector('.hb-drop__btn')||fz).focus({preventScroll:true});
   $('presetGrid').querySelectorAll('.tt-preset').forEach((b,i)=>b.setAttribute('aria-pressed',pick&&pick.kind==='preset'&&pick.i===i?'true':'false'));
-  const st=$('s1Status');st.lastElementChild.textContent=s1StatusText();st.classList.toggle('ready',!!(pick&&cur())||applying);
+  const st=$('s1Status');st.lastElementChild.textContent=s1StatusText();st.hidden=!s1StatusText();st.classList.toggle('ready',!!(pick&&cur())||applying);
   const cta=$('applyBtn');
   cta.setAttribute('aria-disabled',(applying||!(pick&&cur()))?'true':'false');
   if(applying)cta.setAttribute('aria-busy','true');else cta.removeAttribute('aria-busy');
