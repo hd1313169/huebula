@@ -443,6 +443,7 @@ body.showing .hb-acts,body.showing #work .viewseg{visibility:hidden}
 .hb-rail__id{display:flex;flex-direction:column;gap:4px;min-width:0}
 .hb-name-row{display:flex;align-items:center;gap:6px;min-width:0}
 .hb-name-edit{flex:none;width:36px;height:36px;border:0;border-radius:50%;background:none;color:var(--text-muted);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background var(--dur-ui,160ms),color var(--dur-ui,160ms)}
+body.showing .hb-name-edit{visibility:hidden}
 .hb-name-edit:hover{background:rgba(255,255,255,.1);color:var(--text)}
 .hb-name-row:focus-within .hb-name-edit{color:var(--text)}
 .hb-name{min-width:2em;max-width:100%;border:0;border-bottom:1px solid transparent;background:transparent;color:var(--text);font:900 34px/1.2 var(--font-sans);padding:0 0 2px;margin:0}
@@ -483,7 +484,12 @@ body.showing .hb-cap{visibility:hidden}
 .hb-dim{position:absolute;inset:0;background:#0b0b0e;opacity:0}
 .hb-star,.hb-orb{position:absolute;left:0;top:0;width:30px;height:30px;margin:-15px 0 0 -15px}
 .hb-star svg,.hb-orb svg{width:100%;height:100%;display:block;overflow:visible}
-.hb-orb{width:34px;height:34px;margin:-17px 0 0 -17px}
+.hb-orb{width:52px;height:52px;margin:-26px 0 0 -26px}
+.hb-burst{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none;z-index:6}
+.hb-burst i{position:absolute;left:0;top:0;border-radius:50%;opacity:0}
+.hb-burst__dye{mix-blend-mode:color}
+.hb-burst__ring{box-sizing:border-box;border:3px solid}
+.hb-burst-clip{position:absolute;overflow:hidden;pointer-events:none;z-index:6}
 .hb-tail{position:absolute;left:0;top:0;height:3px;margin-top:-1.5px;transform-origin:0 50%;border-radius:2px}
 /* ===== S1 空白狀態 ===== */
 .hb-s1{position:absolute;inset:0;box-sizing:border-box;padding:var(--space-9) var(--space-13);display:flex;flex-direction:column;justify-content:flex-start;gap:32px;overflow-y:auto}
@@ -1636,7 +1642,8 @@ function burst(F){
     d.animate([{transform:`translate(${x0}px,${y0}px) scale(0) rotate(0deg)`,opacity:1},{transform:`translate(${x0+Math.cos(a)*r}px,${y0+Math.sin(a)*r}px) scale(${s}) rotate(90deg)`,opacity:1,offset:.6},{transform:`translate(${x0+Math.cos(a)*r*1.1}px,${y0+Math.sin(a)*r*1.1}px) scale(0) rotate(160deg)`,opacity:0}],{duration:900+Math.random()*300,easing:'cubic-bezier(.2,.8,.3,1)',fill:'forwards'}).finished.then(()=>d.remove());}
 }
 async function playShow(st,name,cols){
-  // S4 套用動畫：摘星 → 收集 → 墜落 → 染開（約 5.7 秒，可略過）
+  // S4 套用動畫：摘星 → 收集 → 墜落 → 染開（約 8.5 秒，可略過）
+  const SL=1.5; // 節奏放慢倍數
   showing=true;skipShow=false;removeLoupe();
   document.body.classList.add('showing');$('skipBtn').hidden=false;
   const F=$('frame');const fx=document.createElement('div');fx.className='hb-fx';F.appendChild(fx);
@@ -1654,18 +1661,18 @@ async function playShow(st,name,cols){
       setStep(1);setMode(3);await wait(40);
       let [W,H]=size();
       const stars=refPal.map((p,i)=>{const s=document.createElement('div');s.className='hb-star';s.innerHTML=STAR;fx.appendChild(s);put(s,p.u*W,(1-p.v)*H);
-        s.animate([{transform:`translate(${p.u*W}px,${(1-p.v)*H}px) scale(0) rotate(-45deg)`,opacity:0},{transform:`translate(${p.u*W}px,${(1-p.v)*H}px) scale(1.25) rotate(0)`,opacity:1,offset:.45},{transform:`translate(${p.u*W}px,${(1-p.v)*H}px) scale(.8)`,opacity:.9,offset:.75},{transform:`translate(${p.u*W}px,${(1-p.v)*H}px) scale(1)`,opacity:1}],{duration:900,delay:i*40,easing:'ease-out',fill:'both'});return s;});
-      await wait(1100);if(skipShow)throw 0;
+        s.animate([{transform:`translate(${p.u*W}px,${(1-p.v)*H}px) scale(0) rotate(-45deg)`,opacity:0},{transform:`translate(${p.u*W}px,${(1-p.v)*H}px) scale(1.25) rotate(0)`,opacity:1,offset:.45},{transform:`translate(${p.u*W}px,${(1-p.v)*H}px) scale(.8)`,opacity:.9,offset:.75},{transform:`translate(${p.u*W}px,${(1-p.v)*H}px) scale(1)`,opacity:1}],{duration:900*SL,delay:i*40*SL,easing:'ease-out',fill:'both'});return s;});
+      await wait(1100*SL);if(skipShow)throw 0;
       // ② 收集（1.1–2.2s）：參考照片暗下，顏色收成帶環的小行星排成一列
       setStep(2);
       const dim=document.createElement('div');dim.className='hb-dim';fx.prepend(dim);
-      dim.animate([{opacity:0},{opacity:.6}],{duration:600,fill:'forwards'});
+      dim.animate([{opacity:0},{opacity:.6}],{duration:600*SL,fill:'forwards'});
       setMeshColors(hexes);
       orbs=refPal.map((p,i)=>{const o=document.createElement('div');o.className='hb-orb';o.innerHTML=ORB(p.hex);fx.appendChild(o);
-        const x0=p.u*W,y0=(1-p.v)*H,x1=W/2+(i-(refPal.length-1)/2)*46,y1=H-48;put(o,x1,y1);
-        o.animate([{transform:`translate(${x0}px,${y0}px) scale(.4)`,opacity:0},{transform:`translate(${x0}px,${y0}px) scale(.7)`,opacity:1,offset:.15},{transform:`translate(${x1}px,${y1}px) scale(1)`,opacity:1}],{duration:900,delay:i*50,easing:'cubic-bezier(.45,0,.25,1)',fill:'both'});
-        stars[i].animate([{opacity:1},{opacity:0}],{duration:250,delay:i*50,fill:'forwards'});return o;});
-      await wait(1300);if(skipShow)throw 0;
+        const x0=p.u*W,y0=(1-p.v)*H,x1=W/2+(i-(refPal.length-1)/2)*64,y1=H-60;put(o,x1,y1);
+        o.animate([{transform:`translate(${x0}px,${y0}px) scale(.4)`,opacity:0},{transform:`translate(${x0}px,${y0}px) scale(.7)`,opacity:1,offset:.15},{transform:`translate(${x1}px,${y1}px) scale(1)`,opacity:1}],{duration:900*SL,delay:i*50*SL,easing:'cubic-bezier(.45,0,.25,1)',fill:'both'});
+        stars[i].animate([{opacity:1},{opacity:0}],{duration:250*SL,delay:i*50*SL,fill:'forwards'});return o;});
+      await wait(1300*SL);if(skipShow)throw 0;
     }else{
       // 內建色票或風格卡沒有參考照片：直接從一列小行星開始
       setStep(2);
@@ -1673,9 +1680,9 @@ async function playShow(st,name,cols){
       const [W,H]=size();
       setMeshColors(hexes);
       orbs=hexes.slice(0,5).map((c,i,a)=>{const o=document.createElement('div');o.className='hb-orb';o.innerHTML=ORB(c);fx.appendChild(o);
-        const x=W/2+(i-(a.length-1)/2)*46,y=48;put(o,x,y);
-        o.animate([{transform:`translate(${x}px,${y}px) scale(0)`,opacity:0},{transform:`translate(${x}px,${y}px) scale(1)`,opacity:1}],{duration:420,delay:i*60,easing:'ease-out',fill:'both'});return o;});
-      await wait(900);if(skipShow)throw 0;
+        const x=W/2+(i-(a.length-1)/2)*64,y=60;put(o,x,y);
+        o.animate([{transform:`translate(${x}px,${y}px) scale(0)`,opacity:0},{transform:`translate(${x}px,${y}px) scale(1)`,opacity:1}],{duration:420*SL,delay:i*60*SL,easing:'ease-out',fill:'both'});return o;});
+      await wait(900*SL);if(skipShow)throw 0;
     }
     // ③ 墜落（2.4–3.1s）：換到你的照片，行星化成流星落到對應的色位
     setStep(3);fx.querySelectorAll('.hb-dim,.hb-star').forEach(e=>e.remove());
@@ -1691,17 +1698,18 @@ async function playShow(st,name,cols){
       const x1=q.u*W,y1=(1-q.v)*H,ang=Math.atan2(y1-y0,x1-x0),len=Math.min(140,Math.hypot(x1-x0,y1-y0));
       const tail=document.createElement('div');tail.className='hb-tail';tail.style.width=len+'px';tail.style.background=`linear-gradient(270deg,${hexes[i]||'#fff'},transparent)`;fx.appendChild(tail);
       const tr=(x,y)=>`translate(${x-Math.cos(ang)*len}px,${y-Math.sin(ang)*len}px) rotate(${ang}rad)`;
-      tail.animate([{transform:tr(x0,y0),opacity:0},{transform:tr(x0,y0),opacity:.9,offset:.2},{transform:tr(x1,y1),opacity:.9}],{duration:700,delay:i*40,easing:'ease-in',fill:'forwards'});
-      return o.animate([{transform:`translate(${x0}px,${y0}px) scale(1)`},{transform:`translate(${x1}px,${y1}px) scale(.55)`}],{duration:700,delay:i*40,easing:'ease-in',fill:'forwards'}).finished.then(()=>{
+      tail.animate([{transform:tr(x0,y0),opacity:0},{transform:tr(x0,y0),opacity:.9,offset:.2},{transform:tr(x1,y1),opacity:.9}],{duration:700*SL,delay:i*40*SL,easing:'ease-in',fill:'forwards'});
+      return o.animate([{transform:`translate(${x0}px,${y0}px) scale(1)`},{transform:`translate(${x1}px,${y1}px) scale(.55)`}],{duration:700*SL,delay:i*40*SL,easing:'ease-in',fill:'forwards'}).finished.then(()=>{
         if(skipShow)return;
         if(!ink.pts.length){mode=4;request();}
         ink.pts.push({u:q.u,v:q.v,t:performance.now()/1000});
-        o.animate([{opacity:1},{opacity:0}],{duration:260,fill:'forwards'});tail.animate([{opacity:.9},{opacity:0}],{duration:200,fill:'forwards'});
+        inkBurst(fx,x1,y1,hexes[i]||'#fff',Math.max(W,H)*.75,2200*SL,0);
+        o.animate([{opacity:1},{opacity:0}],{duration:260*SL,fill:'forwards'});tail.animate([{opacity:.9},{opacity:0}],{duration:200*SL,fill:'forwards'});
       });
     });
-    await Promise.race([Promise.all(falls),wait(1200)]);if(skipShow)throw 0;
+    await Promise.race([Promise.all(falls),wait(1200*SL)]);if(skipShow)throw 0;
     // ④ 染開（3.1–5.7s）：落點像墨水一樣暈開成新色調
-    setStep(4);await wait(2600);
+    setStep(4);await wait(2600*SL);
   }catch(e){if(e!==0)console.error(e);}
   fx.remove();
   if(JSON.stringify(state)!==JSON.stringify(st)){state=clone(st);syncUI();setName(name);}
@@ -1718,18 +1726,23 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&showing)skipShow=true;});
 function inkSwitch(m){
   if(m===mode||showing||matchMedia('(prefers-reduced-motion: reduce)').matches||!cur()){setMode(m);return;}
   if(m===3&&!ref){setMode(m);return;}
+  inkReveal(()=>setMode(m),760);
+}
+// 先把目前的畫面蓋在照片上，換成新畫面後，從幾個點像墨水一樣把舊畫面吃掉；colors 有給時，每個點再擴散一圈該顏色
+function inkReveal(change,D,colors){
   cancelAnimationFrame(raf);raf=0;frame(performance.now());
   const r=cv.getBoundingClientRect();
   const o=document.createElement('canvas');o.className='inkcover';
   const dpr=Math.min(devicePixelRatio||1,2);o.width=Math.round(r.width*dpr);o.height=Math.round(r.height*dpr);
   Object.assign(o.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});
   const c=o.getContext('2d');c.drawImage(cv,0,0,o.width,o.height);document.body.appendChild(o);
-  setMode(m);
-  const W=o.width,H=o.height,R=Math.hypot(W,H);
-  const seeds=Array.from({length:5},(_,i)=>({x:W*(.15+.7*Math.random()),y:H*(.15+.7*Math.random()),d:i*.07,k:.55+Math.random()*.4,
+  change();
+  const W=o.width,H=o.height,R=Math.hypot(W,H),n=colors?colors.length:5;
+  const seeds=Array.from({length:n},(_,i)=>({x:W*(.15+.7*Math.random()),y:H*(.15+.7*Math.random()),d:i*.07,k:.55+Math.random()*.4,
     sat:Array.from({length:7},()=>({a:Math.random()*6.283,o:.55+Math.random()*.5,r:.35+Math.random()*.4}))}));
+  if(colors)seeds.forEach((sd,i)=>inkBurst($('frame'),sd.x/dpr,sd.y/dpr,colors[i],Math.max(r.width,r.height)*.7,D*1.1,sd.d*D));
   c.globalCompositeOperation='destination-out';c.filter=`blur(${Math.round(8*dpr)}px)`;
-  const t0=performance.now(),D=760;
+  const t0=performance.now();
   (function step(now){
     const t=Math.min(1,(now-t0)/D);
     seeds.forEach(sd=>{const u=Math.max(0,Math.min(1,(t-sd.d)/(1-sd.d)));if(!u)return;
@@ -1737,6 +1750,18 @@ function inkSwitch(m){
       sd.sat.forEach(q=>{c.beginPath();c.arc(sd.x+Math.cos(q.a)*r*q.o,sd.y+Math.sin(q.a)*r*q.o,r*q.r,0,7);c.fill();});});
     if(t<1)requestAnimationFrame(step);else o.remove();
   })(t0);
+}
+// 染開：從一點擴散出一圈顏色並淡出（只是疊在照片上的動態，不影響調色結果）
+function inkBurst(host,x,y,color,size,dur,delay){ // x、y 以照片畫布左上角為原點，超出照片的部分會被裁掉
+  const clip=document.createElement('div');clip.className='hb-burst-clip';
+  Object.assign(clip.style,{left:cv.offsetLeft+'px',top:cv.offsetTop+'px',width:cv.offsetWidth+'px',height:cv.offsetHeight+'px'});
+  const wrap=document.createElement('div');wrap.className='hb-burst';wrap.style.left=x+'px';wrap.style.top=y+'px';clip.appendChild(wrap);
+  wrap.innerHTML=`<i class="hb-burst__dye" style="background:radial-gradient(circle,${color} 0%,${color} 35%,transparent 70%)"></i><i class="hb-burst__ring" style="border-color:${color}"></i>`;
+  host.appendChild(clip);
+  const [dye,ring]=wrap.children;const sz=size+'px';[dye,ring].forEach(e=>{e.style.width=e.style.height=sz;e.style.margin=`-${size/2}px 0 0 -${size/2}px`;});
+  dye.animate([{transform:'scale(.05)',opacity:.75},{transform:'scale(.6)',opacity:.55,offset:.45},{transform:'scale(1)',opacity:0}],{duration:dur,delay,easing:'cubic-bezier(.2,.7,.3,1)',fill:'both'});
+  ring.animate([{transform:'scale(.04)',opacity:1},{transform:'scale(.75)',opacity:.6,offset:.6},{transform:'scale(1)',opacity:0}],{duration:dur*.8,delay,easing:'cubic-bezier(.2,.7,.3,1)',fill:'both'})
+    .finished.then(()=>setTimeout(()=>clip.remove(),dur*.25)).catch(()=>clip.remove());
 }
 
 /* ---- 風格卡與分享 ---- */
@@ -2103,7 +2128,8 @@ $('reshuffle2').onclick=()=>{
   const ord=remixSeq[remixAt++],next=clone(state);
   ['shadows','midtones','highlights'].forEach((k,i)=>{const c=cols[ord[i]],w=next.wheels[k];
     next.wheels[k]={h:Math.round(c.h),s:Math.max(w.s,Math.round(14+Math.min(c.s,1)*18)),l:w.l};});
-  tweenTo(next,presetName);
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){tweenTo(next,presetName);return;}
+  inkReveal(()=>{state=next;syncUI();request();scheduleStats();commit();},1300,cols.map(c=>c.hex));
 };
 /* ---- S6 細部調整 ---- */
 let baseState=null; // 套用色調後的狀態；重設回到這裡
