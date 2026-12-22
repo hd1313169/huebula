@@ -689,7 +689,7 @@ body.at-s1 #work{display:none}
   .hb-hint__x{width:44px;height:44px;flex:none}
   .hb-mini,body.adj .hb-mini,body.cmp .hb-mini{display:none}
   .hb-rail,body.cmp .hb-rail{order:2;display:flex;flex:none;min-width:0;padding:0;gap:10px;overflow:visible}
-  body.adj .hb-rail,body.showing .hb-rail{display:none}
+  body.adj .hb-rail{display:none}body.showing .hb-rail{visibility:hidden}
   .hb-rail__head{padding:0 16px}
   .hb-name{font-size:22px;min-height:44px}
   .hb-name-edit{width:44px;height:44px;margin-left:-6px}
@@ -711,7 +711,6 @@ body.at-s1 #work{display:none}
   /* S4 */
   .hb-showttl{grid-area:v;margin:0;font:900 24px/48px var(--font-sans);white-space:nowrap}
   body.showing .hb-showttl{display:block}
-  body.showing .hb-stage{margin-bottom:calc(8px + env(safe-area-inset-bottom,0px))}
   body.showing #work .viewseg{display:none}
   /* S6：面板接在照片下面，不蓋住照片 */
   body.adj #work .viewseg,body.adj .hb-cap,body.adj #hints,body.adj #shareBtn,body.adj #backBtn{display:none}
@@ -2054,14 +2053,34 @@ async function playShow(st,name,cols){
     items.forEach(({o,x,y,c,q},i)=>{const d=i*140*SL;
       setTimeout(()=>{if(skipShow)return;if(!ink.pts.length){mode=4;request();}ink.pts.push({u:q.u,v:q.v,t:performance.now()/1000});inkBurst(fx,x,y,c||'#fff',Math.max(W,H)*.75,2200*SL,0);},d);
       o.animate([{opacity:1,transform:`translate(${x}px,${y}px) scale(1)`},{opacity:0,transform:`translate(${x}px,${y}px) scale(.6)`}],{duration:600*SL,delay:d,fill:'forwards',composite:'replace'});});
-    await wait(2600*SL);
+    // 墨水約 1.7 秒蓋滿整張照片；最後一滴蓋滿就收尾，不再空等
+    await wait((4*140*SL)+1750);
   }catch(e){if(e!==0)console.error(e);}
-  fx.remove();
+  const skipped=skipShow;
+  // 疊在照片上的光圈慢慢淡掉再移除，不要一下子消失
+  if(skipped||reducedMotion())fx.remove();
+  else fx.animate([{opacity:1},{opacity:0}],{duration:500,easing:'ease-out',fill:'forwards'}).finished.then(()=>fx.remove(),()=>fx.remove());
   if(JSON.stringify(state)!==JSON.stringify(st)){state=clone(st);syncUI();setName(name);}
   ink={pts:[]};holes={pts:[]};setMode(0);baseState=clone(st);
   $('bg').classList.add('tt-mesh--settle');
+  scheduleStats();commit();renderTone();
+  const before=revealCandidates().filter(e=>!uiVisible(e));
   document.body.classList.remove('showing');$('skipBtn').hidden=true;
-  showing=false;scheduleStats();commit();renderTone();
+  showing=false;
+  if(!skipped&&!reducedMotion())revealUI(before.filter(uiVisible));
+}
+/* 套用結束：剛剛藏起來的介面元件依序原地帶微光淡入（略過與減少動態時直接出現） */
+const reducedMotion=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+function revealCandidates(){return [...document.querySelectorAll('#work .topbar .hb-acts>*,#work .topbar .viewseg,#work .topbar .brand,#rail>*,#rail .hb-density>*,#rail .hb-rail__head>*,.hb-name-edit,#hints,.hb-cap,.hb-stage>*:not(#frame),#work>*:not(.topbar):not(.hb-stage):not(#rail)')];}
+function uiVisible(e){if(e.hidden)return false;const cs=getComputedStyle(e);if(cs.display==='none'||cs.visibility==='hidden')return false;const r=e.getBoundingClientRect();return r.width>0&&r.height>0;}
+function revealUI(list){
+  list=list.filter(e=>!list.some(o=>o!==e&&o.contains(e)));
+  list.sort((a,b)=>{const A=a.getBoundingClientRect(),B=b.getBoundingClientRect();return (A.top-B.top)||(A.left-B.left);});
+  list.forEach((e,i)=>e.animate([
+    {opacity:0,filter:'brightness(2.2) blur(3px) drop-shadow(0 0 0 rgba(255,255,255,0))'},
+    {opacity:1,filter:'brightness(1.5) blur(0) drop-shadow(0 0 10px rgba(255,255,255,.45))',offset:.5},
+    {opacity:1,filter:'brightness(1) blur(0) drop-shadow(0 0 0 rgba(255,255,255,0))'}
+  ],{duration:520,delay:i*55,easing:'ease-out',fill:'backwards'}));
 }
 let skipShow=false;
 $('skipBtn').onclick=()=>{skipShow=true;};
